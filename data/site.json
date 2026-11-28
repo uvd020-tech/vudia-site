@@ -94,6 +94,21 @@
      "desc": "Supported fields, values, {currentUser} and {today}, description formatting, limits"
     },
     {
+     "title": "Default priority per issue type",
+     "url": "https://smart-defaults.vudia.site/default-priority.html",
+     "desc": "Give each issue type its own priority, for example High for every Bug"
+    },
+    {
+     "title": "Description templates",
+     "url": "https://smart-defaults.vudia.site/description-template.html",
+     "desc": "Pre-fill Description with sections, lists and today's date"
+    },
+    {
+     "title": "Default assignee and due date",
+     "url": "https://smart-defaults.vudia.site/default-assignee-due-date.html",
+     "desc": "Assign new issues to their creator and set a due date in N days"
+    },
+    {
      "title": "FAQ",
      "url": "https://smart-defaults.vudia.site/faq.html",
      "desc": "Why a default was not applied, sub-tasks, uninstalling"
