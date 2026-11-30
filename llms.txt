@@ -15,14 +15,14 @@ Support: info@vudia.site
 
 ## Atlassian Marketplace listings
 
-- [Poker ++ for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/36487747/poker-for-jira): Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree — and the agreed number goes straight into Jira.
+- [Poker ++ for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/36487747/poker-for-jira): Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree – and the agreed number goes straight into Jira.
 - [Smart Defaults on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2494740556/smart-defaults): Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.
 - [Cost Tracker ++ for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira): Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.
 - [Time in Status + Gadget on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/3362333248/time-in-status-gadget): Time in status for open work: how long each issue has been in progress, waiting in To Do or untouched, oldest first, flagged late or overdue against your team's own pace. A live dashboard gadget, not a history report.
 
 ## Documentation
 
-- [Poker ++ for Jira documentation](https://docs.vudia.site/): User guide for Poker ++ for Jira.
+- [Poker ++ for Jira documentation](https://planning-poker.vudia.site/): User guide for Poker ++ for Jira.
 - [Smart Defaults documentation](https://smart-defaults.vudia.site/): User guide for Smart Defaults.
 - [Cost Tracker ++ for Jira documentation](https://cost.vudia.site/): User guide for Cost Tracker ++ for Jira.
 - [Time in Status + Gadget documentation](https://aging.vudia.site/): User guide for Time in Status + Gadget.
@@ -33,8 +33,8 @@ Support: info@vudia.site
 
 ## Policies
 
-- [Poker ++ for Jira privacy policy](https://docs.vudia.site/privacy.html): What Poker ++ for Jira reads from Jira and what it stores.
-- [Poker ++ for Jira security policy](https://docs.vudia.site/security.html): How Poker ++ for Jira is built and how to report a security issue.
+- [Poker ++ for Jira privacy policy](https://planning-poker.vudia.site/privacy.html): What Poker ++ for Jira reads from Jira and what it stores.
+- [Poker ++ for Jira security policy](https://planning-poker.vudia.site/security.html): How Poker ++ for Jira is built and how to report a security issue.
 - [Smart Defaults privacy policy](https://smart-defaults.vudia.site/privacy.html): What Smart Defaults reads from Jira and what it stores.
 - [Smart Defaults security policy](https://smart-defaults.vudia.site/security.html): How Smart Defaults is built and how to report a security issue.
 - [Cost Tracker ++ for Jira privacy policy](https://cost.vudia.site/privacy.html): What Cost Tracker ++ for Jira reads from Jira and what it stores.

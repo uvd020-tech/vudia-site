@@ -4,7 +4,7 @@
 Статический сайт вендора Vudia со всеми приложениями: главная, страница «About» и по странице
 на каждое опубликованное приложение. Цель — чтобы Vudia находили поисковики и нейросети
 (идея Дианы, 22.11.2026; решение Влада «собери сайт вендора» — тот же день).
-Образцы: `docs.vudia.site` (robots.txt, sitemap.xml, llms.txt, JSON-LD) и сайты Appfire и
+Образцы: `planning-poker.vudia.site` (до 30.11.2026 назывался `docs.vudia.site`) (robots.txt, sitemap.xml, llms.txt, JSON-LD) и сайты Appfire и
 Easy Agile (llms.txt по группам, снимок 22.11.2026 — `~/.claude/projects/D--Projects/memory/
 marketplace-apps-status.md`).
 
@@ -27,6 +27,14 @@ marketplace-apps-status.md`).
 - Названия на сайте = **названия листингов** (Poker ++ for Jira, Cost Tracker ++ for Jira,
   Time in Status + Gadget). Прежние названия (Planning Poker for Jira, Cost Tracker by Vudia, Time
   in Status Gadget for Jira) — в `alsoKnownAs`: так приложения названы на своих сайтах документации.
+
+## Адрес документации Poker и Release notes (30.11.2026)
+- Сайт документации Poker переехал с `docs.vudia.site` на `planning-poker.vudia.site`. Старый адрес отвечает 301
+  на тот же путь (Cloudflare Redirect Rule `docs.vudia.site to planning-poker.vudia.site`, запись `docs` в режиме
+  Proxied). Правило и эту запись не удалять: на старый адрес могут вести внешние ссылки.
+- У Poker и Smart Defaults есть страницы `release-notes.html` на сайтах документации; в `site.json` пункт «Release
+  notes» в `docPages`. У Cost Tracker есть свой `changelog.html`, у Time in Status страницы нет.
+- В публичных текстах вместо длинного тире стоит короткое «–» (просьба Влада 30.11.2026).
 
 ## Правила
 - Тексты не придумывать: новый факт — с источником в этом файле. Цифр установок, клиентов,

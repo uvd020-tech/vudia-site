@@ -17,7 +17,7 @@ SITE = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["url"].rstrip("/")
 TODAY = datetime.date.today().isoformat()
 
-# Same bots as docs.vudia.site/robots.txt (checked 2026-11-22).
+# Same bots as planning-poker.vudia.site/robots.txt (checked 2026-11-22).
 BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
     "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended",
@@ -126,7 +126,7 @@ def home():
 <h2>About Vudia</h2>
 <p>{e(SITE['about'][1])} All our apps are Jira Cloud apps built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
 <p>{e(SITE['about'][2])} Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. <a href="/about/">More about Vudia</a>.</p>"""
-    title = "Vudia — Apps for Jira on the Atlassian Marketplace"
+    title = "Vudia – Apps for Jira on the Atlassian Marketplace"
     desc = f"{SITE['about'][0]} Apps for Jira Cloud: {app_summary()}."
     blocks = [
         org(),
@@ -158,7 +158,7 @@ def about():
 {policies}
 </ul>
 <p class="muted">Vudia on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>"""
-    title = "About Vudia — contact, apps and policies"
+    title = "About Vudia – contact, apps and policies"
     desc = f"{SITE['about'][0]} Contact, security contact and the privacy and security policy of every app."
     blocks = [
         org(),
@@ -200,7 +200,7 @@ def app_page(a):
 </ul>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>"""
-    title = f"{a['name']} — {SITE['name']}"
+    title = f"{a['name']} – {SITE['name']}"
     desc = a["tagline"] + "."
     app_ld = {
         "@type": "SoftwareApplication",
@@ -230,7 +230,7 @@ def not_found():
     body = """<h1>Page not found</h1>
 <p class="lead">This page does not exist.</p>
 <p><a href="/">Back to the Vudia home page</a></p>"""
-    text = layout("Page not found — Vudia", "This page does not exist.", "/404.html", body, [])
+    text = layout("Page not found – Vudia", "This page does not exist.", "/404.html", body, [])
     write("404.html", text.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1))
 
 

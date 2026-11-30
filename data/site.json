@@ -8,7 +8,7 @@
  "about": [
   "Vudia is a software studio building focused apps for teams that work in Jira.",
   "Our goal is simple: solve real, everyday problems for agile and cross-functional teams with clean, intuitive tools that don't get in the way. No bloat, no unnecessary complexity, just apps that do their job well and are easy to set up.",
-  "Have feedback, a bug to report, or an idea for a feature? Reach out anytime — we read every message and use it to shape what we build next."
+  "Have feedback, a bug to report, or an idea for a feature? Reach out anytime – we read every message and use it to shape what we build next."
  ],
  "marketplaceVendor": "https://marketplace.atlassian.com/vendors/948520489/vudia",
  "apps": [
@@ -19,11 +19,11 @@
     "Planning Poker for Jira"
    ],
    "tagline": "Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira",
-   "description": "Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree — and the agreed number goes straight into Jira.",
+   "description": "Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree – and the agreed number goes straight into Jira.",
    "listing": "https://marketplace.atlassian.com/apps/36487747/poker-for-jira",
-   "docsHome": "https://docs.vudia.site/",
-   "privacy": "https://docs.vudia.site/privacy.html",
-   "security": "https://docs.vudia.site/security.html",
+   "docsHome": "https://planning-poker.vudia.site/",
+   "privacy": "https://planning-poker.vudia.site/privacy.html",
+   "security": "https://planning-poker.vudia.site/security.html",
    "facts": [
     "Jira Cloud app, built on Atlassian Forge",
     "Runs on Atlassian infrastructure and makes no outbound network calls",
@@ -32,42 +32,47 @@
    "docPages": [
     {
      "title": "Overview",
-     "url": "https://docs.vudia.site/",
+     "url": "https://planning-poker.vudia.site/",
      "desc": "Planning Poker for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate."
     },
     {
      "title": "Game basics",
-     "url": "https://docs.vudia.site/game-basics.html",
+     "url": "https://planning-poker.vudia.site/game-basics.html",
      "desc": "Roles, card decks, estimation fields and the terms used in Planning Poker for Jira, to read before configuring your first game."
     },
     {
      "title": "Create a game",
-     "url": "https://docs.vudia.site/create-a-game.html",
+     "url": "https://planning-poker.vudia.site/create-a-game.html",
      "desc": "How to create a Planning Poker game in Jira: game settings, card deck, estimators, and choosing the work items to estimate by filter or JQL."
     },
     {
      "title": "Game flow",
-     "url": "https://docs.vudia.site/game-flow.html",
+     "url": "https://planning-poker.vudia.site/game-flow.html",
      "desc": "How a Planning Poker round runs in Jira: secret voting, notes, the round timer, Suggest estimate, revealing votes, re-voting and saving the final estimate."
     },
     {
      "title": "Manage games",
-     "url": "https://docs.vudia.site/manage-games.html",
+     "url": "https://planning-poker.vudia.site/manage-games.html",
      "desc": "The Games screen of Planning Poker for Jira: search and filters, cloning a game, copying its link, reports and CSV export."
     },
     {
      "title": "Jira configuration",
-     "url": "https://docs.vudia.site/jira-configuration.html",
+     "url": "https://planning-poker.vudia.site/jira-configuration.html",
      "desc": "What Jira needs so Planning Poker can save estimates: the Story Points or original estimate field on the work item screen, and how to fix write errors."
     },
     {
      "title": "FAQ",
-     "url": "https://docs.vudia.site/faq.html",
+     "url": "https://planning-poker.vudia.site/faq.html",
      "desc": "Answers to common questions about Planning Poker for Jira: finding the app, inviting the team, why someone cannot vote, the ∞ and ☕ cards, split votes, and where estimates are written in Jira."
     },
     {
+     "title": "Release notes",
+     "url": "https://planning-poker.vudia.site/release-notes.html",
+     "desc": "What changed in each version, newest first."
+    },
+    {
      "title": "Support",
-     "url": "https://docs.vudia.site/support.html",
+     "url": "https://planning-poker.vudia.site/support.html",
      "desc": "How to get help with Planning Poker for Jira, report a problem or request a feature."
     }
    ]
@@ -112,6 +117,11 @@
      "title": "FAQ",
      "url": "https://smart-defaults.vudia.site/faq.html",
      "desc": "Why a default was not applied, sub-tasks, uninstalling"
+    },
+    {
+     "title": "Release notes",
+     "url": "https://smart-defaults.vudia.site/release-notes.html",
+     "desc": "What changed in each version, newest first."
     },
     {
      "title": "Support",
