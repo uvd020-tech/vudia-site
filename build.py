@@ -78,7 +78,7 @@ gtag('config', '{GA_ID}');
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="/">{e(SITE['name'])}</a>
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>{e(SITE['name'])}</a>
 <nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About</a></nav>
 </div></header>
 <main id="content"><div class="wrap">
@@ -103,6 +103,18 @@ def app_url(a):
     return f"/apps/{a['slug']}/"
 
 
+def logo(a, cls="logo"):
+    return f'<img class="{cls}" src="/assets/logos/{a["slug"]}.png" alt="" width="144" height="144">'
+
+
+def hero_title(text):
+    """White headline with the last two words in the banner gradient."""
+    words = text.split()
+    if len(words) < 3:
+        return e(text)
+    return f"{e(' '.join(words[:-2]))} <em>{e(' '.join(words[-2:]))}</em>"
+
+
 def app_summary():
     return "estimation, default values, project cost and time in status"
 
@@ -112,13 +124,16 @@ def home():
     for a in SITE["apps"]:
         cards.append(
             f"""<article class="card">
-<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3>
+<div class="card-head">{logo(a)}<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3></div>
 <p>{e(a['tagline'])}.</p>
 <p class="links"><a href="{app_url(a)}">Details</a><a href="{e(a['listing'])}">Atlassian Marketplace</a><a href="{e(a['docsHome'])}">Documentation</a></p>
 </article>"""
         )
-    body = f"""<h1>{e(SITE['tagline'])}</h1>
+    body = f"""<section class="hero">
+<p class="eyebrow">Apps for Jira Cloud</p>
+<h1>{hero_title(SITE['tagline'])}</h1>
 <p class="lead">{e(SITE['about'][0])}</p>
+</section>
 <h2 id="apps">Apps</h2>
 <div class="grid">
 {chr(10).join(cards)}
@@ -180,7 +195,7 @@ def app_page(a):
         for d in a["docPages"]
     )
     body = f"""<p class="crumbs"><a href="/">{e(SITE['name'])}</a> / <a href="/#apps">Apps</a> / {e(a['name'])}</p>
-<h1>{e(a['name'])}</h1>
+<div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for Jira Cloud</p><h1>{e(a['name'])}</h1></div></div>
 <p class="lead">{e(a['tagline'])}.</p>
 <p>{e(a['description'])}</p>
 <p><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
