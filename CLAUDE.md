@@ -29,7 +29,7 @@ marketplace-apps-status.md`).
 - Разделы документации — дословно из `llms.txt` сайтов `docs`, `cost`, `aging` и из `docs/index.md`
   Smart Defaults. «Free for up to 10 users» — страницы Pricing в кабинете, все четыре.
 - «About» и часы работы — вкладка Details вендора в кабинете. `info@vudia.site`, `security@vudia.site`.
-- Названия на сайте = **названия листингов** (Poker ++ for Jira, Cost Tracker ++ for Jira,
+- Названия на сайте = **названия листингов** (Planning poker+ for Jira — до 12.12.2026 «Poker ++ for Jira», Cost Tracker ++ for Jira,
   Time in Status + Gadget). Прежние названия (Planning Poker for Jira, Cost Tracker by Vudia, Time
   in Status Gadget for Jira) — в `alsoKnownAs`: так приложения названы на своих сайтах документации.
 

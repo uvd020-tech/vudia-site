@@ -14,8 +14,9 @@
  "apps": [
   {
    "slug": "poker-for-jira",
-   "name": "Poker ++ for Jira",
+   "name": "Planning poker+ for Jira",
    "alsoKnownAs": [
+    "Poker ++ for Jira",
     "Planning Poker for Jira"
    ],
    "tagline": "Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira",
@@ -33,12 +34,12 @@
     {
      "title": "Overview",
      "url": "https://planning-poker.vudia.site/",
-     "desc": "Planning Poker for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate."
+     "desc": "Planning poker+ for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate."
     },
     {
      "title": "Game basics",
      "url": "https://planning-poker.vudia.site/game-basics.html",
-     "desc": "Roles, card decks, estimation fields and the terms used in Planning Poker for Jira, to read before configuring your first game."
+     "desc": "Roles, card decks, estimation fields and the terms used in Planning poker+ for Jira, to read before configuring your first game."
     },
     {
      "title": "Create a game",
@@ -53,17 +54,17 @@
     {
      "title": "Manage games",
      "url": "https://planning-poker.vudia.site/manage-games.html",
-     "desc": "The Games screen of Planning Poker for Jira: search and filters, cloning a game, copying its link, reports and CSV export."
+     "desc": "The Games screen of Planning poker+ for Jira: search and filters, cloning a game, copying its link, reports and CSV export."
     },
     {
      "title": "Jira configuration",
      "url": "https://planning-poker.vudia.site/jira-configuration.html",
-     "desc": "What Jira needs so Planning Poker can save estimates: the Story Points or original estimate field on the work item screen, and how to fix write errors."
+     "desc": "What Jira needs so Planning poker+ can save estimates: the Story Points or original estimate field on the work item screen, and how to fix write errors."
     },
     {
      "title": "FAQ",
      "url": "https://planning-poker.vudia.site/faq.html",
-     "desc": "Answers to common questions about Planning Poker for Jira: finding the app, inviting the team, why someone cannot vote, the ∞ and ☕ cards, split votes, and where estimates are written in Jira."
+     "desc": "Answers to common questions about Planning poker+ for Jira: finding the app, inviting the team, why someone cannot vote, the ∞ and ☕ cards, split votes, and where estimates are written in Jira."
     },
     {
      "title": "Release notes",
@@ -73,7 +74,7 @@
     {
      "title": "Support",
      "url": "https://planning-poker.vudia.site/support.html",
-     "desc": "How to get help with Planning Poker for Jira, report a problem or request a feature."
+     "desc": "How to get help with Planning poker+ for Jira, report a problem or request a feature."
     }
    ]
   },
