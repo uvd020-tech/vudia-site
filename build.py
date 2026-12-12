@@ -15,6 +15,7 @@ GA_ID = "G-HLG2699H0J"
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["url"].rstrip("/")
+BRAND_MARK = "/assets/favicon.svg?v=3"
 TODAY = datetime.date.today().isoformat()
 
 # Same bots as planning-poker.vudia.site/robots.txt (checked 2026-11-22).
@@ -64,7 +65,8 @@ def layout(title, description, path, body, blocks, og_type="website"):
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
 <link rel="stylesheet" href="/assets/style.css">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -78,7 +80,7 @@ gtag('config', '{GA_ID}');
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>{e(SITE['name'])}</a>
+<a class="brand" href="/"><img class="mark" src="{BRAND_MARK}" alt="" width="26" height="26">{e(SITE['name'])}</a>
 <nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About</a></nav>
 </div></header>
 <main id="content"><div class="wrap">

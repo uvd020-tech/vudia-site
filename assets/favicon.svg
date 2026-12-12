@@ -1,10 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vudia">
   <defs>
-    <linearGradient id="vudia" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop stop-color="#6d4aff"/>
-      <stop offset="100%" stop-color="#1fb89a"/>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#a78bfa"/>
+      <stop offset=".5" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0%" y1="0%" x2="100%" y2="95%">
+      <stop stop-color="#2dd4bf"/>
+      <stop offset=".54" stop-color="#1fb89a"/>
+      <stop offset="1" stop-color="#5d78ec"/>
+    </linearGradient>
+    <linearGradient id="right" x1="80%" y1="0%" x2="15%" y2="96%">
+      <stop stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d4aff"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#vudia)"/>
-  <path d="M14 18h9l9 24 9-24h9L36 50h-8z" fill="#f1f3f9"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.5" fill="#0b0d14" stroke="url(#frame)" stroke-width="1.2"/>
+  <path d="M12 15.5h10.7c2.25 0 3.8.95 4.92 2.96l9.2 16.98L32 50.8z" fill="url(#left)"/>
+  <path d="M52 15.5H41.3c-2.25 0-3.8.95-4.92 2.96L26.45 41.1 32 50.8z" fill="url(#right)"/>
 </svg>

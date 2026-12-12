@@ -51,9 +51,7 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 }
 .brand:hover, .brand:focus-visible { color: var(--text); text-decoration: none; }
 .brand .mark {
-  width: 26px; height: 26px; border-radius: 8px; flex: none;
-  background: linear-gradient(135deg, #6d4aff, #1fb89a);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 18px rgba(109, 74, 255, .35);
+  width: 26px; height: 26px; display: block; flex: none;
 }
 nav.main a {
   margin-left: 26px; font-family: var(--mono); font-size: .86rem; letter-spacing: .14em; text-transform: uppercase;
