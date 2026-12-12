@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vudia"><rect width="64" height="64" rx="14" fill="#267cb9"/><path d="M14 18h9l9 24 9-24h9L36 50h-8z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vudia">
+  <defs>
+    <linearGradient id="vudia" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#6d4aff"/>
+      <stop offset="100%" stop-color="#1fb89a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#vudia)"/>
+  <path d="M14 18h9l9 24 9-24h9L36 50h-8z" fill="#f1f3f9"/>
+</svg>

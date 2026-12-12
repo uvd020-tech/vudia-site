@@ -4,9 +4,9 @@
  "email": "info@vudia.site",
  "securityEmail": "security@vudia.site",
  "hours": "Mon-Fri 10:00 AM - 7:00 PM GMT+3",
- "tagline": "Apps for teams that work in Jira",
+ "tagline": "Apps for teams that work in Jira and Confluence",
  "about": [
-  "Vudia is a software studio building focused apps for teams that work in Jira.",
+  "Vudia is a software studio building focused apps for teams that work in Jira and Confluence.",
   "Our goal is simple: solve real, everyday problems for agile and cross-functional teams with clean, intuitive tools that don't get in the way. No bloat, no unnecessary complexity, just apps that do their job well and are easy to set up.",
   "Have feedback, a bug to report, or an idea for a feature? Reach out anytime – we read every message and use it to shape what we build next."
  ],
@@ -260,6 +260,40 @@
      "title": "Finding stuck issues in Jira with JQL",
      "url": "https://aging.vudia.site/find-stuck-issues-jql",
      "desc": "Five JQL queries that list the work nobody is moving, using nothing but Jira itself, and the point where a query stops being enough."
+    }
+   ]
+  },
+  {
+   "slug": "spaceprint",
+   "name": "Spaceprint: Space Templates with Variables",
+   "platform": "Confluence",
+   "alsoKnownAs": [],
+   "tagline": "Create Confluence spaces from reusable templates with the project name, owner and date filled in",
+   "description": "Save an existing Confluence space as a template for new projects, clients or teams. Spaceprint copies the page tree and folders, fills in variables in titles and page text, and shows a report when the copy is complete.",
+   "listing": "https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables",
+   "docsHome": "https://spaceprint.vudia.site/",
+   "privacy": "https://spaceprint.vudia.site/privacy.html",
+   "security": "https://spaceprint.vudia.site/security.html",
+   "facts": [
+    "Confluence Cloud app, built on Atlassian Forge",
+    "Runs on Atlassian infrastructure and declares no external permissions",
+    "Attachments, page labels, restrictions, space roles and the space description can be included in the template"
+   ],
+   "docPages": [
+    {
+     "title": "Quick start",
+     "url": "https://spaceprint.vudia.site/#quick-start",
+     "desc": "Save a template, then use it to create a new Confluence space."
+    },
+    {
+     "title": "Variables",
+     "url": "https://spaceprint.vudia.site/#variables",
+     "desc": "Fill in the project name, owner and date in page titles, folder titles and page text."
+    },
+    {
+     "title": "FAQ",
+     "url": "https://spaceprint.vudia.site/faq.html",
+     "desc": "See what Spaceprint copies, which permissions apply and what to do if a copy is incomplete."
     }
    ]
   }

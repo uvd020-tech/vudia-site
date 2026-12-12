@@ -64,7 +64,7 @@ def layout(title, description, path, body, blocks, og_type="website"):
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
 <link rel="stylesheet" href="/assets/style.css">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -108,15 +108,15 @@ def logo(a, cls="logo"):
 
 
 def hero_title(text):
-    """White headline with the last two words in the banner gradient."""
-    words = text.split()
-    if len(words) < 3:
+    """Highlight the product names at the end of the homepage headline."""
+    words = text.rsplit(" ", 3)
+    if len(words) < 4:
         return e(text)
-    return f"{e(' '.join(words[:-2]))} <em>{e(' '.join(words[-2:]))}</em>"
+    return f"{e(words[0])} <em>{e(' '.join(words[1:]))}</em>"
 
 
 def app_summary():
-    return "estimation, default values, project cost and time in status"
+    return "estimation, default values, project cost, time in status and reusable space templates"
 
 
 def home():
@@ -130,7 +130,7 @@ def home():
 </article>"""
         )
     body = f"""<section class="hero">
-<p class="eyebrow">Apps for Jira Cloud</p>
+<p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>
 <p class="lead">{e(SITE['about'][0])}</p>
 </section>
@@ -139,10 +139,10 @@ def home():
 {chr(10).join(cards)}
 </div>
 <h2>About Vudia</h2>
-<p>{e(SITE['about'][1])} All our apps are Jira Cloud apps built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
+<p>{e(SITE['about'][1])} Our apps are built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
 <p>{e(SITE['about'][2])} Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. <a href="/about/">More about Vudia</a>.</p>"""
-    title = "Vudia – Apps for Jira on the Atlassian Marketplace"
-    desc = f"{SITE['about'][0]} Apps for Jira Cloud: {app_summary()}."
+    title = "Vudia – Apps for Jira and Confluence on the Atlassian Marketplace"
+    desc = f"{SITE['about'][0]} Explore apps for {app_summary()}."
     blocks = [
         org(),
         {"@type": "WebSite", "name": SITE["name"], "url": BASE + "/", "description": desc},
@@ -186,6 +186,7 @@ def about():
 
 
 def app_page(a):
+    platform = a.get("platform", "Jira")
     facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
     aka = ""
     if a["alsoKnownAs"]:
@@ -195,7 +196,7 @@ def app_page(a):
         for d in a["docPages"]
     )
     body = f"""<p class="crumbs"><a href="/">{e(SITE['name'])}</a> / <a href="/#apps">Apps</a> / {e(a['name'])}</p>
-<div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for Jira Cloud</p><h1>{e(a['name'])}</h1></div></div>
+<div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for {e(platform)} Cloud</p><h1>{e(a['name'])}</h1></div></div>
 <p class="lead">{e(a['tagline'])}.</p>
 <p>{e(a['description'])}</p>
 <p><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
@@ -222,8 +223,8 @@ def app_page(a):
         "name": a["name"],
         "description": a["description"],
         "applicationCategory": "BusinessApplication",
-        "applicationSuite": "Jira",
-        "operatingSystem": "Jira Cloud (Atlassian Forge)",
+        "applicationSuite": platform,
+        "operatingSystem": f"{platform} Cloud (Atlassian Forge)",
         "url": a["listing"],
         "publisher": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/", "email": SITE["email"]},
     }
@@ -264,8 +265,8 @@ def sitemap():
 
 def llms():
     L = [f"# {SITE['name']}", "",
-         f"> {SITE['about'][0]} Apps for Jira Cloud: {app_summary()}.", "",
-         "Vudia apps are Jira Cloud apps built on Atlassian Forge and listed on the Atlassian Marketplace.",
+         f"> {SITE['about'][0]} Explore apps for {app_summary()}.", "",
+         "Vudia apps are built on Atlassian Forge and listed on the Atlassian Marketplace.",
          f"Vendor page on the Atlassian Marketplace: {SITE['marketplaceVendor']}",
          f"Support: {SITE['email']}", "", "## Apps", ""]
     for a in SITE["apps"]:
@@ -281,7 +282,7 @@ def llms():
           f"- [About Vudia]({BASE}/about/): Who we are, how to contact us and where to report a security issue."]
     L += ["", "## Policies", ""]
     for a in SITE["apps"]:
-        L.append(f"- [{a['name']} privacy policy]({a['privacy']}): What {a['name']} reads from Jira and what it stores.")
+        L.append(f"- [{a['name']} privacy policy]({a['privacy']}): What {a['name']} reads from {a.get('platform', 'Jira')} and what it stores.")
         L.append(f"- [{a['name']} security policy]({a['security']}): How {a['name']} is built and how to report a security issue.")
     L += ["", "## Sitemap", "",
           f"- [XML sitemap]({BASE}/sitemap.xml): Every page of vudia.site.", ""]
