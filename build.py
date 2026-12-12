@@ -120,23 +120,32 @@ def app_summary():
 
 
 def home():
-    cards = []
+    cards_by_platform = {}
     for a in SITE["apps"]:
-        cards.append(
+        platform = a.get("platform", "Jira")
+        cards_by_platform.setdefault(platform, []).append(
             f"""<article class="card">
 <div class="card-head">{logo(a)}<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3></div>
 <p>{e(a['tagline'])}.</p>
 <p class="links"><a href="{app_url(a)}">Details</a><a href="{e(a['listing'])}">Atlassian Marketplace</a><a href="{e(a['docsHome'])}">Documentation</a></p>
 </article>"""
         )
+    app_sections = "\n".join(
+        f"""<section aria-labelledby="apps-{e(platform.lower())}">
+<h2 id="apps-{e(platform.lower())}">Apps for {e(platform)}</h2>
+<div class="grid">
+{chr(10).join(cards)}
+</div>
+</section>"""
+        for platform, cards in cards_by_platform.items()
+    )
     body = f"""<section class="hero">
 <p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>
 <p class="lead">{e(SITE['about'][0])}</p>
 </section>
-<h2 id="apps">Apps</h2>
-<div class="grid">
-{chr(10).join(cards)}
+<div id="apps">
+{app_sections}
 </div>
 <h2>About Vudia</h2>
 <p>{e(SITE['about'][1])} Our apps are built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
