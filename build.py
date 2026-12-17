@@ -67,7 +67,7 @@ def layout(title, description, path, body, blocks, og_type="website"):
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -206,17 +206,25 @@ def app_page(a):
         f'<div><dt><a href="{e(d["url"])}">{e(d["title"])}</a></dt><dd>{e(d["desc"])}</dd></div>'
         for d in a["docPages"]
     )
+    uses = ""
+    if a.get("useCases"):
+        items = "\n".join(f"<li><strong>{e(u['title'])}.</strong> {e(u['text'])}</li>" for u in a["useCases"])
+        uses = f"<h2>What you can do with {e(a['name'])}</h2>\n<ul class=\"plain\">\n{items}\n</ul>\n"
+    faq = ""
+    if a.get("faq"):
+        items = "\n".join(f"<div><dt>{e(f['q'])}</dt><dd>{e(f['a'])}</dd></div>" for f in a["faq"])
+        faq = f"<h2>Questions and answers</h2>\n<dl class=\"faq\">\n{items}\n</dl>\n"
     body = f"""<p class="crumbs"><a href="/">{e(SITE['name'])}</a> / <a href="/#apps">Apps</a> / {e(a['name'])}</p>
 <div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for {e(platform)} Cloud</p><h1>{e(a['name'])}</h1></div></div>
 <p class="lead">{e(a['tagline'])}.</p>
 <p>{e(a['description'])}</p>
 <p><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
-<h2>At a glance</h2>
+{uses}<h2>At a glance</h2>
 <ul class="plain">
 {aka}{facts}
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
-<h2>Documentation</h2>
+{faq}<h2>Documentation</h2>
 <dl class="docs">
 {docs}
 </dl>
@@ -244,6 +252,9 @@ def app_page(a):
     blocks = [
         org(),
         app_ld,
+    ] + ([{"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in a["faq"]
+    ]}] if a.get("faq") else []) + [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Apps", "item": BASE + "/#apps"},

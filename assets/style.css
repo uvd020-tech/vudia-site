@@ -120,11 +120,11 @@ p { margin: 0 0 16px; }
 ul.plain { padding-left: 1.2em; margin: 0 0 16px; color: var(--muted); }
 ul.plain li { margin-bottom: 6px; }
 ul.plain li::marker { color: var(--teal-deep); }
-dl.docs { margin: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
-dl.docs div { padding: 14px 20px; border-top: 1px solid var(--line); }
-dl.docs div:first-child { border-top: 0; }
-dl.docs dt { font-weight: 600; }
-dl.docs dd { margin: 2px 0 0; color: var(--muted); font-size: .97rem; }
+dl.docs, dl.faq { margin: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+dl.docs div, dl.faq div { padding: 14px 20px; border-top: 1px solid var(--line); }
+dl.docs div:first-child, dl.faq div:first-child { border-top: 0; }
+dl.docs dt, dl.faq dt { font-weight: 600; }
+dl.docs dd, dl.faq dd { margin: 2px 0 0; color: var(--muted); font-size: .97rem; }
 .note { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 0 0 16px; }
 
 footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--faint); font-size: .92rem; }

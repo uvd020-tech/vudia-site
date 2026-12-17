@@ -374,7 +374,87 @@
      "desc": "User-visible changes to CRM, newest first."
     }
    ],
-   "seoTitle": "CRM for Jira: leads, deals and contacts inside Jira – Vudia"
+   "seoTitle": "CRM for Jira: leads, deals and contacts inside Jira – Vudia",
+   "useCases": [
+    {
+     "title": "Track leads and turn the good ones into deals",
+     "text": "Capture prospects, rate and assign them, and work them through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified, convert it: the deal is created and linked, so you always see where it came from. Leads stay out of your forecast until they become deals."
+    },
+    {
+     "title": "Run a sales pipeline on a board",
+     "text": "Deals move through the stages of your pipeline (New, Discovery, Negotiation, Proposal, Won, Lost by default), on a drag-and-drop board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged. Administrators can rename, add and remove stages."
+    },
+    {
+     "title": "Forecast with weighted pipeline",
+     "text": "Every stage has a win probability, and the weighted pipeline multiplies each open deal's amount by it, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason, which turns \"we keep losing on price\" into a number in the reports."
+    },
+    {
+     "title": "See the customer behind a Jira work item",
+     "text": "Link leads, contacts, companies and deals to the Jira work items that deliver them. Every work item gets a CRM panel with its customer and deal, and linked work items can be found with JQL by deal stage, owner, lead status or company."
+    },
+    {
+     "title": "Keep customers, companies and products in one place",
+     "text": "Contacts belong to companies, and a company can have a parent. Attach products from your catalogue to a deal and its amount follows. Add custom text, number, date and dropdown fields, and merge duplicates."
+    },
+    {
+     "title": "Report on sales from the dashboard",
+     "text": "The dashboard shows open deals, pipeline value, weighted pipeline, revenue won, win rate and conversion rate against the previous period, plus a conversion funnel and revenue by month. Seven ready-made reports export to CSV."
+    },
+    {
+     "title": "Bring your data in and automate the routine",
+     "text": "Import contacts, companies, leads, deals and products from a .csv or .xlsx file with a five-step wizard. Jira Automation rules can move deals, create leads, add notes and create tasks, for example: when a work item moves to Done, move its deals to Won."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is CRM for Jira?",
+     "a": "CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place."
+    },
+    {
+     "q": "Do I need a separate login?",
+     "a": "No. You use your Jira account and open the app from the Apps menu in the Jira sidebar."
+    },
+    {
+     "q": "Does the app change anything in Jira?",
+     "a": "Only its own read-only CRM fields on work items linked to a record, so that JQL can find them. It never creates, transitions or comments on a work item, and it changes no other field."
+    },
+    {
+     "q": "Can I change the pipeline stages?",
+     "a": "Yes. An Administrator, or anyone whose role includes Deal stages, can rename, add and remove stages, up to 12 before Won and Lost. There is one pipeline per site."
+    },
+    {
+     "q": "Can I drag deals between columns?",
+     "a": "Yes. Drag a card to another column on the board. Won and Lost ask for a reason first."
+    },
+    {
+     "q": "Can I add my own fields?",
+     "a": "Yes. Text, number, date and dropdown fields can be added to contacts, companies, deals and leads."
+    },
+    {
+     "q": "Can I import data from a spreadsheet?",
+     "a": "Yes. Import contacts, companies, leads, deals and products from a .csv or .xlsx file of up to 5,000 rows, and tasks from CSV. You can export CSV from any list."
+    },
+    {
+     "q": "Does it work with Jira Automation?",
+     "a": "Yes, as actions: a rule can move deals, create a lead, add a note or create a task. A change in the CRM cannot start a rule."
+    },
+    {
+     "q": "Who can see and change what?",
+     "a": "Every person has a role. Administrator, User and Viewer are built in, and you can create custom roles that control which sections a person sees and what they can change."
+    },
+    {
+     "q": "Can I send email or log meetings from the app?",
+     "a": "No. The app does not connect to email or a calendar. Write what happened as a note, and add a task for what comes next."
+    },
+    {
+     "q": "How many records can it hold?",
+     "a": "Each section is designed for up to 5,000 records."
+    },
+    {
+     "q": "Where is the data stored?",
+     "a": "In Atlassian's storage for the app, on your own Atlassian site. The app has no servers of its own."
+    }
+   ]
   },
   {
    "slug": "sumgrid",
