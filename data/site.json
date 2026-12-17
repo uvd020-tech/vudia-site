@@ -236,33 +236,175 @@
    ]
   },
   {
-   "slug": "time-in-status-gadget",
-   "name": "Time in Status + Gadget",
+   "slug": "crm-for-jira",
+   "name": "CRM",
    "alsoKnownAs": [
+    "CRM for Jira"
+   ],
+   "tagline": "A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them",
+   "description": "Keep leads, deals, contacts, companies, products and tasks in one place, linked to the Jira work items that deliver them, so you always know what is closing next and where sales stand. Pipeline board, dashboard, reports, CSV import, roles, custom fields and Jira Automation.",
+   "listing": "https://marketplace.atlassian.com/apps/3433374711/crm",
+   "docsHome": "https://crm.vudia.site/",
+   "privacy": "https://crm.vudia.site/privacy.html",
+   "security": "https://crm.vudia.site/security.html",
+   "facts": [
+    "Jira Cloud app, built on Atlassian Forge",
+    "Runs on Atlassian infrastructure and stores no data outside Atlassian",
+    "Free for up to 10 users"
+   ],
+   "docPages": [
+    {
+     "title": "Quick start",
+     "url": "https://crm.vudia.site/quick-start.html",
+     "desc": "Add a lead, convert it into a deal, win it and see it in the numbers, in about ten minutes. The same example is used throughout these docs."
+    },
+    {
+     "title": "Leads, deals and the pipeline",
+     "url": "https://crm.vudia.site/pipeline.html",
+     "desc": "How a prospect becomes a sale: the statuses, the deal stages, win probability and the weighted forecast."
+    },
+    {
+     "title": "Records, notes and timeline",
+     "url": "https://crm.vudia.site/records.html",
+     "desc": "The card you get when you open any record, and the three tabs on it: tasks, notes and timeline."
+    },
+    {
+     "title": "Leads",
+     "url": "https://crm.vudia.site/leads.html",
+     "desc": "Capture prospects, rate and assign them, work them on a board or in a table, and convert the good ones into deals."
+    },
+    {
+     "title": "Deals",
+     "url": "https://crm.vudia.site/deals.html",
+     "desc": "Create deals, move them through the pipeline on a board or in a table, attach products, and close them as won or lost."
+    },
+    {
+     "title": "Contacts and companies",
+     "url": "https://crm.vudia.site/contacts-companies.html",
+     "desc": "Keep the people and organisations you sell to, link them to each other, and merge duplicates."
+    },
+    {
+     "title": "Products",
+     "url": "https://crm.vudia.site/products.html",
+     "desc": "A catalogue of what you sell, with price, cost and margin, ready to attach to leads and deals."
+    },
+    {
+     "title": "Tasks",
+     "url": "https://crm.vudia.site/tasks.html",
+     "desc": "To-dos, calls, emails and meetings, with due dates and priorities, on their own list or on any record."
+    },
+    {
+     "title": "Search and filters",
+     "url": "https://crm.vudia.site/finding.html",
+     "desc": "Find a record in seconds and narrow a list to what matters today."
+    },
+    {
+     "title": "Bulk actions, import and export",
+     "url": "https://crm.vudia.site/bulk-csv.html",
+     "desc": "Change many records at once, bring in existing data from a spreadsheet, and take data out."
+    },
+    {
+     "title": "Dashboard",
+     "url": "https://crm.vudia.site/dashboard.html",
+     "desc": "Where sales stand at a glance: headline figures against the period before, the conversion funnel, revenue by month, and the deals and tasks that come next."
+    },
+    {
+     "title": "Reports",
+     "url": "https://crm.vudia.site/reports.html",
+     "desc": "Seven ready-made reports, each a table with a Total row, a period where it has one, and CSV export."
+    },
+    {
+     "title": "Activities",
+     "url": "https://crm.vudia.site/activities.html",
+     "desc": "The audit trail: who created, changed, reassigned, converted, merged or deleted what, and when."
+    },
+    {
+     "title": "Settings",
+     "url": "https://crm.vudia.site/settings.html",
+     "desc": "The currency, the stale-deal threshold, your deal stages, lead statuses and value lists, custom fields, users and roles, and the data tools."
+    },
+    {
+     "title": "Custom fields",
+     "url": "https://crm.vudia.site/custom-fields.html",
+     "desc": "Add fields of your own to contacts, companies, deals and leads: text, number, date or dropdown."
+    },
+    {
+     "title": "Linking to Jira and sharing records",
+     "url": "https://crm.vudia.site/jira.html",
+     "desc": "Connect records to the Jira work items that deliver them, see the customer on the work item, and send a colleague straight to a record."
+    },
+    {
+     "title": "Finding work items with JQL",
+     "url": "https://crm.vudia.site/jql.html",
+     "desc": "Search Jira work items by deal stage, owner, lead status or company, and use the results in filters and boards."
+    },
+    {
+     "title": "Jira Automation",
+     "url": "https://crm.vudia.site/automation.html",
+     "desc": "Add CRM steps to a Jira Automation rule, so that something happening in Jira updates the CRM."
+    },
+    {
+     "title": "Limits and behaviour",
+     "url": "https://crm.vudia.site/limits.html",
+     "desc": "Every limit and fixed behaviour in one place: sizes, formats and what happens at the edges."
+    },
+    {
+     "title": "Permissions and access",
+     "url": "https://crm.vudia.site/permissions.html",
+     "desc": "Roles and permissions: who can see and change what in the app, and which Jira permissions the app itself asks for."
+    },
+    {
+     "title": "Glossary",
+     "url": "https://crm.vudia.site/glossary.html",
+     "desc": "The terms used across these docs and in the app, in one place."
+    },
+    {
+     "title": "Troubleshooting",
+     "url": "https://crm.vudia.site/troubleshooting.html",
+     "desc": "Symptom, likely cause and what to do, for the problems people meet most often."
+    },
+    {
+     "title": "FAQ and support",
+     "url": "https://crm.vudia.site/faq.html",
+     "desc": "Short answers to common questions, and how to reach support."
+    },
+    {
+     "title": "What's new",
+     "url": "https://crm.vudia.site/changelog.html",
+     "desc": "User-visible changes to CRM, newest first."
+    }
+   ],
+   "seoTitle": "CRM for Jira: leads, deals and contacts inside Jira – Vudia"
+  },
+  {
+   "slug": "sumgrid",
+   "name": "Sumgrid: Pivot Tables & Sums for Jira",
+   "alsoKnownAs": [
+    "Time in Status + Gadget",
     "Time in Status Gadget for Jira"
    ],
-   "tagline": "How long every open issue has sat in its status, oldest first, right on your Jira dashboard",
-   "description": "Time in status for open work: how long each issue has been in progress, waiting in To Do or untouched, oldest first, flagged late or overdue against your team's own pace. A live dashboard gadget, not a history report.",
-   "listing": "https://marketplace.atlassian.com/apps/3362333248/time-in-status-gadget",
+   "tagline": "Pivot tables for Jira work items: group by assignee, sprint, epic or any field and add up story points, estimates or time spent",
+   "description": "Build pivot tables from Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards. Export to Excel or CSV.",
+   "listing": "https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira",
    "docsHome": "https://aging.vudia.site/",
    "privacy": "https://aging.vudia.site/privacy",
    "security": "https://aging.vudia.site/security",
    "facts": [
     "Jira Cloud app, built on Atlassian Forge",
+    "Reads work items in your browser with your own Jira permissions and writes nothing back to Jira",
     "Free for up to 10 users"
    ],
    "docPages": [
     {
      "title": "Overview and user guide",
      "url": "https://aging.vudia.site/",
-     "desc": "A Jira dashboard gadget that lists the work nobody is moving: time in progress, time waiting to start or time since last update, against a threshold you set, plus a time-in-status panel on every issue."
-    },
-    {
-     "title": "Finding stuck issues in Jira with JQL",
-     "url": "https://aging.vudia.site/find-stuck-issues-jql",
-     "desc": "Five JQL queries that list the work nobody is moving, using nothing but Jira itself, and the point where a query stops being enough."
+     "desc": "Building pivot reports from a space, filter, board or JQL; rows, columns and values; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits."
     }
-   ]
+   ],
+   "redirectFrom": [
+    "time-in-status-gadget"
+   ],
+   "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia"
   },
   {
    "slug": "spaceprint",

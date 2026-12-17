@@ -118,7 +118,7 @@ def hero_title(text):
 
 
 def app_summary():
-    return "estimation, default values, project cost, time in status and reusable space templates"
+    return "estimation, default values, project cost, CRM, pivot tables and reusable space templates"
 
 
 def home():
@@ -227,7 +227,7 @@ def app_page(a):
 </ul>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>"""
-    title = f"{a['name']} – {SITE['name']}"
+    title = a.get("seoTitle") or f"{a['name']} – {SITE['name']}"
     desc = a["tagline"] + "."
     app_ld = {
         "@type": "SoftwareApplication",
@@ -251,6 +251,25 @@ def app_page(a):
         ]},
     ]
     write(f"apps/{a['slug']}/index.html", layout(title, desc, app_url(a), body, blocks))
+
+
+def redirects():
+    """Stub pages for renamed app slugs: GitHub Pages has no server redirects."""
+    for a in SITE["apps"]:
+        for old in a.get("redirectFrom", []):
+            target = BASE + app_url(a)
+            write(f"apps/{old}/index.html", f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{e(a['name'])} – {e(SITE['name'])}</title>
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<meta name="robots" content="noindex">
+</head>
+<body><p>This page moved to <a href="{target}">{e(a['name'])}</a>.</p></body>
+</html>
+""")
 
 
 def not_found():
@@ -305,6 +324,7 @@ if __name__ == "__main__":
     about()
     for app in SITE["apps"]:
         app_page(app)
+    redirects()
     not_found()
     robots()
     sitemap()

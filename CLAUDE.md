@@ -41,6 +41,14 @@ marketplace-apps-status.md`).
   notes» в `docPages`. У Cost Tracker есть свой `changelog.html`, у Time in Status страницы нет.
 - В публичных текстах вместо длинного тире стоит короткое «–» (просьба Влада 30.11.2026).
 
+## Обновление 17.12.2026
+- Добавлено CRM (листинг 3433374711, название листинга «CRM», на сайте slug `crm-for-jira`, `seoTitle` «CRM for Jira: …»).
+- Time in Status + Gadget переименован в Sumgrid (листинг 3362333248, slug `sumgrid`). Старый адрес `apps/time-in-status-gadget/`
+  остался заглушкой с canonical и meta refresh (поле `redirectFrom` в `site.json`, `redirects()` в `build.py`); в sitemap его нет.
+- Тексты CRM и Sumgrid взяты из `llms.txt` и meta-описаний сайтов crm.vudia.site и aging.vudia.site.
+- Fieldcraft (Custom Fields+) не добавлен: листинг на проверке Atlassian.
+- Сборка на Python 3.9: `newline=` в `write_text` не поддерживается, нужна обёртка, патчащая `Path.write_text`.
+
 ## Правила
 - Тексты не придумывать: новый факт — с источником в этом файле. Цифр установок, клиентов,
   рейтингов не писать (устаревают); `AggregateRating` и `Offer` в разметку не добавлять.
