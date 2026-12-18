@@ -72,8 +72,8 @@ nav.main a {
   padding: 8px 16px; border-radius: 999px; font-size: .98rem; font-weight: 500; color: var(--ink);
 }
 nav.main a:hover, nav.main a:focus-visible { background: rgba(255, 255, 255, .8); color: var(--violet); text-decoration: none; }
-nav.main a.cta { margin-left: 10px; background: var(--ink); color: #fff; padding: 9px 18px; font-weight: 600; }
-nav.main a.cta:hover, nav.main a.cta:focus-visible { background: #2b2150; color: #fff; }
+nav.main a.cta { margin-left: 10px; background: rgba(255, 255, 255, .55); color: var(--ink); border: 1px solid rgba(255, 255, 255, .95); padding: 8px 16px; font-size: .9rem; font-weight: 500; }
+nav.main a.cta:hover, nav.main a.cta:focus-visible { background: #fff; color: var(--violet); }
 
 main { padding: 64px 0 88px; }
 h1 { font-size: 3.1rem; line-height: 1.08; letter-spacing: -.025em; font-weight: 600; margin: 0 0 18px; color: var(--ink); }
