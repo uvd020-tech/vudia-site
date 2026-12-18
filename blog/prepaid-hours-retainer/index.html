@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retainers in Jira: how to know when a client&#x27;s prepaid hours run out – Vudia</title>
+<meta name="description" content="How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.">
+<link rel="canonical" href="https://vudia.site/blog/prepaid-hours-retainer/">
+<meta property="og:title" content="Retainers in Jira: how to know when a client&#x27;s prepaid hours run out – Vudia">
+<meta property="og:description" content="How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.">
+<meta property="og:url" content="https://vudia.site/blog/prepaid-hours-retainer/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Retainers in Jira: how to know when a client's prepaid hours run out",
+ "description": "How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "mainEntityOfPage": "https://vudia.site/blog/prepaid-hours-retainer/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I need to log time somewhere new?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Cost Tracker reads the worklogs your team already logs in Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the package roll over to the next month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, for monthly packages. Tick the carry-over option and unused hours are added to the next month. An overrun is taken from it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can set up a package?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only Jira site administrators, as with any cost account. Everyone can see the Prepaid hours tab and export a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I give the customer the numbers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Export a month to XLSX from the package page: it contains the package, the balance and the list of issues."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Retainers in Jira: how to know when a client's prepaid hours run out",
+   "item": "https://vudia.site/blog/prepaid-hours-retainer/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 18, 2026</span><span>6 min read</span></p>
+<h1 class="art-title">Retainers in Jira: how to know when a client&#x27;s prepaid hours run out</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A client pays for 40 hours a month. The team works on their requests all month. Somewhere around the third week somebody asks: <strong>how many hours are left?</strong> And the honest answer is usually 'let me check', followed by a spreadsheet.</p>
+<p>If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a>, including a warning before the package runs out.</p>
+<p class="in-short"><strong>In short:</strong> Create a cost account whose JQL finds the client's work items, add a prepaid hours package to it, and set the share at which it counts as running low. Cost Tracker draws the package down with the time logged on those items and shows hours left, a status and the expected run-out date.</p>
+<h2 id="problem">Why a retainer is hard to watch</h2>
+<p>A retainer, or a block of hours, is time a customer has paid for in advance. It looks simple, but three things make it awkward to follow by hand:</p><ul><li>The work is spread over many issues, often in several projects.</li><li>The period resets every month, and sometimes unused hours roll over.</li><li>The customer expects to hear about it <em>before</em> the hours are gone, not after.</li></ul><p>Cost Tracker attaches the package to a cost account and draws it down with the time already logged on that account's issues, so nobody logs hours a second time.</p>
+<h2 id="account">Step 1: define the client&#x27;s work as a cost account</h2>
+<p>A cost account is a named bucket of work, defined by a search rather than by a field on your issues. Open <strong>Setup → Accounts</strong> and create an account for the client. Its JQL decides which issues count against the package, for example:</p><pre><code>project = SUP AND labels = acme</code></pre><p>You can also pick Jira spaces from a list or a saved filter. Only Jira site administrators can create accounts, and there can be up to 20 of them.</p>
+<h2 id="package">Step 2: add the package</h2>
+<p>In the account's <strong>Prepaid hours</strong> section, fill in:</p><ul><li><strong>Hours:</strong> the size of the package.</li><li><strong>Renews:</strong> <em>Every month</em> (the hours are given again each calendar month) or <em>One block of hours</em> (one amount for the whole contract).</li><li><strong>Starts</strong> and, optionally, <strong>Ends:</strong> work logged before the start date does not count. A monthly package with no end date keeps renewing.</li><li><strong>Warn at:</strong> the share of hours after which the package is marked as running low. The default is 80%.</li><li><strong>Carry over:</strong> for monthly packages, tick it if your contract rolls unused hours into the next month. An overrun is then taken from the next month.</li></ul>
+<h2 id="balance">Step 3: read the balance</h2>
+<p>The <strong>Prepaid hours</strong> tab lists every account with a package: the customer, the package, a bar for the current period, the hours left, a status and the date the hours are expected to run out at the current pace. A note at the top lists the packages that need attention.</p><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>On track</td><td>Less than the warning share is used</td></tr><tr><td>Running low</td><td>The warning share is reached</td></tr><tr><td>Over</td><td>More hours were logged than the period had</td></tr><tr><td>Not started, Ended</td><td>Today is before the start date or after the end date</td></tr></tbody></table><p>Click an account to open its package. You see Included, Used, Left and the run-out date for the current period, a month-by-month table with carry-over and balance, and the issues worked on in each month, largest first.</p>
+<h2 id="statement">Send the customer a statement</h2>
+<p>From the package page, <strong>Export to XLSX</strong> saves the chosen month as a file: the package, the balance and the list of issues with their hours. It is a ready attachment for the monthly email to the customer, and it removes the end-of-month hunt through worklogs.</p>
+<h2 id="example">A worked example</h2>
+<p>The numbers below are made up to show how the package behaves.</p><table><thead><tr><th></th><th>Hours</th></tr></thead><tbody><tr><td>Monthly package</td><td>40</td></tr><tr><td>Hours carried in from last month</td><td>3</td></tr><tr><td>Included this month</td><td>43</td></tr><tr><td>Used by day 18</td><td>36</td></tr><tr><td>Left</td><td>7</td></tr></tbody></table><p>At a warning level of 80%, the package turns to <em>Running low</em> once 34.4 of the 43 hours are used, so on day 18 it already shows it. With the run-out date on the page, you can write to the customer while there is still time to agree on extra hours.</p>
+<h2 id="counting">How hours are counted</h2>
+<ul><li>Every worklog on an issue that matches the account's JQL counts, anywhere on the site. Unlike cost, a package is not limited to one cost project's scope.</li><li>A worklog counts in the period of the day it was logged for.</li><li>An issue counts against every package whose JQL it matches. The rule that sends an issue to the first account applies to rates, not to packages.</li><li>Up to 500 issues are read per package. If more match, the page says the figures are incomplete: narrow the account's JQL.</li><li>Results are kept for about 15 minutes. Refresh recounts at once.</li><li>The figures come from the worklogs you can see, so a person without access to some issues sees a smaller use.</li></ul>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Do I need to log time somewhere new?</summary><p>No. Cost Tracker reads the worklogs your team already logs in Jira.</p></details>
+<details class="qa"><summary>Can the package roll over to the next month?</summary><p>Yes, for monthly packages. Tick the carry-over option and unused hours are added to the next month. An overrun is taken from it.</p></details>
+<details class="qa"><summary>Who can set up a package?</summary><p>Only Jira site administrators, as with any cost account. Everyone can see the Prepaid hours tab and export a month.</p></details>
+<details class="qa"><summary>Can I give the customer the numbers?</summary><p>Yes. Export a month to XLSX from the package page: it contains the package, the balance and the list of issues.</p></details>
+</div>
+<div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#problem">Why a retainer is hard to watch</a></li><li><a href="#account">Step 1: define the client&#x27;s work as a cost account</a></li><li><a href="#package">Step 2: add the package</a></li><li><a href="#balance">Step 3: read the balance</a></li><li><a href="#statement">Send the customer a statement</a></li><li><a href="#example">A worked example</a></li><li><a href="#counting">How hours are counted</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

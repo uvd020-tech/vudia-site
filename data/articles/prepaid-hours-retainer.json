@@ -1,0 +1,64 @@
+{
+ "title": "Retainers in Jira: how to know when a client's prepaid hours run out",
+ "description": "How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.",
+ "intro": [
+  "A client pays for 40 hours a month. The team works on their requests all month. Somewhere around the third week somebody asks: <strong>how many hours are left?</strong> And the honest answer is usually 'let me check', followed by a spreadsheet.",
+  "If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href=\"/apps/cost-tracker-for-jira/\">Cost Tracker ++ for Jira</a>, including a warning before the package runs out."
+ ],
+ "short": "Create a cost account whose JQL finds the client's work items, add a prepaid hours package to it, and set the share at which it counts as running low. Cost Tracker draws the package down with the time logged on those items and shows hours left, a status and the expected run-out date.",
+ "sections": [
+  {
+   "id": "problem",
+   "title": "Why a retainer is hard to watch",
+   "html": "<p>A retainer, or a block of hours, is time a customer has paid for in advance. It looks simple, but three things make it awkward to follow by hand:</p><ul><li>The work is spread over many issues, often in several projects.</li><li>The period resets every month, and sometimes unused hours roll over.</li><li>The customer expects to hear about it <em>before</em> the hours are gone, not after.</li></ul><p>Cost Tracker attaches the package to a cost account and draws it down with the time already logged on that account's issues, so nobody logs hours a second time.</p>"
+  },
+  {
+   "id": "account",
+   "title": "Step 1: define the client's work as a cost account",
+   "html": "<p>A cost account is a named bucket of work, defined by a search rather than by a field on your issues. Open <strong>Setup → Accounts</strong> and create an account for the client. Its JQL decides which issues count against the package, for example:</p><pre><code>project = SUP AND labels = acme</code></pre><p>You can also pick Jira spaces from a list or a saved filter. Only Jira site administrators can create accounts, and there can be up to 20 of them.</p>"
+  },
+  {
+   "id": "package",
+   "title": "Step 2: add the package",
+   "html": "<p>In the account's <strong>Prepaid hours</strong> section, fill in:</p><ul><li><strong>Hours:</strong> the size of the package.</li><li><strong>Renews:</strong> <em>Every month</em> (the hours are given again each calendar month) or <em>One block of hours</em> (one amount for the whole contract).</li><li><strong>Starts</strong> and, optionally, <strong>Ends:</strong> work logged before the start date does not count. A monthly package with no end date keeps renewing.</li><li><strong>Warn at:</strong> the share of hours after which the package is marked as running low. The default is 80%.</li><li><strong>Carry over:</strong> for monthly packages, tick it if your contract rolls unused hours into the next month. An overrun is then taken from the next month.</li></ul>"
+  },
+  {
+   "id": "balance",
+   "title": "Step 3: read the balance",
+   "html": "<p>The <strong>Prepaid hours</strong> tab lists every account with a package: the customer, the package, a bar for the current period, the hours left, a status and the date the hours are expected to run out at the current pace. A note at the top lists the packages that need attention.</p><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>On track</td><td>Less than the warning share is used</td></tr><tr><td>Running low</td><td>The warning share is reached</td></tr><tr><td>Over</td><td>More hours were logged than the period had</td></tr><tr><td>Not started, Ended</td><td>Today is before the start date or after the end date</td></tr></tbody></table><p>Click an account to open its package. You see Included, Used, Left and the run-out date for the current period, a month-by-month table with carry-over and balance, and the issues worked on in each month, largest first.</p>"
+  },
+  {
+   "id": "statement",
+   "title": "Send the customer a statement",
+   "html": "<p>From the package page, <strong>Export to XLSX</strong> saves the chosen month as a file: the package, the balance and the list of issues with their hours. It is a ready attachment for the monthly email to the customer, and it removes the end-of-month hunt through worklogs.</p>"
+  },
+  {
+   "id": "example",
+   "title": "A worked example",
+   "html": "<p>The numbers below are made up to show how the package behaves.</p><table><thead><tr><th></th><th>Hours</th></tr></thead><tbody><tr><td>Monthly package</td><td>40</td></tr><tr><td>Hours carried in from last month</td><td>3</td></tr><tr><td>Included this month</td><td>43</td></tr><tr><td>Used by day 18</td><td>36</td></tr><tr><td>Left</td><td>7</td></tr></tbody></table><p>At a warning level of 80%, the package turns to <em>Running low</em> once 34.4 of the 43 hours are used, so on day 18 it already shows it. With the run-out date on the page, you can write to the customer while there is still time to agree on extra hours.</p>"
+  },
+  {
+   "id": "counting",
+   "title": "How hours are counted",
+   "html": "<ul><li>Every worklog on an issue that matches the account's JQL counts, anywhere on the site. Unlike cost, a package is not limited to one cost project's scope.</li><li>A worklog counts in the period of the day it was logged for.</li><li>An issue counts against every package whose JQL it matches. The rule that sends an issue to the first account applies to rates, not to packages.</li><li>Up to 500 issues are read per package. If more match, the page says the figures are incomplete: narrow the account's JQL.</li><li>Results are kept for about 15 minutes. Refresh recounts at once.</li><li>The figures come from the worklogs you can see, so a person without access to some issues sees a smaller use.</li></ul>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need to log time somewhere new?",
+   "a": "No. Cost Tracker reads the worklogs your team already logs in Jira."
+  },
+  {
+   "q": "Can the package roll over to the next month?",
+   "a": "Yes, for monthly packages. Tick the carry-over option and unused hours are added to the next month. An overrun is taken from it."
+  },
+  {
+   "q": "Who can set up a package?",
+   "a": "Only Jira site administrators, as with any cost account. Everyone can see the Prepaid hours tab and export a month."
+  },
+  {
+   "q": "Can I give the customer the numbers?",
+   "a": "Yes. Export a month to XLSX from the package page: it contains the package, the balance and the list of issues."
+  }
+ ]
+}

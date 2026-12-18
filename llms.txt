@@ -35,6 +35,8 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Retainers in Jira: how to know when a client's prepaid hours run out](https://vudia.site/blog/prepaid-hours-retainer/): guide on vudia.site.
+- [A sales forecast you can trust: stages, win probability and stale deals in Jira](https://vudia.site/blog/sales-forecast-pipeline/): guide on vudia.site.
 - [From deal to margin: what a client really earns you, inside Jira](https://vudia.site/blog/deal-to-margin/): guide on vudia.site.
 - [How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations](https://community.atlassian.com/forums/discussion/3322396): Cost Tracker ++ for Jira, article on the Atlassian Community.
 - [Story points by person and sprint: getting the numbers Jira's reports don't show](https://community.atlassian.com/forums/discussion/3322331): Sumgrid: Pivot Tables & Sums for Jira, article on the Atlassian Community.

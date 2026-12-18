@@ -1,0 +1,64 @@
+{
+ "title": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
+ "description": "How to build a realistic sales forecast in Jira with CRM: separate leads from deals, give each stage a win probability, flag stale deals and read the dashboard.",
+ "intro": [
+  "A pipeline total is easy to produce and easy to misread. It adds up every open deal, so a brand new conversation counts the same as a proposal waiting for a signature. The number looks healthy, and the quarter still ends short.",
+  "This guide shows how to set up a forecast that reflects how deals really progress, with <a href=\"/apps/crm-for-jira/\">CRM for Jira</a>: separate leads from deals, give each stage a win probability, and let the app flag what has stopped moving."
+ ],
+ "short": "Keep leads and deals as separate records. Give each deal stage a win probability so the pipeline is weighted. Record why deals are won or lost. Flag stale deals. Then read the dashboard: weighted pipeline, win rate and the conversion funnel.",
+ "sections": [
+  {
+   "id": "leads",
+   "title": "Keep leads out of your forecast",
+   "html": "<p>A lead is someone who has shown interest. A deal is a sale you are actively working. CRM keeps them as separate records on purpose: most leads never become deals, and you do not want them in your forecast.</p><p>A lead moves through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified you convert it. That creates the deal and links the two, so you can always see where a deal came from.</p>"
+  },
+  {
+   "id": "stages",
+   "title": "Give every stage a win probability",
+   "html": "<p>There is one pipeline. A new workspace starts with these stages:</p><table><thead><tr><th>Stage</th><th>Win probability</th><th>Meaning</th></tr></thead><tbody><tr><td>New</td><td>10%</td><td>Just created, not yet worked</td></tr><tr><td>Discovery</td><td>25%</td><td>You are learning what the customer needs</td></tr><tr><td>Negotiation</td><td>50%</td><td>Terms are being discussed</td></tr><tr><td>Proposal</td><td>75%</td><td>A proposal is with the customer</td></tr><tr><td>Won</td><td>100%</td><td>Closed, the customer signed</td></tr><tr><td>Lost</td><td>0%</td><td>Closed, no sale</td></tr></tbody></table><p>A Jira administrator can rename and reorder the stages before Won and Lost, change their probabilities, add stages (up to 12) and remove them. Won and Lost are always there and always last. Set the probabilities to match how your own deals behave, not the defaults.</p>"
+  },
+  {
+   "id": "weighted",
+   "title": "Read the weighted pipeline",
+   "html": "<p>A raw total treats a new deal and a nearly signed one as equal. The weighted pipeline multiplies each open deal's amount by its probability:</p><table><thead><tr><th>Deal</th><th>Amount</th><th>Stage</th><th>Weighted</th></tr></thead><tbody><tr><td>Northwind: annual licence</td><td>12,000</td><td>Proposal (75%)</td><td>9,000</td></tr><tr><td>Contoso: pilot</td><td>4,000</td><td>Discovery (25%)</td><td>1,000</td></tr><tr><td><strong>Pipeline</strong></td><td>16,000</td><td></td><td>10,000</td></tr></tbody></table><p>If you know a particular deal is more or less likely than its stage says, set a probability on that deal. It replaces the stage default for that deal only.</p>"
+  },
+  {
+   "id": "reasons",
+   "title": "Record why deals are won or lost",
+   "html": "<p>Moving a deal to Won or Lost asks for a reason. The loss reasons appear in the Lost deals by period report, so a hunch such as 'we keep losing on price' becomes a number.</p><ul><li><strong>Won:</strong> Best Price, Product Fit, Relationship, Switched from Competitor, Referral, Other.</li><li><strong>Lost:</strong> Price, Lost to Competitor, No Budget, No Decision Made, Bad Timing, Other.</li></ul>"
+  },
+  {
+   "id": "stale",
+   "title": "Flag deals that stopped moving",
+   "html": "<p>A deal is stale when it has not changed stage for a number of days. The default is 14, and a Jira administrator can change it. Stale deals are flagged on the board and in the table, and there is a Stale filter for them. The same threshold applies to leads. A deal that is Won or Lost is never stale.</p><p>Each deal also carries a close date and a next step, so overdue ones stand out. Counts of what needs attention today sit at the top of the Leads, Deals and Tasks pages, and a click filters the list to them.</p>"
+  },
+  {
+   "id": "dashboard",
+   "title": "Read the dashboard",
+   "html": "<p>The dashboard shows where sales stand at a glance:</p><ul><li><strong>Eight headline figures:</strong> open deals, pipeline value, weighted pipeline, revenue won, deals won, win rate, new leads and conversion rate.</li><li><strong>A conversion funnel:</strong> each bar counts the deals that reached that stage, and the arrows show the share that moved on.</li><li><strong>Revenue won by month</strong> for the last six months.</li><li><strong>Deals closing soon</strong> and your own open tasks.</li></ul><p>Pick the last 7, 30 or 90 days, or all time. With a period chosen, each figure shows how it moved against the stretch of the same length just before. Win rate is deals won divided by deals won plus lost in the period, so open deals are not counted. Conversion rate is the share of the period's new leads that became deals.</p><p>The figures come from a summary the app refreshes every few minutes, so a change you just saved can take a moment to show.</p>"
+  },
+  {
+   "id": "habit",
+   "title": "A weekly routine that keeps it honest",
+   "html": "<ol><li>Open the stale filter and decide for each deal: move it, schedule the next step, or close it as lost with a reason.</li><li>Check deals closing soon and fix any close date that has passed.</li><li>Compare weighted pipeline with last period on the dashboard.</li><li>Once a month, look at the loss reasons and change one thing in how you sell.</li></ol>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I change the stages and their probabilities?",
+   "a": "Yes. A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their win probabilities. There is one pipeline per site."
+  },
+  {
+   "q": "Can one deal have its own probability?",
+   "a": "Yes. Set a probability on the deal and it replaces the stage default for that deal only."
+  },
+  {
+   "q": "Can I import my existing deals?",
+   "a": "Yes. Import contacts, companies, leads, deals and products from a CSV or Excel file of up to 5,000 rows with a five-step wizard."
+  },
+  {
+   "q": "Does a change in CRM start a Jira Automation rule?",
+   "a": "No. Automation works as actions: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule."
+  }
+ ]
+}

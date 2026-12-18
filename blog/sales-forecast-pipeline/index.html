@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sales forecast you can trust: stages, win probability and stale deals in Jira – Vudia</title>
+<meta name="description" content="How to build a realistic sales forecast in Jira with CRM: separate leads from deals, give each stage a win probability, flag stale deals and read the dashboard.">
+<link rel="canonical" href="https://vudia.site/blog/sales-forecast-pipeline/">
+<meta property="og:title" content="A sales forecast you can trust: stages, win probability and stale deals in Jira – Vudia">
+<meta property="og:description" content="How to build a realistic sales forecast in Jira with CRM: separate leads from deals, give each stage a win probability, flag stale deals and read the dashboard.">
+<meta property="og:url" content="https://vudia.site/blog/sales-forecast-pipeline/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
+ "description": "How to build a realistic sales forecast in Jira with CRM: separate leads from deals, give each stage a win probability, flag stale deals and read the dashboard.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "mainEntityOfPage": "https://vudia.site/blog/sales-forecast-pipeline/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I change the stages and their probabilities?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their win probabilities. There is one pipeline per site."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can one deal have its own probability?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Set a probability on the deal and it replaces the stage default for that deal only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I import my existing deals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Import contacts, companies, leads, deals and products from a CSV or Excel file of up to 5,000 rows with a five-step wizard."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a change in CRM start a Jira Automation rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Automation works as actions: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
+   "item": "https://vudia.site/blog/sales-forecast-pipeline/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span>December 18, 2026</span><span>6 min read</span></p>
+<h1 class="art-title">A sales forecast you can trust: stages, win probability and stale deals in Jira</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A pipeline total is easy to produce and easy to misread. It adds up every open deal, so a brand new conversation counts the same as a proposal waiting for a signature. The number looks healthy, and the quarter still ends short.</p>
+<p>This guide shows how to set up a forecast that reflects how deals really progress, with <a href="/apps/crm-for-jira/">CRM for Jira</a>: separate leads from deals, give each stage a win probability, and let the app flag what has stopped moving.</p>
+<p class="in-short"><strong>In short:</strong> Keep leads and deals as separate records. Give each deal stage a win probability so the pipeline is weighted. Record why deals are won or lost. Flag stale deals. Then read the dashboard: weighted pipeline, win rate and the conversion funnel.</p>
+<h2 id="leads">Keep leads out of your forecast</h2>
+<p>A lead is someone who has shown interest. A deal is a sale you are actively working. CRM keeps them as separate records on purpose: most leads never become deals, and you do not want them in your forecast.</p><p>A lead moves through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified you convert it. That creates the deal and links the two, so you can always see where a deal came from.</p>
+<h2 id="stages">Give every stage a win probability</h2>
+<p>There is one pipeline. A new workspace starts with these stages:</p><table><thead><tr><th>Stage</th><th>Win probability</th><th>Meaning</th></tr></thead><tbody><tr><td>New</td><td>10%</td><td>Just created, not yet worked</td></tr><tr><td>Discovery</td><td>25%</td><td>You are learning what the customer needs</td></tr><tr><td>Negotiation</td><td>50%</td><td>Terms are being discussed</td></tr><tr><td>Proposal</td><td>75%</td><td>A proposal is with the customer</td></tr><tr><td>Won</td><td>100%</td><td>Closed, the customer signed</td></tr><tr><td>Lost</td><td>0%</td><td>Closed, no sale</td></tr></tbody></table><p>A Jira administrator can rename and reorder the stages before Won and Lost, change their probabilities, add stages (up to 12) and remove them. Won and Lost are always there and always last. Set the probabilities to match how your own deals behave, not the defaults.</p>
+<h2 id="weighted">Read the weighted pipeline</h2>
+<p>A raw total treats a new deal and a nearly signed one as equal. The weighted pipeline multiplies each open deal's amount by its probability:</p><table><thead><tr><th>Deal</th><th>Amount</th><th>Stage</th><th>Weighted</th></tr></thead><tbody><tr><td>Northwind: annual licence</td><td>12,000</td><td>Proposal (75%)</td><td>9,000</td></tr><tr><td>Contoso: pilot</td><td>4,000</td><td>Discovery (25%)</td><td>1,000</td></tr><tr><td><strong>Pipeline</strong></td><td>16,000</td><td></td><td>10,000</td></tr></tbody></table><p>If you know a particular deal is more or less likely than its stage says, set a probability on that deal. It replaces the stage default for that deal only.</p>
+<h2 id="reasons">Record why deals are won or lost</h2>
+<p>Moving a deal to Won or Lost asks for a reason. The loss reasons appear in the Lost deals by period report, so a hunch such as 'we keep losing on price' becomes a number.</p><ul><li><strong>Won:</strong> Best Price, Product Fit, Relationship, Switched from Competitor, Referral, Other.</li><li><strong>Lost:</strong> Price, Lost to Competitor, No Budget, No Decision Made, Bad Timing, Other.</li></ul>
+<h2 id="stale">Flag deals that stopped moving</h2>
+<p>A deal is stale when it has not changed stage for a number of days. The default is 14, and a Jira administrator can change it. Stale deals are flagged on the board and in the table, and there is a Stale filter for them. The same threshold applies to leads. A deal that is Won or Lost is never stale.</p><p>Each deal also carries a close date and a next step, so overdue ones stand out. Counts of what needs attention today sit at the top of the Leads, Deals and Tasks pages, and a click filters the list to them.</p>
+<h2 id="dashboard">Read the dashboard</h2>
+<p>The dashboard shows where sales stand at a glance:</p><ul><li><strong>Eight headline figures:</strong> open deals, pipeline value, weighted pipeline, revenue won, deals won, win rate, new leads and conversion rate.</li><li><strong>A conversion funnel:</strong> each bar counts the deals that reached that stage, and the arrows show the share that moved on.</li><li><strong>Revenue won by month</strong> for the last six months.</li><li><strong>Deals closing soon</strong> and your own open tasks.</li></ul><p>Pick the last 7, 30 or 90 days, or all time. With a period chosen, each figure shows how it moved against the stretch of the same length just before. Win rate is deals won divided by deals won plus lost in the period, so open deals are not counted. Conversion rate is the share of the period's new leads that became deals.</p><p>The figures come from a summary the app refreshes every few minutes, so a change you just saved can take a moment to show.</p>
+<h2 id="habit">A weekly routine that keeps it honest</h2>
+<ol><li>Open the stale filter and decide for each deal: move it, schedule the next step, or close it as lost with a reason.</li><li>Check deals closing soon and fix any close date that has passed.</li><li>Compare weighted pipeline with last period on the dashboard.</li><li>Once a month, look at the loss reasons and change one thing in how you sell.</li></ol>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Can I change the stages and their probabilities?</summary><p>Yes. A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their win probabilities. There is one pipeline per site.</p></details>
+<details class="qa"><summary>Can one deal have its own probability?</summary><p>Yes. Set a probability on the deal and it replaces the stage default for that deal only.</p></details>
+<details class="qa"><summary>Can I import my existing deals?</summary><p>Yes. Import contacts, companies, leads, deals and products from a CSV or Excel file of up to 5,000 rows with a five-step wizard.</p></details>
+<details class="qa"><summary>Does a change in CRM start a Jira Automation rule?</summary><p>No. Automation works as actions: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule.</p></details>
+</div>
+<div class="art-cta"><p>CRM is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#leads">Keep leads out of your forecast</a></li><li><a href="#stages">Give every stage a win probability</a></li><li><a href="#weighted">Read the weighted pipeline</a></li><li><a href="#reasons">Record why deals are won or lost</a></li><li><a href="#stale">Flag deals that stopped moving</a></li><li><a href="#dashboard">Read the dashboard</a></li><li><a href="#habit">A weekly routine that keeps it honest</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

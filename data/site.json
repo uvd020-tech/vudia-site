@@ -800,13 +800,66 @@
  ],
  "blog": [
   {
+   "title": "Retainers in Jira: how to know when a client's prepaid hours run out",
+   "path": "/blog/prepaid-hours-retainer/",
+   "article": "data/articles/prepaid-hours-retainer.json",
+   "app": "Cost Tracker ++ for Jira",
+   "date": "2026-12-18",
+   "cover": "/assets/blog/cover-9.svg",
+   "readMinutes": 6,
+   "chips": [
+    "Cost Tracker ++"
+   ],
+   "ctas": [
+    [
+     "Explore Cost Tracker",
+     "/apps/cost-tracker-for-jira/"
+    ]
+   ],
+   "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+  },
+  {
+   "title": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
+   "path": "/blog/sales-forecast-pipeline/",
+   "article": "data/articles/sales-forecast-pipeline.json",
+   "app": "CRM",
+   "date": "2026-12-18",
+   "cover": "/assets/blog/cover-10.svg",
+   "readMinutes": 6,
+   "chips": [
+    "CRM"
+   ],
+   "ctas": [
+    [
+     "Explore CRM",
+     "/apps/crm-for-jira/"
+    ]
+   ],
+   "ctaText": "CRM is free for up to 10 users and installs from the Atlassian Marketplace."
+  },
+  {
    "title": "From deal to margin: what a client really earns you, inside Jira",
    "path": "/blog/deal-to-margin/",
    "article": "data/articles/deal-to-margin.json",
    "app": "CRM",
    "date": "2026-12-18",
    "cover": "/assets/blog/cover-8.svg",
-   "readMinutes": 6
+   "readMinutes": 6,
+   "chips": [
+    "CRM",
+    "Cost Tracker ++"
+   ],
+   "ctas": [
+    [
+     "Explore CRM",
+     "/apps/crm-for-jira/"
+    ],
+    [
+     "Explore Cost Tracker",
+     "/apps/cost-tracker-for-jira/"
+    ]
+   ],
+   "ctaText": "Both apps are free for up to 10 users and install from the Atlassian Marketplace."
   },
   {
    "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",

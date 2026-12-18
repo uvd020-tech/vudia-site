@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=43">
+<link rel="stylesheet" href="/assets/style.css?v=44">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -514,9 +514,11 @@ def articles():
         sections = "\n".join(f'<h2 id="{e(s["id"])}">{e(s["title"])}</h2>\n{s["html"]}' for s in A["sections"])
         intro = "\n".join(f"<p>{t}</p>" for t in A["intro"])
         faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in A["faq"])
+        chips = "".join(f'<span class="chip">{e(c)}</span>' for c in post["chips"])
+        ctas = "".join(f'<a class="button{" secondary" if i else ""}" href="{e(u)}">{e(t)}</a>' for i, (t, u) in enumerate(post["ctas"]))
         body = f"""<article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">CRM</span><span class="chip">Cost Tracker ++</span><span>{e(nice_date(post['date']))}</span><span>{post.get('readMinutes', 5)} min read</span></p>
+<p class="art-meta">{chips}<span>{e(nice_date(post['date']))}</span><span>{post.get('readMinutes', 5)} min read</span></p>
 <h1 class="art-title">{e(A['title'])}</h1>
 <div class="art-layout">
 <div class="art-main">
@@ -527,7 +529,7 @@ def articles():
 <div class="qas">
 {faq}
 </div>
-<div class="art-cta"><p>Both apps are free for up to 10 users and install from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a><a class="button secondary" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+<div class="art-cta"><p>{e(post['ctaText'])}</p><p>{ctas}</p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
