@@ -62,6 +62,102 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Sumgrid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sumgrid is a Jira Cloud app by Vudia that builds pivot tables from Jira work items: group by any field and add up story points, estimates, time spent or any number. It was previously listed as Time in Status."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it change anything in Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the work items come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From a space, a saved filter, a board or any JQL query. With a space, a filter or a board you can narrow the result further with JQL."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The reports you save: name, sharing, source and layout, the account that made each, and each person's favourites. It does not store work items, figures or totals."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export a report?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Excel gives a workbook with the pivot table and a sheet of work items, and CSV gives the pivot table alone. Both files are made in your browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I show a report on a Jira dashboard?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Add the Sumgrid gadget, pick a saved report, and choose the chart, the table or both. The same report can be on several dashboards."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a shared report show different numbers to a colleague?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each person sees the work items their own Jira permissions allow. A shared report never shows anyone a work item they could not already find in Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a work item appear in two rows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It has two values in that field, for example two labels or two sprints. The totals still count it once."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I add up a story point field from another app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if the field is a number. A field that stores text cannot be added up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many work items can a report cover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Up to 10,000 work items. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a free plan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
   {
@@ -106,6 +202,15 @@ gtag('config', 'G-HLG2699H0J');
 <figure class="shot"><img src="/assets/screens/sumgrid.png" alt="Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button" loading="lazy"></figure>
 <p>Build pivot tables from Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards. Export to Excel or CSV.</p>
 <p><a class="button" href="https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira">View on Atlassian Marketplace</a><a class="button secondary" href="https://aging.vudia.site/">Documentation</a></p>
+<h2>What you can do with Sumgrid: Pivot Tables &amp; Sums for Jira</h2>
+<ul class="plain">
+<li><strong>Add up story points by person and sprint.</strong> Group work items by assignee, sprint, epic or almost any field, and add up story points, estimates, time spent or any number field. Totals are shown for every row, every column and the whole table.</li>
+<li><strong>Click any figure to see the work items behind it.</strong> Every figure opens the work items it adds up, with columns you choose. Open them in Jira search to bulk-change them.</li>
+<li><strong>Roll epics, stories and subtasks into one tree.</strong> The tree view lists work items under their parents, and each line adds up the item and everything below it, so an epic shows the story points, estimates and time of its whole branch.</li>
+<li><strong>Compare time spent with the estimate.</strong> Work out a value from two fields with a formula, such as time spent as a percentage of the original estimate, and highlight the figures that cross a threshold. Warnings point out work items over their estimate and open ones past due.</li>
+<li><strong>Report on timesheets and lead time.</strong> A timesheet adds up the time people logged, by person and day, week or month. Time-in-status values give lead time, cycle time, the age of open work and the time spent in each status.</li>
+<li><strong>Chart it, export it, put it on a dashboard.</strong> Show a report as bars, lines or a donut, export it to Excel or CSV, and save it for yourself or for everyone on the site. A dashboard gadget shows any saved report with fresh data every time the dashboard loads.</li>
+</ul>
 <h2>At a glance</h2>
 <ul class="plain">
 <li>Also called: Time in Status + Gadget, Time in Status Gadget for Jira</li>
@@ -114,6 +219,20 @@ gtag('config', 'G-HLG2699H0J');
 <li>Free for up to 10 users</li>
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
+<h2>Questions and answers</h2>
+<dl class="faq">
+<div><dt>What is Sumgrid?</dt><dd>Sumgrid is a Jira Cloud app by Vudia that builds pivot tables from Jira work items: group by any field and add up story points, estimates, time spent or any number. It was previously listed as Time in Status.</dd></div>
+<div><dt>Does it change anything in Jira?</dt><dd>No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item.</dd></div>
+<div><dt>Where do the work items come from?</dt><dd>From a space, a saved filter, a board or any JQL query. With a space, a filter or a board you can narrow the result further with JQL.</dd></div>
+<div><dt>What does it store?</dt><dd>The reports you save: name, sharing, source and layout, the account that made each, and each person&#x27;s favourites. It does not store work items, figures or totals.</dd></div>
+<div><dt>Can I export a report?</dt><dd>Yes. Excel gives a workbook with the pivot table and a sheet of work items, and CSV gives the pivot table alone. Both files are made in your browser.</dd></div>
+<div><dt>Can I show a report on a Jira dashboard?</dt><dd>Yes. Add the Sumgrid gadget, pick a saved report, and choose the chart, the table or both. The same report can be on several dashboards.</dd></div>
+<div><dt>Why does a shared report show different numbers to a colleague?</dt><dd>Each person sees the work items their own Jira permissions allow. A shared report never shows anyone a work item they could not already find in Jira.</dd></div>
+<div><dt>Why does a work item appear in two rows?</dt><dd>It has two values in that field, for example two labels or two sprints. The totals still count it once.</dd></div>
+<div><dt>Can I add up a story point field from another app?</dt><dd>Only if the field is a number. A field that stores text cannot be added up.</dd></div>
+<div><dt>How many work items can a report cover?</dt><dd>Up to 10,000 work items. Above that, the report says it covers only the first 10,000 and suggests narrowing the source.</dd></div>
+<div><dt>Is there a free plan?</dt><dd>Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing.</dd></div>
+</dl>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://aging.vudia.site/">Overview and user guide</a></dt><dd>Building pivot reports from a space, filter, board or JQL; rows, columns and values; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits.</dd></div>

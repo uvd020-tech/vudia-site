@@ -61,6 +61,110 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Cost Tracker for Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost Tracker is a Jira Cloud app by Vudia that turns the worklogs your team already logs into project cost. It adds what each person costs per hour, what a project has spent and earned, and whether it is on budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it replace Jira's own time tracking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It reads the worklogs your team already logs in Jira. There is no second place to log time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the app change anything in Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only reads issues, worklogs and users. It never creates, edits or comments on an issue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is cost calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every worklog is priced on its own by the first rate found, in this order: the person's own rate, the rate of the cost account the issue belongs to, the rate of the person's role, then the project's default hourly rate. Expenses are added to get the actual cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A person's rate went up. How do I keep last month's cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set the new rate with an Effective from date. Hours before that date keep the old rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I track revenue and profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, on monetary projects. Revenue can accrue from hours at billing rates or come from a fixed price, and you can add fixed revenue entries by hand. Profit is revenue minus actual cost, and margin is profit as a share of revenue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I work in hours instead of money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A project can be time-based, with a budget in hours and no rates. You can change the type later in Settings, and the app asks you to confirm first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are different currencies converted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Each project has one currency, and a portfolio or report adds money only across projects that share it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a limit on project size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes: 500 issues per cost project. This is a deliberate limit. If a scope is bigger, the page says \"first 500 of about N issues\", and you can split the project by space or by period."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, to XLSX, from expenses, fixed revenue, portfolios and reports."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can open the app and see rates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "By default everyone on the Jira site can open it, and a Jira administrator can limit it to chosen groups. Inside the app, access is decided per project: Viewer, Editor or Owner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does the data live?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
   {
@@ -105,6 +209,15 @@ gtag('config', 'G-HLG2699H0J');
 <figure class="shot"><img src="/assets/screens/cost-tracker-for-jira.png" alt="Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin" loading="lazy"></figure>
 <p>Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.</p>
 <p><a class="button" href="https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira">View on Atlassian Marketplace</a><a class="button secondary" href="https://cost.vudia.site/">Documentation</a></p>
+<h2>What you can do with Cost Tracker ++ for Jira</h2>
+<ul class="plain">
+<li><strong>Turn Jira worklogs into project cost.</strong> Cost Tracker reads the time your team already logs in Jira, so nobody logs hours a second time. Each worklog is priced by the rate in force on the day it was logged, and the sum is the labor cost.</li>
+<li><strong>Set rates per person, role or account.</strong> A rate can belong to a person, a role, a cost account or the project, and it can change from a given date, so a raise does not rewrite last month&#x27;s cost. Cost rates and billing rates are kept separately.</li>
+<li><strong>Compare cost with budget and milestones.</strong> Set a budget in money or hours and plan spend over time with milestones. The Overview shows schedule, scope and cost progress side by side, with a line such as &quot;400 ahead of plan&quot; when spending runs past the plan.</li>
+<li><strong>Track expenses, revenue and profit.</strong> Add costs that worklogs do not capture, such as licences and contractor invoices, one-off or recurring. With revenue on, billed by the hour or at a fixed price, profit and margin appear next to cost.</li>
+<li><strong>Watch prepaid hours and retainers.</strong> Attach a prepaid package of hours to a cost account and draw it down with the time logged on that account&#x27;s work items. You see the hours left, a warning when the package runs low and the date it is expected to run out.</li>
+<li><strong>Combine projects into portfolios and reports.</strong> A cost project is defined by one or more Jira spaces or any JQL filter. Group projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX.</li>
+</ul>
 <h2>At a glance</h2>
 <ul class="plain">
 <li>Also called: Cost Tracker by Vudia</li>
@@ -112,6 +225,21 @@ gtag('config', 'G-HLG2699H0J');
 <li>Free for up to 10 users</li>
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
+<h2>Questions and answers</h2>
+<dl class="faq">
+<div><dt>What is Cost Tracker for Jira?</dt><dd>Cost Tracker is a Jira Cloud app by Vudia that turns the worklogs your team already logs into project cost. It adds what each person costs per hour, what a project has spent and earned, and whether it is on budget.</dd></div>
+<div><dt>Does it replace Jira&#x27;s own time tracking?</dt><dd>No. It reads the worklogs your team already logs in Jira. There is no second place to log time.</dd></div>
+<div><dt>Does the app change anything in Jira?</dt><dd>No. It only reads issues, worklogs and users. It never creates, edits or comments on an issue.</dd></div>
+<div><dt>How is cost calculated?</dt><dd>Every worklog is priced on its own by the first rate found, in this order: the person&#x27;s own rate, the rate of the cost account the issue belongs to, the rate of the person&#x27;s role, then the project&#x27;s default hourly rate. Expenses are added to get the actual cost.</dd></div>
+<div><dt>A person&#x27;s rate went up. How do I keep last month&#x27;s cost?</dt><dd>Set the new rate with an Effective from date. Hours before that date keep the old rate.</dd></div>
+<div><dt>Can I track revenue and profit?</dt><dd>Yes, on monetary projects. Revenue can accrue from hours at billing rates or come from a fixed price, and you can add fixed revenue entries by hand. Profit is revenue minus actual cost, and margin is profit as a share of revenue.</dd></div>
+<div><dt>Can I work in hours instead of money?</dt><dd>Yes. A project can be time-based, with a budget in hours and no rates. You can change the type later in Settings, and the app asks you to confirm first.</dd></div>
+<div><dt>Are different currencies converted?</dt><dd>No. Each project has one currency, and a portfolio or report adds money only across projects that share it.</dd></div>
+<div><dt>Is there a limit on project size?</dt><dd>Yes: 500 issues per cost project. This is a deliberate limit. If a scope is bigger, the page says &quot;first 500 of about N issues&quot;, and you can split the project by space or by period.</dd></div>
+<div><dt>Can I export data?</dt><dd>Yes, to XLSX, from expenses, fixed revenue, portfolios and reports.</dd></div>
+<div><dt>Who can open the app and see rates?</dt><dd>By default everyone on the Jira site can open it, and a Jira administrator can limit it to chosen groups. Inside the app, access is decided per project: Viewer, Editor or Owner.</dd></div>
+<div><dt>Where does the data live?</dt><dd>In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept.</dd></div>
+</dl>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://cost.vudia.site/quick-start.html">Quick start</a></dt><dd>Create a cost project, set rates and see real numbers in about ten minutes. The same example is used throughout these docs.</dd></div>

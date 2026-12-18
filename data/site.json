@@ -237,7 +237,83 @@
     }
    ],
    "image": "/assets/screens/cost-tracker-for-jira.png",
-   "imageAlt": "Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin"
+   "imageAlt": "Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin",
+   "useCases": [
+    {
+     "title": "Turn Jira worklogs into project cost",
+     "text": "Cost Tracker reads the time your team already logs in Jira, so nobody logs hours a second time. Each worklog is priced by the rate in force on the day it was logged, and the sum is the labor cost."
+    },
+    {
+     "title": "Set rates per person, role or account",
+     "text": "A rate can belong to a person, a role, a cost account or the project, and it can change from a given date, so a raise does not rewrite last month's cost. Cost rates and billing rates are kept separately."
+    },
+    {
+     "title": "Compare cost with budget and milestones",
+     "text": "Set a budget in money or hours and plan spend over time with milestones. The Overview shows schedule, scope and cost progress side by side, with a line such as \"400 ahead of plan\" when spending runs past the plan."
+    },
+    {
+     "title": "Track expenses, revenue and profit",
+     "text": "Add costs that worklogs do not capture, such as licences and contractor invoices, one-off or recurring. With revenue on, billed by the hour or at a fixed price, profit and margin appear next to cost."
+    },
+    {
+     "title": "Watch prepaid hours and retainers",
+     "text": "Attach a prepaid package of hours to a cost account and draw it down with the time logged on that account's work items. You see the hours left, a warning when the package runs low and the date it is expected to run out."
+    },
+    {
+     "title": "Combine projects into portfolios and reports",
+     "text": "A cost project is defined by one or more Jira spaces or any JQL filter. Group projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is Cost Tracker for Jira?",
+     "a": "Cost Tracker is a Jira Cloud app by Vudia that turns the worklogs your team already logs into project cost. It adds what each person costs per hour, what a project has spent and earned, and whether it is on budget."
+    },
+    {
+     "q": "Does it replace Jira's own time tracking?",
+     "a": "No. It reads the worklogs your team already logs in Jira. There is no second place to log time."
+    },
+    {
+     "q": "Does the app change anything in Jira?",
+     "a": "No. It only reads issues, worklogs and users. It never creates, edits or comments on an issue."
+    },
+    {
+     "q": "How is cost calculated?",
+     "a": "Every worklog is priced on its own by the first rate found, in this order: the person's own rate, the rate of the cost account the issue belongs to, the rate of the person's role, then the project's default hourly rate. Expenses are added to get the actual cost."
+    },
+    {
+     "q": "A person's rate went up. How do I keep last month's cost?",
+     "a": "Set the new rate with an Effective from date. Hours before that date keep the old rate."
+    },
+    {
+     "q": "Can I track revenue and profit?",
+     "a": "Yes, on monetary projects. Revenue can accrue from hours at billing rates or come from a fixed price, and you can add fixed revenue entries by hand. Profit is revenue minus actual cost, and margin is profit as a share of revenue."
+    },
+    {
+     "q": "Can I work in hours instead of money?",
+     "a": "Yes. A project can be time-based, with a budget in hours and no rates. You can change the type later in Settings, and the app asks you to confirm first."
+    },
+    {
+     "q": "Are different currencies converted?",
+     "a": "No. Each project has one currency, and a portfolio or report adds money only across projects that share it."
+    },
+    {
+     "q": "Is there a limit on project size?",
+     "a": "Yes: 500 issues per cost project. This is a deliberate limit. If a scope is bigger, the page says \"first 500 of about N issues\", and you can split the project by space or by period."
+    },
+    {
+     "q": "Can I export data?",
+     "a": "Yes, to XLSX, from expenses, fixed revenue, portfolios and reports."
+    },
+    {
+     "q": "Who can open the app and see rates?",
+     "a": "By default everyone on the Jira site can open it, and a Jira administrator can limit it to chosen groups. Inside the app, access is decided per project: Viewer, Editor or Owner."
+    },
+    {
+     "q": "Where does the data live?",
+     "a": "In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept."
+    }
+   ]
   },
   {
    "slug": "crm-for-jira",
@@ -492,7 +568,79 @@
    ],
    "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia",
    "image": "/assets/screens/sumgrid.png",
-   "imageAlt": "Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button"
+   "imageAlt": "Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button",
+   "useCases": [
+    {
+     "title": "Add up story points by person and sprint",
+     "text": "Group work items by assignee, sprint, epic or almost any field, and add up story points, estimates, time spent or any number field. Totals are shown for every row, every column and the whole table."
+    },
+    {
+     "title": "Click any figure to see the work items behind it",
+     "text": "Every figure opens the work items it adds up, with columns you choose. Open them in Jira search to bulk-change them."
+    },
+    {
+     "title": "Roll epics, stories and subtasks into one tree",
+     "text": "The tree view lists work items under their parents, and each line adds up the item and everything below it, so an epic shows the story points, estimates and time of its whole branch."
+    },
+    {
+     "title": "Compare time spent with the estimate",
+     "text": "Work out a value from two fields with a formula, such as time spent as a percentage of the original estimate, and highlight the figures that cross a threshold. Warnings point out work items over their estimate and open ones past due."
+    },
+    {
+     "title": "Report on timesheets and lead time",
+     "text": "A timesheet adds up the time people logged, by person and day, week or month. Time-in-status values give lead time, cycle time, the age of open work and the time spent in each status."
+    },
+    {
+     "title": "Chart it, export it, put it on a dashboard",
+     "text": "Show a report as bars, lines or a donut, export it to Excel or CSV, and save it for yourself or for everyone on the site. A dashboard gadget shows any saved report with fresh data every time the dashboard loads."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is Sumgrid?",
+     "a": "Sumgrid is a Jira Cloud app by Vudia that builds pivot tables from Jira work items: group by any field and add up story points, estimates, time spent or any number. It was previously listed as Time in Status."
+    },
+    {
+     "q": "Does it change anything in Jira?",
+     "a": "No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item."
+    },
+    {
+     "q": "Where do the work items come from?",
+     "a": "From a space, a saved filter, a board or any JQL query. With a space, a filter or a board you can narrow the result further with JQL."
+    },
+    {
+     "q": "What does it store?",
+     "a": "The reports you save: name, sharing, source and layout, the account that made each, and each person's favourites. It does not store work items, figures or totals."
+    },
+    {
+     "q": "Can I export a report?",
+     "a": "Yes. Excel gives a workbook with the pivot table and a sheet of work items, and CSV gives the pivot table alone. Both files are made in your browser."
+    },
+    {
+     "q": "Can I show a report on a Jira dashboard?",
+     "a": "Yes. Add the Sumgrid gadget, pick a saved report, and choose the chart, the table or both. The same report can be on several dashboards."
+    },
+    {
+     "q": "Why does a shared report show different numbers to a colleague?",
+     "a": "Each person sees the work items their own Jira permissions allow. A shared report never shows anyone a work item they could not already find in Jira."
+    },
+    {
+     "q": "Why does a work item appear in two rows?",
+     "a": "It has two values in that field, for example two labels or two sprints. The totals still count it once."
+    },
+    {
+     "q": "Can I add up a story point field from another app?",
+     "a": "Only if the field is a number. A field that stores text cannot be added up."
+    },
+    {
+     "q": "How many work items can a report cover?",
+     "a": "Up to 10,000 work items. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
+    },
+    {
+     "q": "Is there a free plan?",
+     "a": "Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
+    }
+   ]
   },
   {
    "slug": "spaceprint",
