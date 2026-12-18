@@ -35,6 +35,8 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Move your customers into Jira: importing contacts, companies and deals from a spreadsheet](https://vudia.site/blog/import-contacts-deals-csv-jira/): guide on vudia.site.
+- [See an overspend before the end date: budget milestones in Jira](https://vudia.site/blog/budget-milestones-jira/): guide on vudia.site.
 - [Story points or hours? Choosing a deck and an estimation field for planning poker in Jira](https://vudia.site/blog/planning-poker-decks-and-fields/): guide on vudia.site.
 - [A timesheet inside Jira: hours by person and day, without a separate tool](https://vudia.site/blog/jira-timesheet-hours-by-person/): guide on vudia.site.
 - [Live or async planning poker: which one fits your team?](https://vudia.site/blog/live-or-async-planning-poker/): guide on vudia.site.

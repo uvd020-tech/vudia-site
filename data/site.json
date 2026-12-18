@@ -800,6 +800,44 @@
   ],
   "blog": [
     {
+      "title": "Move your customers into Jira: importing contacts, companies and deals from a spreadsheet",
+      "path": "/blog/import-contacts-deals-csv-jira/",
+      "article": "data/articles/import-contacts-deals-csv-jira.json",
+      "app": "CRM",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-18.svg",
+      "readMinutes": 5,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM for Jira",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "See an overspend before the end date: budget milestones in Jira",
+      "path": "/blog/budget-milestones-jira/",
+      "article": "data/articles/budget-milestones-jira.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-17.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Story points or hours? Choosing a deck and an estimation field for planning poker in Jira",
       "path": "/blog/planning-poker-decks-and-fields/",
       "article": "data/articles/planning-poker-decks-and-fields.json",

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move your customers into Jira: importing contacts, companies and deals from a spreadsheet – Vudia</title>
+<meta name="description" content="How to import contacts, companies, leads, deals and products into Jira from CSV or Excel with CRM for Jira: columns, value matching, duplicates and linked records.">
+<link rel="canonical" href="https://vudia.site/blog/import-contacts-deals-csv-jira/">
+<meta property="og:title" content="Move your customers into Jira: importing contacts, companies and deals from a spreadsheet – Vudia">
+<meta property="og:description" content="How to import contacts, companies, leads, deals and products into Jira from CSV or Excel with CRM for Jira: columns, value matching, duplicates and linked records.">
+<meta property="og:url" content="https://vudia.site/blog/import-contacts-deals-csv-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Move your customers into Jira: importing contacts, companies and deals from a spreadsheet",
+ "description": "How to import contacts, companies, leads, deals and products into Jira from CSV or Excel with CRM for Jira: columns, value matching, duplicates and linked records.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "mainEntityOfPage": "https://vudia.site/blog/import-contacts-deals-csv-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I import tasks the same way?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tasks still use Import CSV: paste CSV text whose first row holds the column names the window lists, then press Import."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many rows can I import at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Up to 5,000 rows per file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will an import overwrite existing records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Import never changes records that already exist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why was a row rejected?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each row is checked as if typed into the form. The result lists every failed row with its number and reason."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Move your customers into Jira: importing contacts, companies and deals from a spreadsheet",
+   "item": "https://vudia.site/blog/import-contacts-deals-csv-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span>December 19, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">Move your customers into Jira: importing contacts, companies and deals from a spreadsheet</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Most teams already have their customers somewhere: a spreadsheet, an export from an old tool, a list in someone's mail. The biggest barrier to using a CRM is not the CRM, it is moving the data.</p>
+<p><a href="/apps/crm-for-jira/">CRM for Jira</a> has a five-step import wizard for exactly this. This guide walks through it with an example of deals.</p>
+<p class="in-short"><strong>In short:</strong> Open More → Import from file on Contacts, Companies, Leads, Deals or Products, upload a .csv or .xlsx of up to 5,000 rows, map columns, match values like stages, choose how to treat duplicates and linked records, and import. Existing records are never changed.</p>
+<h2 id="prepare">Prepare the file</h2>
+<p>Use a .csv or .xlsx file with column names in the first row and one record per row, up to 5,000 rows. Put a customer's email in the file if you want contacts matched later, and a company name if you want deals linked to companies.</p>
+<h2 id="steps">The five steps</h2>
+<ol><li><strong>Upload.</strong> Choose the file.</li><li><strong>Columns.</strong> Pick the file column for each field. Columns with matching names are chosen for you, and the first values are shown beside each so you can check. Fields left on <em>Don't import</em> stay empty. Custom fields are listed too.</li><li><strong>Values.</strong> For fields with a fixed list, such as a lead's status or source or a deal's stage, match each value found in the file to one of yours. An unmatched value gets the default.</li><li><strong>Review.</strong> See how many records will be added and choose how to handle duplicates and linked records.</li><li><strong>Import.</strong> Records are added one by one with a progress bar. Keep the page open, or press Stop.</li></ol>
+<h2 id="example">An example: importing deals</h2>
+<table><thead><tr><th>Deal</th><th>Amount</th><th>Stage</th><th>Company</th><th>Contact email</th></tr></thead><tbody><tr><td>Fleet tracking rollout</td><td>48000</td><td>Negotiating</td><td>Northwind Logistics</td><td>emma@example.com</td></tr></tbody></table><p>On the Values step, <em>Negotiating</em> is matched to your Negotiation stage. On Review, the deal is linked to the existing Northwind Logistics company and the contact with that email.</p>
+<h2 id="duplicates">Duplicates and linked records</h2>
+<p>On Review you choose:</p><ul><li><strong>Duplicates:</strong> add only new records, skipping an email, or for companies, deals and products a name, already in the CRM or repeated in the file, or add everything.</li><li><strong>Linked records:</strong> link rows to existing companies and contacts by name or email, and create the missing ones.</li><li>The teammate all records are assigned to; you, if left empty.</li></ul><p>Import never changes records that already exist.</p>
+<h2 id="result">Check the result</h2>
+<p>At the end you see how many records were added, created or skipped, and each failed row with its row number and reason. Each row is checked exactly as if you had typed it into the form, so a missing required value fails the same way.</p>
+<h2 id="after">After the import</h2>
+<p>Use <strong>Bulk actions</strong> to assign owners, change stages or statuses in one go. To take data out, press <strong>Export CSV</strong> on a list; it follows your current filters and includes custom fields as extra columns. The app shows the CSV as text to copy, because the page it runs in cannot start a file download.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Can I import tasks the same way?</summary><p>Tasks still use Import CSV: paste CSV text whose first row holds the column names the window lists, then press Import.</p></details>
+<details class="qa"><summary>How many rows can I import at once?</summary><p>Up to 5,000 rows per file.</p></details>
+<details class="qa"><summary>Will an import overwrite existing records?</summary><p>No. Import never changes records that already exist.</p></details>
+<details class="qa"><summary>Why was a row rejected?</summary><p>Each row is checked as if typed into the form. The result lists every failed row with its number and reason.</p></details>
+</div>
+<div class="art-cta"><p>CRM for Jira installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM for Jira</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#prepare">Prepare the file</a></li><li><a href="#steps">The five steps</a></li><li><a href="#example">An example: importing deals</a></li><li><a href="#duplicates">Duplicates and linked records</a></li><li><a href="#result">Check the result</a></li><li><a href="#after">After the import</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

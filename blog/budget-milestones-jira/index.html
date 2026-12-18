@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See an overspend before the end date: budget milestones in Jira – Vudia</title>
+<meta name="description" content="How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.">
+<link rel="canonical" href="https://vudia.site/blog/budget-milestones-jira/">
+<meta property="og:title" content="See an overspend before the end date: budget milestones in Jira – Vudia">
+<meta property="og:description" content="How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.">
+<meta property="og:url" content="https://vudia.site/blog/budget-milestones-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "See an overspend before the end date: budget milestones in Jira",
+ "description": "How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "mainEntityOfPage": "https://vudia.site/blog/budget-milestones-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can a time-based project have milestones?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. On a time-based project the budget and the milestones are hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do I see a dash instead of remaining budget?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No budget is set. The app shows a dash rather than a misleading figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the budget also the revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On a fixed-price project, yes: the budget is also the project's revenue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need milestones to use a budget?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Milestones are optional and add the plan to date line."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "See an overspend before the end date: budget milestones in Jira",
+   "item": "https://vudia.site/blog/budget-milestones-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 19, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">See an overspend before the end date: budget milestones in Jira</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A project that goes over budget rarely does it on the last day. It drifts, month by month, while the only number anyone watches is the total at the end.</p>
+<p><a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> compares the cost calculated from your worklogs with a plan you set. This guide shows how to build that plan with milestones and how to read the signals.</p>
+<p class="in-short"><strong>In short:</strong> Set a budget, then add milestones: dates with the cumulative amount that should have been spent by then. The Overview shows plan to date, and with recurring expenses a forecast by the end date, so you see an overrun while there is still time to act.</p>
+<h2 id="budget">Set the budget</h2>
+<p>A budget is optional. Set it in <strong>Settings → General → Schedule and budget</strong>. On a monetary project the budget is an amount in the project's currency; on a time-based project it is a number of hours. With no budget, remaining budget and progress show a dash instead of a misleading figure.</p>
+<h2 id="milestones">Plan spend with milestones</h2>
+<p>Under the budget, choose <strong>Set budget milestones</strong>. Each milestone is a date and a cumulative amount, so every amount is a running total. The rules:</p><ul><li>amounts may not fall as dates advance;</li><li>no amount may exceed the budget;</li><li>two milestones cannot share a date;</li><li>at most 24 milestones.</li></ul><p>Example: a website redesign with a budget of 6,000 and milestones of 1,000 on 1 June, 3,000 on 1 July and 5,000 on 1 August.</p>
+<h2 id="read">Read the Overview</h2>
+<p>The Overview shows three progress bars side by side:</p><table><thead><tr><th>Bar</th><th>Measures</th></tr></thead><tbody><tr><td>Schedule</td><td>How far through the project's timeframe today is</td></tr><tr><td>Scope</td><td>Issues in a done status category out of all issues scanned</td></tr><tr><td>Cost (or Hours)</td><td>Actual cost against the budget, with the amount remaining or over</td></tr></tbody></table><p>An overrun appears against the same timeline that causes it, not only as one red number.</p>
+<h2 id="plan">Plan to date</h2>
+<p>When milestones exist, a line under the bars states what the plan says should have been spent by now, what was spent and the difference. In the example, if actual cost on 1 July is 3,400, it reads <em>Plan to date: 3,000, spent 3,400 — 400 ahead of plan</em>, in red. "Ahead of plan" means more was spent than planned.</p>
+<h2 id="forecast">Forecast by the end date</h2>
+<p>When recurring expenses exist, a second line shows the actual cost plus the recurring expenses still to come, and by how much that would exceed the budget. It is a projection from the data you entered, not a prediction from worklog trends.</p>
+<h2 id="chart">Where the money goes</h2>
+<p>The monthly cost chart shows labor and expenses per month, and the Accounts card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 500-issue limit, the Overview says so under the figures.</p>
+<h2 id="habit">A monthly check</h2>
+<ol><li>Open the project's Overview on the first working day of the month.</li><li>Compare plan to date with spent.</li><li>If it is ahead of plan, open the monthly chart and see whether labor or expenses caused it.</li><li>Update the milestones if the plan has really changed, and record the reason.</li></ol>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Can a time-based project have milestones?</summary><p>Yes. On a time-based project the budget and the milestones are hours.</p></details>
+<details class="qa"><summary>Why do I see a dash instead of remaining budget?</summary><p>No budget is set. The app shows a dash rather than a misleading figure.</p></details>
+<details class="qa"><summary>Is the budget also the revenue?</summary><p>On a fixed-price project, yes: the budget is also the project&#x27;s revenue.</p></details>
+<details class="qa"><summary>Do I need milestones to use a budget?</summary><p>No. Milestones are optional and add the plan to date line.</p></details>
+</div>
+<div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#budget">Set the budget</a></li><li><a href="#milestones">Plan spend with milestones</a></li><li><a href="#read">Read the Overview</a></li><li><a href="#plan">Plan to date</a></li><li><a href="#forecast">Forecast by the end date</a></li><li><a href="#chart">Where the money goes</a></li><li><a href="#habit">A monthly check</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

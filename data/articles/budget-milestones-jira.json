@@ -1,0 +1,64 @@
+{
+ "title": "See an overspend before the end date: budget milestones in Jira",
+ "description": "How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.",
+ "intro": [
+  "A project that goes over budget rarely does it on the last day. It drifts, month by month, while the only number anyone watches is the total at the end.",
+  "<a href=\"/apps/cost-tracker-for-jira/\">Cost Tracker</a> compares the cost calculated from your worklogs with a plan you set. This guide shows how to build that plan with milestones and how to read the signals."
+ ],
+ "short": "Set a budget, then add milestones: dates with the cumulative amount that should have been spent by then. The Overview shows plan to date, and with recurring expenses a forecast by the end date, so you see an overrun while there is still time to act.",
+ "sections": [
+  {
+   "id": "budget",
+   "title": "Set the budget",
+   "html": "<p>A budget is optional. Set it in <strong>Settings → General → Schedule and budget</strong>. On a monetary project the budget is an amount in the project's currency; on a time-based project it is a number of hours. With no budget, remaining budget and progress show a dash instead of a misleading figure.</p>"
+  },
+  {
+   "id": "milestones",
+   "title": "Plan spend with milestones",
+   "html": "<p>Under the budget, choose <strong>Set budget milestones</strong>. Each milestone is a date and a cumulative amount, so every amount is a running total. The rules:</p><ul><li>amounts may not fall as dates advance;</li><li>no amount may exceed the budget;</li><li>two milestones cannot share a date;</li><li>at most 24 milestones.</li></ul><p>Example: a website redesign with a budget of 6,000 and milestones of 1,000 on 1 June, 3,000 on 1 July and 5,000 on 1 August.</p>"
+  },
+  {
+   "id": "read",
+   "title": "Read the Overview",
+   "html": "<p>The Overview shows three progress bars side by side:</p><table><thead><tr><th>Bar</th><th>Measures</th></tr></thead><tbody><tr><td>Schedule</td><td>How far through the project's timeframe today is</td></tr><tr><td>Scope</td><td>Issues in a done status category out of all issues scanned</td></tr><tr><td>Cost (or Hours)</td><td>Actual cost against the budget, with the amount remaining or over</td></tr></tbody></table><p>An overrun appears against the same timeline that causes it, not only as one red number.</p>"
+  },
+  {
+   "id": "plan",
+   "title": "Plan to date",
+   "html": "<p>When milestones exist, a line under the bars states what the plan says should have been spent by now, what was spent and the difference. In the example, if actual cost on 1 July is 3,400, it reads <em>Plan to date: 3,000, spent 3,400 — 400 ahead of plan</em>, in red. \"Ahead of plan\" means more was spent than planned.</p>"
+  },
+  {
+   "id": "forecast",
+   "title": "Forecast by the end date",
+   "html": "<p>When recurring expenses exist, a second line shows the actual cost plus the recurring expenses still to come, and by how much that would exceed the budget. It is a projection from the data you entered, not a prediction from worklog trends.</p>"
+  },
+  {
+   "id": "chart",
+   "title": "Where the money goes",
+   "html": "<p>The monthly cost chart shows labor and expenses per month, and the Accounts card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 500-issue limit, the Overview says so under the figures.</p>"
+  },
+  {
+   "id": "habit",
+   "title": "A monthly check",
+   "html": "<ol><li>Open the project's Overview on the first working day of the month.</li><li>Compare plan to date with spent.</li><li>If it is ahead of plan, open the monthly chart and see whether labor or expenses caused it.</li><li>Update the milestones if the plan has really changed, and record the reason.</li></ol>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a time-based project have milestones?",
+   "a": "Yes. On a time-based project the budget and the milestones are hours."
+  },
+  {
+   "q": "Why do I see a dash instead of remaining budget?",
+   "a": "No budget is set. The app shows a dash rather than a misleading figure."
+  },
+  {
+   "q": "Is the budget also the revenue?",
+   "a": "On a fixed-price project, yes: the budget is also the project's revenue."
+  },
+  {
+   "q": "Do I need milestones to use a budget?",
+   "a": "No. Milestones are optional and add the plan to date line."
+  }
+ ]
+}
