@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=12">
+<link rel="stylesheet" href="/assets/style.css?v=13">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -234,6 +234,11 @@ def app_landing(a):
     aka = f"<li>Also called: {e(', '.join(a['alsoKnownAs']))}</li>\n" if a["alsoKnownAs"] else ""
     facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
     docs = "\n".join(f'<div><dt><a href="{e(d["url"])}">{e(d["title"])}</a></dt><dd>{e(d["desc"])}</dd></div>' for d in a["docPages"])
+    by_title = {d["title"]: d for d in a["docPages"]}
+    feat = "\n".join(
+        f'<a class="doc-card" href="{e(by_title[t]["url"])}"><strong>{e(t)}</strong><span>{e(by_title[t]["desc"])}</span></a>'
+        for t in L.get("docFeatured", []) if t in by_title
+    )
     body = f"""<div class="lead-block">
 <p class="lead-big">{e(L['intro'])}</p>
 <p class="lead-actions"><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
@@ -276,9 +281,14 @@ def app_landing(a):
 {aka}{facts}
 </ul>
 <h2>Documentation</h2>
+<div class="doc-feat">
+{feat}
+</div>
+<details class="all-docs"><summary>All {len(a['docPages'])} documentation pages</summary>
 <dl class="docs">
 {docs}
 </dl>
+</details>
 <h2>Policies</h2>
 <ul class="plain">
 <li><a href="{e(a['privacy'])}">Privacy policy</a></li>
