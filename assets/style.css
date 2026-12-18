@@ -143,15 +143,11 @@ dl.docs dt, dl.faq dt { font-weight: 600; color: var(--ink); }
 dl.docs dd, dl.faq dd { margin: 3px 0 0; color: var(--muted); font-size: .97rem; }
 .note { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 0 0 16px; }
 
-/* Dark footer with a large faint wordmark */
-footer.site { position: relative; overflow: hidden; background: #110d22; color: rgba(255, 255, 255, .6); padding: 44px 0 150px; font-size: .95rem; }
+/* Dark footer */
+footer.site { position: relative; overflow: hidden; background: #110d22; color: rgba(255, 255, 255, .6); padding: 44px 0 48px; font-size: .95rem; }
 footer.site .wrap { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer.site a { color: rgba(255, 255, 255, .85); }
 footer.site a:hover { color: #fff; }
-footer.site::after {
-  content: "Vudia"; position: absolute; left: 50%; bottom: -.22em; transform: translateX(-50%);
-  font-size: 12rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: rgba(255, 255, 255, .07); pointer-events: none; white-space: nowrap;
-}
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -167,18 +163,14 @@ footer.site::after {
   nav.main a { padding: 7px 11px; }
   .logo.lg { width: 56px; height: 56px; border-radius: 13px; }
   footer.site { padding-bottom: 110px; }
-  footer.site::after { font-size: 6.5rem; }
-}
-@media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
   .card:hover { transform: none; }
 }
 @media print {
   header.site nav, .button { display: none; }
   body { background: #fff; color: #000; }
-  body::before, footer.site::after { display: none; }
-}
-
+  body::before, 
 figure.shot { margin: 1.4rem 0; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(40, 20, 120, .12); }
 
