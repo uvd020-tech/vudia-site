@@ -78,7 +78,12 @@
     }
    ],
    "image": "/assets/screens/poker-for-jira.png",
-   "imageAlt": "Planning poker+ for Jira: a team voting with secret cards on a work item, with the Suggest estimate button and voting status"
+   "imageAlt": "Planning poker+ for Jira: a team voting with secret cards on a work item, with the Suggest estimate button and voting status",
+   "hover": [
+    "#12112c",
+    "#4a3fd8",
+    "#35aee0"
+   ]
   },
   {
    "slug": "smart-defaults",
@@ -131,6 +136,11 @@
      "url": "https://smart-defaults.vudia.site/support.html",
      "desc": "How to reach us and what to include"
     }
+   ],
+   "hover": [
+    "#2a7fb8",
+    "#5a5cf0",
+    "#1fb58a"
    ]
   },
   {
@@ -313,6 +323,11 @@
      "q": "Where does the data live?",
      "a": "In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept."
     }
+   ],
+   "hover": [
+    "#0a6b3a",
+    "#1f9a55",
+    "#38c47c"
    ]
   },
   {
@@ -627,7 +642,12 @@
     ],
     "ctaTitle": "Put your customers next to your Jira work",
     "ctaText": "Free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
-   }
+   },
+   "hover": [
+    "#0a14e8",
+    "#3340ff",
+    "#6f80ff"
+   ]
   },
   {
    "slug": "sumgrid",
@@ -731,6 +751,11 @@
      "q": "Is there a free plan?",
      "a": "Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
     }
+   ],
+   "hover": [
+    "#5b3df5",
+    "#8a63ff",
+    "#f2a43a"
    ]
   },
   {
@@ -765,6 +790,11 @@
      "url": "https://spaceprint.vudia.site/faq.html",
      "desc": "See what Spaceprint copies, which permissions apply and what to do if a copy is incomplete."
     }
+   ],
+   "hover": [
+    "#3f6df0",
+    "#7a52ff",
+    "#f08a3c"
    ]
   }
  ],

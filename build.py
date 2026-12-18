@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=34">
+<link rel="stylesheet" href="/assets/style.css?v=35">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -132,7 +132,7 @@ def home():
     for a in SITE["apps"]:
         platform = a.get("platform", "Jira")
         cards_by_platform.setdefault(platform, []).append(
-            f"""<article class="card">
+            f"""<article class="card" style="--hover: linear-gradient(135deg, {a['hover'][0]} 0%, {a['hover'][1]} 55%, {a['hover'][2]} 100%)">
 <div class="card-head">{logo(a)}<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3></div>
 <p>{e(a['tagline'])}.</p>
 <p class="acard-actions"><a class="mini" href="{app_url(a)}">Explore app</a><a class="plain" href="{e(a['listing'])}">Marketplace</a></p>
