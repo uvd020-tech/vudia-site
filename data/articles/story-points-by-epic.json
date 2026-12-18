@@ -1,0 +1,59 @@
+{
+ "title": "Total story points by epic in Jira, without exporting to Excel",
+ "description": "How to see story points, estimates and progress rolled up per epic in Jira with Sumgrid: tree view, Done percentage, top N epics and a dashboard gadget.",
+ "intro": [
+  "A common question in Jira: how many story points does this epic hold, and how many are done? The backlog shows points per work item, and an epic's own field does not add up the stories below it. The usual answer is an export to a spreadsheet and a pivot table, which is out of date the moment you finish it.",
+  "This guide builds the same answer inside Jira with <a href=\"/apps/sumgrid/\">Sumgrid</a>, as a report that reads fresh data every time it opens."
+ ],
+ "short": "Create a Sumgrid report with the Tree view. Every epic line adds up its stories and subtasks, so you see story points, estimates and Done % per epic. Use Top N with Other to keep the table short, and put the report on a dashboard.",
+ "sections": [
+  {
+   "id": "tree",
+   "title": "Start with the tree",
+   "html": "<p>Open <strong>Apps → Sumgrid</strong>, click <strong>New report</strong> and choose the template <strong>Epics with their stories and subtasks</strong>. It is a tree of open epics with story points, estimates and time spent.</p><p>In the Tree view, every figure on a line adds up the work item itself and everything below it. An epic's line therefore shows the story points of its whole branch, not only its own field.</p>"
+  },
+  {
+   "id": "source",
+   "title": "Choose what the tree contains",
+   "html": "<p>Two switches decide which work items are loaded:</p><ul><li><strong>Add the work items below</strong> loads the children of the source's work items, level by level, even when the source does not include them. With a source of <code>issuetype = Epic</code>, each epic arrives with all its work.</li><li><strong>Show parents</strong> adds the epics that a sprint's work belongs to, so one sprint lines up under its epics. These parents appear in italics and their own numbers are not counted, so the totals cover only the source's work.</li></ul>"
+  },
+  {
+   "id": "done",
+   "title": "Show how much is done",
+   "html": "<p>Turn on <strong>Done %</strong>. Every row gets a progress bar: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. If nothing in a row has story points, it counts work items instead. In the tree, Done % works the same way for every branch.</p>"
+  },
+  {
+   "id": "pivot",
+   "title": "Prefer a flat table? Use the pivot",
+   "html": "<p>Switch to the pivot view and set <strong>Rows</strong> to parent (epic). Add story points as a value, and a column field such as status category or sprint. Totals appear for every row, every column and the whole table. Click a column header to sort, and click any figure to list the work items behind it.</p>"
+  },
+  {
+   "id": "topn",
+   "title": "Keep it short with Top N",
+   "html": "<p>If you have dozens of epics, choose <strong>Top 5, 10, 20 or 50, rest as Other</strong>. The table keeps the first rows in the order shown and adds up the rest in one Other row, so totals still cover everything. Click the figure in Other to list its work items.</p>"
+  },
+  {
+   "id": "share",
+   "title": "Share it and put it on a dashboard",
+   "html": "<p>Save the report and choose <strong>Everyone on this site can see</strong>. On a Jira dashboard choose <strong>Edit</strong>, then <strong>Add gadget</strong>, search for Sumgrid, and pick the report. The gadget reads fresh data every time the dashboard loads. Export to Excel is there when someone still wants a file: it keeps the levels, indented, with the totals.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "My story point field is missing from the values. Why?",
+   "a": "Values list fields Jira types as numbers. A story point field from another app that stores text cannot be added up. Where a site has both Story Points and Story point estimate, the report uses the one that more work items have filled in."
+  },
+  {
+   "q": "Does a work item in two sprints count twice?",
+   "a": "It appears under each sprint, but the totals count it once."
+  },
+  {
+   "q": "How many levels does the tree load?",
+   "a": "Up to 6 below the source and 6 above it. Children count towards the limit of 10,000 work items per report."
+  },
+  {
+   "q": "Does Sumgrid change my work items?",
+   "a": "No. It only reads Jira and cannot create, edit or move a work item."
+  }
+ ]
+}

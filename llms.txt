@@ -35,6 +35,8 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Live or async planning poker: which one fits your team?](https://vudia.site/blog/live-or-async-planning-poker/): guide on vudia.site.
+- [Total story points by epic in Jira, without exporting to Excel](https://vudia.site/blog/story-points-by-epic/): guide on vudia.site.
 - [Estimate a backlog without a meeting: async planning poker in Jira](https://vudia.site/blog/async-planning-poker/): guide on vudia.site.
 - [Where did the plan break? Time spent vs estimate by epic in Jira](https://vudia.site/blog/time-vs-estimate-by-epic/): guide on vudia.site.
 - [Retainers in Jira: how to know when a client's prepaid hours run out](https://vudia.site/blog/prepaid-hours-retainer/): guide on vudia.site.

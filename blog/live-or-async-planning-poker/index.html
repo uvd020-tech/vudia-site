@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live or async planning poker: which one fits your team? – Vudia</title>
+<meta name="description" content="Live and async planning poker in Jira compared: what each mode does in Planning poker+, when to choose which, and how both end with a saved estimate.">
+<link rel="canonical" href="https://vudia.site/blog/live-or-async-planning-poker/">
+<meta property="og:title" content="Live or async planning poker: which one fits your team? – Vudia">
+<meta property="og:description" content="Live and async planning poker in Jira compared: what each mode does in Planning poker+, when to choose which, and how both end with a saved estimate.">
+<meta property="og:url" content="https://vudia.site/blog/live-or-async-planning-poker/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Live or async planning poker: which one fits your team?",
+ "description": "Live and async planning poker in Jira compared: what each mode does in Planning poker+, when to choose which, and how both end with a saved estimate.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "mainEntityOfPage": "https://vudia.site/blog/live-or-async-planning-poker/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I switch a live game to async later?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The game mode is chosen when the game is created and cannot be changed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the votes are split?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The room says so and shows the cards that tied. Read the notes, discuss, and use Re-vote for a new round."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Suggest estimate use AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is a search inside your own Jira, run with your permissions, and nothing leaves Atlassian."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if the final estimate is the ∞ or ☕ card?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing is written to Jira. The value stays in the game and its report."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Live or async planning poker: which one fits your team?",
+   "item": "https://vudia.site/blog/live-or-async-planning-poker/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Planning poker+</span><span>December 19, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">Live or async planning poker: which one fits your team?</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Teams often treat planning poker as one fixed meeting. In practice there are two ways to run it, and the right one depends on where your people are and how long the backlog is.</p>
+<p><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a> offers both: a live meeting and an async game with a deadline. Here is how they differ and where they are the same.</p>
+<p class="in-short"><strong>In short:</strong> Choose live when everyone can meet and the list is short: one work item at a time, with a round timer. Choose async when people are in different time zones or the backlog is long: vote before a deadline, then review the split items together. Votes stay hidden in both.</p>
+<h2 id="same">What is the same in both modes</h2>
+<ul><li>Votes stay hidden until they are revealed, so nobody anchors on a colleague's number.</li><li>Each vote can carry a note of up to 200 characters.</li><li>You choose the deck: Fibonacci, Mod. Fibonacci, T-shirt, Time estimates or your own values. The special cards ∞ (too large) and ☕ (need a break) are included.</li><li>The final estimate is written to the Story Points field or the original estimate.</li><li>Each game has a report and a CSV export.</li></ul>
+<h2 id="live">Live: one work item at a time</h2>
+<p>In a live meeting the facilitator selects the current work item, and everybody votes. Tools for the room:</p><ul><li>a <strong>round timer</strong> of 30 seconds, 60 seconds or 2 minutes; when it runs out, the votes are revealed;</li><li><strong>Suggest estimate</strong>, which searches your own Jira for similar work items that already have story points, takes the median and shows it as a hint, for example <em>Looks like 5 – based on 12 similar work items</em>. It is a JQL search, with no AI or external service;</li><li>the facilitator can reveal at any moment, and <strong>Re-vote</strong> starts a fresh round after a discussion.</li></ul><p>The app has no chat or call of its own, so use your usual meeting tool next to it.</p>
+<h2 id="async">Async: vote before a deadline</h2>
+<p>In an async game, estimators vote on every work item whenever it suits them until the deadline. They see only how many people have voted. Estimators get an email when the game is created and a reminder a day before the deadline if they have not voted on everything; the facilitator gets an email once voting closes. At the deadline, or earlier with <strong>Start review</strong>, all votes are revealed together and the game turns into a normal room for the review. Async games are part of the paid plan, and the game mode cannot be changed after creation.</p>
+<h2 id="choose">How to choose</h2>
+<table><thead><tr><th>Situation</th><th>Better fit</th></tr></thead><tbody><tr><td>Everyone online, 5–10 items</td><td>Live</td></tr><tr><td>Several time zones</td><td>Async</td></tr><tr><td>Long backlog</td><td>Async, then review only the split items</td></tr><tr><td>The team needs to discuss scope as it estimates</td><td>Live</td></tr><tr><td>People need time to check the code first</td><td>Async</td></tr></tbody></table>
+<h2 id="mix">Using both</h2>
+<p>Because the mode is fixed per game, a practical pattern is two games: an async one for the long list, and a short live one for the items where the review showed a large gap. Use <strong>Clone game configuration</strong> from the ⋯ menu to reuse the settings, and pick fresh work items. Votes and estimates are never copied.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Can I switch a live game to async later?</summary><p>No. The game mode is chosen when the game is created and cannot be changed.</p></details>
+<details class="qa"><summary>What if the votes are split?</summary><p>The room says so and shows the cards that tied. Read the notes, discuss, and use Re-vote for a new round.</p></details>
+<details class="qa"><summary>Does Suggest estimate use AI?</summary><p>No. It is a search inside your own Jira, run with your permissions, and nothing leaves Atlassian.</p></details>
+<details class="qa"><summary>What happens if the final estimate is the ∞ or ☕ card?</summary><p>Nothing is written to Jira. The value stays in the game and its report.</p></details>
+</div>
+<div class="art-cta"><p>Planning poker+ installs from the Atlassian Marketplace. Async games are part of the paid plan.</p><p><a class="button" href="/apps/poker-for-jira/">Explore Planning poker+</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#same">What is the same in both modes</a></li><li><a href="#live">Live: one work item at a time</a></li><li><a href="#async">Async: vote before a deadline</a></li><li><a href="#choose">How to choose</a></li><li><a href="#mix">Using both</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

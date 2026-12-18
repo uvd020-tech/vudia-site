@@ -800,6 +800,44 @@
   ],
   "blog": [
     {
+      "title": "Live or async planning poker: which one fits your team?",
+      "path": "/blog/live-or-async-planning-poker/",
+      "article": "data/articles/live-or-async-planning-poker.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-14.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace. Async games are part of the paid plan."
+    },
+    {
+      "title": "Total story points by epic in Jira, without exporting to Excel",
+      "path": "/blog/story-points-by-epic/",
+      "article": "data/articles/story-points-by-epic.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-13.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Estimate a backlog without a meeting: async planning poker in Jira",
       "path": "/blog/async-planning-poker/",
       "article": "data/articles/async-planning-poker.json",
