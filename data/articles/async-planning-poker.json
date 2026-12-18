@@ -1,0 +1,59 @@
+{
+ "title": "Estimate a backlog without a meeting: async planning poker in Jira",
+ "description": "How to run planning poker asynchronously in Jira: vote by a deadline, keep votes hidden, then review split estimates together and save the results to Story Points.",
+ "intro": [
+  "Planning poker works because people commit to a number before they hear anyone else's. It works less well when half the team is in another time zone and the only slot that fits everyone is 6 a.m. for somebody.",
+  "An async game keeps the part that matters, hidden votes, and drops the part that hurts, the long meeting. This guide shows how to set one up with <a href=\"/apps/poker-for-jira/\">Planning poker+ for Jira</a> and how to use the short review that follows."
+ ],
+ "short": "Create a game in Async mode with a voting deadline. Estimators vote on every work item in their own time and see only how many people voted. At the deadline all votes are revealed at once, the team discusses only the split ones, and the facilitator saves the final estimates to Jira.",
+ "sections": [
+  {
+   "id": "when",
+   "title": "When async is the better choice",
+   "html": "<p>A live game is still the best way to estimate when everyone is online and the backlog is short. Async fits other situations:</p><ul><li>the team is spread over several time zones;</li><li>the backlog has dozens of items and a single meeting would run for hours;</li><li>people need time to look into the code before they commit to a number.</li></ul><p>Async games are part of the paid plan.</p>"
+  },
+  {
+   "id": "setup",
+   "title": "Set up the game",
+   "html": "<p>Open <strong>Apps → Planning poker+</strong> and click <strong>+ New game</strong>. In step 1:</p><ol><li>Give the game a recognisable name.</li><li>Choose <strong>Estimation field</strong>: Original estimate or Story point estimate. Story points allow the Fibonacci, Mod. Fibonacci and Custom decks.</li><li>Under <strong>Game mode</strong> pick <strong>Async (vote by a deadline)</strong>. The mode cannot be changed after the game is created.</li><li>Set the <strong>Voting deadline</strong>. It is prefilled with two days from now at 17:00 and must be between 5 minutes and 60 days ahead.</li><li>Add the facilitator and the estimators. At least one estimator is required.</li></ol><p>In step 2 choose the work items, by filter or JQL, and create the game.</p>"
+  },
+  {
+   "id": "voting",
+   "title": "What estimators see while voting is open",
+   "html": "<p>Each estimator opens the game when it suits them. The room shows a banner with the deadline, the time left and how many work items they have voted on. After a card is picked, the room moves to the next work item they have not voted on.</p><p>Every vote can carry a short note of up to 200 characters, for example <em>assumes the API already exists</em>. Estimators can go back and change a vote until the review starts. Other people's votes stay hidden: you only see how many people have voted.</p>"
+  },
+  {
+   "id": "emails",
+   "title": "Reminders so the deadline is not missed",
+   "html": "<p>The app sends three emails through Jira:</p><table><thead><tr><th>When</th><th>Who gets it</th></tr></thead><tbody><tr><td>The game is created or you are added as an estimator</td><td>Estimators</td></tr><tr><td>A day before the deadline</td><td>Estimators who have not voted on every work item</td></tr><tr><td>The deadline has passed</td><td>The facilitator, with who did not vote</td></tr></tbody></table><p>Checks run once an hour, so an email can arrive up to an hour later than the moment it describes.</p>"
+  },
+  {
+   "id": "review",
+   "title": "The review: discuss only what is split",
+   "html": "<p>The review starts at the deadline, or earlier when the facilitator clicks <strong>Start review</strong>. All votes on all work items are revealed at once and the game becomes a normal room.</p><p>Now the meeting can be short. Where everyone chose the same card there is nothing to discuss. Where the votes are split, the room says so, for example <em>The votes are split: 5 and 13 (2 votes each). Discuss and revote.</em> Read the notes, talk it through, and use <strong>Re-vote</strong> if needed. Save the final estimate with <strong>Save &amp; next</strong>, and the value is written to the Story Points field or the original estimate.</p>"
+  },
+  {
+   "id": "after",
+   "title": "After the game",
+   "html": "<p>On the Games screen, a game shows <strong>Async · until …</strong> while votes are collected and <strong>Async · in review</strong> afterwards. Open the report to see work items, votes and final estimates, with the sum of story points. <strong>Export results (CSV)</strong> from the ⋯ menu downloads the same data.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I mix live and async in one game?",
+   "a": "No. The game mode is chosen when the game is created and cannot be changed afterwards. Create a separate game for each mode."
+  },
+  {
+   "q": "Can estimators change their vote during the voting phase?",
+   "a": "Yes, until the review starts. Votes of other people stay hidden for the whole phase."
+  },
+  {
+   "q": "What if someone has not voted by the deadline?",
+   "a": "The review starts anyway. The facilitator gets an email listing who did not vote, and can also start the review early; the confirmation then says that not everyone has voted."
+  },
+  {
+   "q": "Where do the final estimates go?",
+   "a": "Into the field chosen for the game: the Story Points field or the original estimate. If Jira refuses the write, the app shows the reason, usually that the field is not on the work item's screen."
+  }
+ ]
+}

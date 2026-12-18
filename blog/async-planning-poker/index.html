@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate a backlog without a meeting: async planning poker in Jira – Vudia</title>
+<meta name="description" content="How to run planning poker asynchronously in Jira: vote by a deadline, keep votes hidden, then review split estimates together and save the results to Story Points.">
+<link rel="canonical" href="https://vudia.site/blog/async-planning-poker/">
+<meta property="og:title" content="Estimate a backlog without a meeting: async planning poker in Jira – Vudia">
+<meta property="og:description" content="How to run planning poker asynchronously in Jira: vote by a deadline, keep votes hidden, then review split estimates together and save the results to Story Points.">
+<meta property="og:url" content="https://vudia.site/blog/async-planning-poker/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Estimate a backlog without a meeting: async planning poker in Jira",
+ "description": "How to run planning poker asynchronously in Jira: vote by a deadline, keep votes hidden, then review split estimates together and save the results to Story Points.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "mainEntityOfPage": "https://vudia.site/blog/async-planning-poker/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I mix live and async in one game?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The game mode is chosen when the game is created and cannot be changed afterwards. Create a separate game for each mode."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can estimators change their vote during the voting phase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, until the review starts. Votes of other people stay hidden for the whole phase."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if someone has not voted by the deadline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The review starts anyway. The facilitator gets an email listing who did not vote, and can also start the review early; the confirmation then says that not everyone has voted."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the final estimates go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Into the field chosen for the game: the Story Points field or the original estimate. If Jira refuses the write, the app shows the reason, usually that the field is not on the work item's screen."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Estimate a backlog without a meeting: async planning poker in Jira",
+   "item": "https://vudia.site/blog/async-planning-poker/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Planning poker+</span><span>December 18, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">Estimate a backlog without a meeting: async planning poker in Jira</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Planning poker works because people commit to a number before they hear anyone else's. It works less well when half the team is in another time zone and the only slot that fits everyone is 6 a.m. for somebody.</p>
+<p>An async game keeps the part that matters, hidden votes, and drops the part that hurts, the long meeting. This guide shows how to set one up with <a href="/apps/poker-for-jira/">Planning poker+ for Jira</a> and how to use the short review that follows.</p>
+<p class="in-short"><strong>In short:</strong> Create a game in Async mode with a voting deadline. Estimators vote on every work item in their own time and see only how many people voted. At the deadline all votes are revealed at once, the team discusses only the split ones, and the facilitator saves the final estimates to Jira.</p>
+<h2 id="when">When async is the better choice</h2>
+<p>A live game is still the best way to estimate when everyone is online and the backlog is short. Async fits other situations:</p><ul><li>the team is spread over several time zones;</li><li>the backlog has dozens of items and a single meeting would run for hours;</li><li>people need time to look into the code before they commit to a number.</li></ul><p>Async games are part of the paid plan.</p>
+<h2 id="setup">Set up the game</h2>
+<p>Open <strong>Apps → Planning poker+</strong> and click <strong>+ New game</strong>. In step 1:</p><ol><li>Give the game a recognisable name.</li><li>Choose <strong>Estimation field</strong>: Original estimate or Story point estimate. Story points allow the Fibonacci, Mod. Fibonacci and Custom decks.</li><li>Under <strong>Game mode</strong> pick <strong>Async (vote by a deadline)</strong>. The mode cannot be changed after the game is created.</li><li>Set the <strong>Voting deadline</strong>. It is prefilled with two days from now at 17:00 and must be between 5 minutes and 60 days ahead.</li><li>Add the facilitator and the estimators. At least one estimator is required.</li></ol><p>In step 2 choose the work items, by filter or JQL, and create the game.</p>
+<h2 id="voting">What estimators see while voting is open</h2>
+<p>Each estimator opens the game when it suits them. The room shows a banner with the deadline, the time left and how many work items they have voted on. After a card is picked, the room moves to the next work item they have not voted on.</p><p>Every vote can carry a short note of up to 200 characters, for example <em>assumes the API already exists</em>. Estimators can go back and change a vote until the review starts. Other people's votes stay hidden: you only see how many people have voted.</p>
+<h2 id="emails">Reminders so the deadline is not missed</h2>
+<p>The app sends three emails through Jira:</p><table><thead><tr><th>When</th><th>Who gets it</th></tr></thead><tbody><tr><td>The game is created or you are added as an estimator</td><td>Estimators</td></tr><tr><td>A day before the deadline</td><td>Estimators who have not voted on every work item</td></tr><tr><td>The deadline has passed</td><td>The facilitator, with who did not vote</td></tr></tbody></table><p>Checks run once an hour, so an email can arrive up to an hour later than the moment it describes.</p>
+<h2 id="review">The review: discuss only what is split</h2>
+<p>The review starts at the deadline, or earlier when the facilitator clicks <strong>Start review</strong>. All votes on all work items are revealed at once and the game becomes a normal room.</p><p>Now the meeting can be short. Where everyone chose the same card there is nothing to discuss. Where the votes are split, the room says so, for example <em>The votes are split: 5 and 13 (2 votes each). Discuss and revote.</em> Read the notes, talk it through, and use <strong>Re-vote</strong> if needed. Save the final estimate with <strong>Save &amp; next</strong>, and the value is written to the Story Points field or the original estimate.</p>
+<h2 id="after">After the game</h2>
+<p>On the Games screen, a game shows <strong>Async · until …</strong> while votes are collected and <strong>Async · in review</strong> afterwards. Open the report to see work items, votes and final estimates, with the sum of story points. <strong>Export results (CSV)</strong> from the ⋯ menu downloads the same data.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Can I mix live and async in one game?</summary><p>No. The game mode is chosen when the game is created and cannot be changed afterwards. Create a separate game for each mode.</p></details>
+<details class="qa"><summary>Can estimators change their vote during the voting phase?</summary><p>Yes, until the review starts. Votes of other people stay hidden for the whole phase.</p></details>
+<details class="qa"><summary>What if someone has not voted by the deadline?</summary><p>The review starts anyway. The facilitator gets an email listing who did not vote, and can also start the review early; the confirmation then says that not everyone has voted.</p></details>
+<details class="qa"><summary>Where do the final estimates go?</summary><p>Into the field chosen for the game: the Story Points field or the original estimate. If Jira refuses the write, the app shows the reason, usually that the field is not on the work item&#x27;s screen.</p></details>
+</div>
+<div class="art-cta"><p>Planning poker+ installs from the Atlassian Marketplace. Async games are part of the paid plan.</p><p><a class="button" href="/apps/poker-for-jira/">Explore Planning poker+</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#when">When async is the better choice</a></li><li><a href="#setup">Set up the game</a></li><li><a href="#voting">What estimators see while voting is open</a></li><li><a href="#emails">Reminders so the deadline is not missed</a></li><li><a href="#review">The review: discuss only what is split</a></li><li><a href="#after">After the game</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

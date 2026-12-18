@@ -1,914 +1,952 @@
 {
- "name": "Vudia",
- "url": "https://vudia.site",
- "email": "info@vudia.site",
- "securityEmail": "security@vudia.site",
- "hours": "Mon-Fri 10:00 AM - 7:00 PM GMT+3",
- "tagline": "Apps for teams that work in Jira and Confluence",
- "about": [
-  "Vudia is a software studio building focused apps for teams that work in Jira and Confluence.",
-  "Our goal is simple: solve real, everyday problems for agile and cross-functional teams with clean, intuitive tools that don't get in the way. No bloat, no unnecessary complexity, just apps that do their job well and are easy to set up.",
-  "Have feedback, a bug to report, or an idea for a feature? Reach out anytime – we read every message and use it to shape what we build next."
- ],
- "marketplaceVendor": "https://marketplace.atlassian.com/vendors/948520489/vudia",
- "apps": [
-  {
-   "slug": "poker-for-jira",
-   "name": "Planning poker+ for Jira",
-   "alsoKnownAs": [
-    "Poker ++ for Jira",
-    "Planning Poker for Jira"
-   ],
-   "tagline": "Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira",
-   "description": "Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree – and the agreed number goes straight into Jira.",
-   "listing": "https://marketplace.atlassian.com/apps/36487747/poker-for-jira",
-   "docsHome": "https://planning-poker.vudia.site/",
-   "privacy": "https://planning-poker.vudia.site/privacy.html",
-   "security": "https://planning-poker.vudia.site/security.html",
-   "facts": [
-    "Jira Cloud app, built on Atlassian Forge",
-    "Runs on Atlassian infrastructure and makes no outbound network calls",
-    "Free for up to 10 users"
-   ],
-   "docPages": [
+  "name": "Vudia",
+  "url": "https://vudia.site",
+  "email": "info@vudia.site",
+  "securityEmail": "security@vudia.site",
+  "hours": "Mon-Fri 10:00 AM - 7:00 PM GMT+3",
+  "tagline": "Apps for teams that work in Jira and Confluence",
+  "about": [
+    "Vudia is a software studio building focused apps for teams that work in Jira and Confluence.",
+    "Our goal is simple: solve real, everyday problems for agile and cross-functional teams with clean, intuitive tools that don't get in the way. No bloat, no unnecessary complexity, just apps that do their job well and are easy to set up.",
+    "Have feedback, a bug to report, or an idea for a feature? Reach out anytime – we read every message and use it to shape what we build next."
+  ],
+  "marketplaceVendor": "https://marketplace.atlassian.com/vendors/948520489/vudia",
+  "apps": [
     {
-     "title": "Overview",
-     "url": "https://planning-poker.vudia.site/",
-     "desc": "Planning poker+ for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate."
+      "slug": "poker-for-jira",
+      "name": "Planning poker+ for Jira",
+      "alsoKnownAs": [
+        "Poker ++ for Jira",
+        "Planning Poker for Jira"
+      ],
+      "tagline": "Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira",
+      "description": "Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree – and the agreed number goes straight into Jira.",
+      "listing": "https://marketplace.atlassian.com/apps/36487747/poker-for-jira",
+      "docsHome": "https://planning-poker.vudia.site/",
+      "privacy": "https://planning-poker.vudia.site/privacy.html",
+      "security": "https://planning-poker.vudia.site/security.html",
+      "facts": [
+        "Jira Cloud app, built on Atlassian Forge",
+        "Runs on Atlassian infrastructure and makes no outbound network calls",
+        "Free for up to 10 users"
+      ],
+      "docPages": [
+        {
+          "title": "Overview",
+          "url": "https://planning-poker.vudia.site/",
+          "desc": "Planning poker+ for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate."
+        },
+        {
+          "title": "Game basics",
+          "url": "https://planning-poker.vudia.site/game-basics.html",
+          "desc": "Roles, card decks, estimation fields and the terms used in Planning poker+ for Jira, to read before configuring your first game."
+        },
+        {
+          "title": "Create a game",
+          "url": "https://planning-poker.vudia.site/create-a-game.html",
+          "desc": "How to create a Planning Poker game in Jira: game settings, card deck, estimators, and choosing the work items to estimate by filter or JQL."
+        },
+        {
+          "title": "Game flow",
+          "url": "https://planning-poker.vudia.site/game-flow.html",
+          "desc": "How a Planning Poker round runs in Jira: secret voting, notes, the round timer, Suggest estimate, revealing votes, re-voting and saving the final estimate."
+        },
+        {
+          "title": "Manage games",
+          "url": "https://planning-poker.vudia.site/manage-games.html",
+          "desc": "The Games screen of Planning poker+ for Jira: search and filters, cloning a game, copying its link, reports and CSV export."
+        },
+        {
+          "title": "Jira configuration",
+          "url": "https://planning-poker.vudia.site/jira-configuration.html",
+          "desc": "What Jira needs so Planning poker+ can save estimates: the Story Points or original estimate field on the work item screen, and how to fix write errors."
+        },
+        {
+          "title": "FAQ",
+          "url": "https://planning-poker.vudia.site/faq.html",
+          "desc": "Answers to common questions about Planning poker+ for Jira: finding the app, inviting the team, why someone cannot vote, the ∞ and ☕ cards, split votes, and where estimates are written in Jira."
+        },
+        {
+          "title": "Release notes",
+          "url": "https://planning-poker.vudia.site/release-notes.html",
+          "desc": "What changed in each version, newest first."
+        },
+        {
+          "title": "Support",
+          "url": "https://planning-poker.vudia.site/support.html",
+          "desc": "How to get help with Planning poker+ for Jira, report a problem or request a feature."
+        }
+      ],
+      "image": "/assets/screens/poker-for-jira.png",
+      "imageAlt": "Planning poker+ for Jira: a team voting with secret cards on a work item, with the Suggest estimate button and voting status",
+      "hover": [
+        "#12112c",
+        "#4a3fd8",
+        "#35aee0"
+      ]
     },
     {
-     "title": "Game basics",
-     "url": "https://planning-poker.vudia.site/game-basics.html",
-     "desc": "Roles, card decks, estimation fields and the terms used in Planning poker+ for Jira, to read before configuring your first game."
+      "slug": "smart-defaults",
+      "name": "Smart Defaults",
+      "alsoKnownAs": [],
+      "tagline": "Pre-fill the Jira Create dialog with default values for each project and issue type",
+      "description": "Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.",
+      "listing": "https://marketplace.atlassian.com/apps/2494740556/smart-defaults",
+      "docsHome": "https://smart-defaults.vudia.site/",
+      "privacy": "https://smart-defaults.vudia.site/privacy.html",
+      "security": "https://smart-defaults.vudia.site/security.html",
+      "facts": [
+        "Jira Cloud app, built on Atlassian Forge",
+        "Runs on Atlassian infrastructure and declares no external permissions",
+        "Free for up to 10 users"
+      ],
+      "docPages": [
+        {
+          "title": "Rules and fields",
+          "url": "https://smart-defaults.vudia.site/rules.html",
+          "desc": "Supported fields, values, {currentUser} and {today}, description formatting, limits"
+        },
+        {
+          "title": "Default priority per issue type",
+          "url": "https://smart-defaults.vudia.site/default-priority.html",
+          "desc": "Give each issue type its own priority, for example High for every Bug"
+        },
+        {
+          "title": "Description templates",
+          "url": "https://smart-defaults.vudia.site/description-template.html",
+          "desc": "Pre-fill Description with sections, lists and today's date"
+        },
+        {
+          "title": "Default assignee and due date",
+          "url": "https://smart-defaults.vudia.site/default-assignee-due-date.html",
+          "desc": "Assign new issues to their creator and set a due date in N days"
+        },
+        {
+          "title": "FAQ",
+          "url": "https://smart-defaults.vudia.site/faq.html",
+          "desc": "Why a default was not applied, sub-tasks, uninstalling"
+        },
+        {
+          "title": "Release notes",
+          "url": "https://smart-defaults.vudia.site/release-notes.html",
+          "desc": "What changed in each version, newest first."
+        },
+        {
+          "title": "Support",
+          "url": "https://smart-defaults.vudia.site/support.html",
+          "desc": "How to reach us and what to include"
+        }
+      ],
+      "hover": [
+        "#2a7fb8",
+        "#5a5cf0",
+        "#1fb58a"
+      ]
     },
     {
-     "title": "Create a game",
-     "url": "https://planning-poker.vudia.site/create-a-game.html",
-     "desc": "How to create a Planning Poker game in Jira: game settings, card deck, estimators, and choosing the work items to estimate by filter or JQL."
+      "slug": "cost-tracker-for-jira",
+      "name": "Cost Tracker ++ for Jira",
+      "alsoKnownAs": [
+        "Cost Tracker by Vudia"
+      ],
+      "tagline": "Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue",
+      "description": "Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.",
+      "listing": "https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira",
+      "docsHome": "https://cost.vudia.site/",
+      "privacy": "https://cost.vudia.site/privacy.html",
+      "security": "https://cost.vudia.site/security.html",
+      "facts": [
+        "Jira Cloud app, built on Atlassian Forge",
+        "Free for up to 10 users"
+      ],
+      "docPages": [
+        {
+          "title": "Quick start",
+          "url": "https://cost.vudia.site/quick-start.html",
+          "desc": "Create a cost project, set rates and see real numbers in about ten minutes. The same example is used throughout these docs."
+        },
+        {
+          "title": "How cost is calculated",
+          "url": "https://cost.vudia.site/how-cost-works.html",
+          "desc": "From a Jira worklog to a number on the Overview: what is read, how each hour is priced, and what is added."
+        },
+        {
+          "title": "Rates, roles and the team",
+          "url": "https://cost.vudia.site/rates.html",
+          "desc": "How an hourly rate is chosen for each worklog, how roles and cost accounts fit in, and how to change a rate without rewriting history."
+        },
+        {
+          "title": "Cost projects and scope",
+          "url": "https://cost.vudia.site/projects.html",
+          "desc": "Create and manage cost projects: what a scope is, the project tabs, the Projects table, statuses, attributes and changing the type or currency."
+        },
+        {
+          "title": "Expenses",
+          "url": "https://cost.vudia.site/expenses.html",
+          "desc": "Record costs that do not come from logged time, one-off or recurring, and see them counted in actual cost and the forecast."
+        },
+        {
+          "title": "Revenue and profit",
+          "url": "https://cost.vudia.site/revenue.html",
+          "desc": "Track what a project earns, by billable hours or as a fixed price, and see profit and margin next to cost."
+        },
+        {
+          "title": "Budget and milestones",
+          "url": "https://cost.vudia.site/budget.html",
+          "desc": "Set a budget, plan spend over time with milestones, and read the Overview's progress against schedule, scope and cost."
+        },
+        {
+          "title": "Cost accounts",
+          "url": "https://cost.vudia.site/accounts.html",
+          "desc": "Named buckets of work, such as CAPEX and OPEX or a client, defined by JQL, that can carry their own rates and receive expenses."
+        },
+        {
+          "title": "Portfolios",
+          "url": "https://cost.vudia.site/portfolios.html",
+          "desc": "Group several cost projects for a combined view of cost, budget and team."
+        },
+        {
+          "title": "Reports",
+          "url": "https://cost.vudia.site/reports.html",
+          "desc": "Break a project or portfolio's cost down by period, person or account over a timeframe, save the report and export it to XLSX."
+        },
+        {
+          "title": "Sharing and ownership",
+          "url": "https://cost.vudia.site/sharing.html",
+          "desc": "Who can open or change a project or portfolio, how to share them, and how to hand a project to someone else."
+        },
+        {
+          "title": "Limits and behaviour",
+          "url": "https://cost.vudia.site/limits.html",
+          "desc": "Every limit and fixed behaviour in one place: sizes, caching, formats and what happens at the edges."
+        },
+        {
+          "title": "Permissions and access",
+          "url": "https://cost.vudia.site/permissions.html",
+          "desc": "Who can do what in the app, and which Jira permissions the app itself asks for."
+        },
+        {
+          "title": "Glossary",
+          "url": "https://cost.vudia.site/glossary.html",
+          "desc": "The terms used across these docs and in the app, in one place."
+        },
+        {
+          "title": "Troubleshooting",
+          "url": "https://cost.vudia.site/troubleshooting.html",
+          "desc": "Symptom, likely cause and what to do, for the problems people meet most often."
+        },
+        {
+          "title": "FAQ and support",
+          "url": "https://cost.vudia.site/faq.html",
+          "desc": "Short answers to common questions, and how to reach support."
+        },
+        {
+          "title": "What's new",
+          "url": "https://cost.vudia.site/changelog.html",
+          "desc": "User-visible changes to Cost Tracker, newest first."
+        }
+      ],
+      "image": "/assets/screens/cost-tracker-for-jira.png",
+      "imageAlt": "Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin",
+      "useCases": [
+        {
+          "title": "Turn Jira worklogs into project cost",
+          "text": "Cost Tracker reads the time your team already logs in Jira, so nobody logs hours a second time. Each worklog is priced by the rate in force on the day it was logged, and the sum is the labor cost."
+        },
+        {
+          "title": "Set rates per person, role or account",
+          "text": "A rate can belong to a person, a role, a cost account or the project, and it can change from a given date, so a raise does not rewrite last month's cost. Cost rates and billing rates are kept separately."
+        },
+        {
+          "title": "Compare cost with budget and milestones",
+          "text": "Set a budget in money or hours and plan spend over time with milestones. The Overview shows schedule, scope and cost progress side by side, with a line such as \"400 ahead of plan\" when spending runs past the plan."
+        },
+        {
+          "title": "Track expenses, revenue and profit",
+          "text": "Add costs that worklogs do not capture, such as licences and contractor invoices, one-off or recurring. With revenue on, billed by the hour or at a fixed price, profit and margin appear next to cost."
+        },
+        {
+          "title": "Watch prepaid hours and retainers",
+          "text": "Attach a prepaid package of hours to a cost account and draw it down with the time logged on that account's work items. You see the hours left, a warning when the package runs low and the date it is expected to run out."
+        },
+        {
+          "title": "Combine projects into portfolios and reports",
+          "text": "A cost project is defined by one or more Jira spaces or any JQL filter. Group projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is Cost Tracker for Jira?",
+          "a": "Cost Tracker is a Jira Cloud app by Vudia that turns the worklogs your team already logs into project cost. It adds what each person costs per hour, what a project has spent and earned, and whether it is on budget."
+        },
+        {
+          "q": "Does it replace Jira's own time tracking?",
+          "a": "No. It reads the worklogs your team already logs in Jira. There is no second place to log time."
+        },
+        {
+          "q": "Does the app change anything in Jira?",
+          "a": "No. It only reads issues, worklogs and users. It never creates, edits or comments on an issue."
+        },
+        {
+          "q": "How is cost calculated?",
+          "a": "Every worklog is priced on its own by the first rate found, in this order: the person's own rate, the rate of the cost account the issue belongs to, the rate of the person's role, then the project's default hourly rate. Expenses are added to get the actual cost."
+        },
+        {
+          "q": "A person's rate went up. How do I keep last month's cost?",
+          "a": "Set the new rate with an Effective from date. Hours before that date keep the old rate."
+        },
+        {
+          "q": "Can I track revenue and profit?",
+          "a": "Yes, on monetary projects. Revenue can accrue from hours at billing rates or come from a fixed price, and you can add fixed revenue entries by hand. Profit is revenue minus actual cost, and margin is profit as a share of revenue."
+        },
+        {
+          "q": "Can I work in hours instead of money?",
+          "a": "Yes. A project can be time-based, with a budget in hours and no rates. You can change the type later in Settings, and the app asks you to confirm first."
+        },
+        {
+          "q": "Are different currencies converted?",
+          "a": "No. Each project has one currency, and a portfolio or report adds money only across projects that share it."
+        },
+        {
+          "q": "Is there a limit on project size?",
+          "a": "Yes: 500 issues per cost project. This is a deliberate limit. If a scope is bigger, the page says \"first 500 of about N issues\", and you can split the project by space or by period."
+        },
+        {
+          "q": "Can I export data?",
+          "a": "Yes, to XLSX, from expenses, fixed revenue, portfolios and reports."
+        },
+        {
+          "q": "Who can open the app and see rates?",
+          "a": "By default everyone on the Jira site can open it, and a Jira administrator can limit it to chosen groups. Inside the app, access is decided per project: Viewer, Editor or Owner."
+        },
+        {
+          "q": "Where does the data live?",
+          "a": "In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept."
+        }
+      ],
+      "hover": [
+        "#0a6b3a",
+        "#1f9a55",
+        "#c3dc4a"
+      ]
     },
     {
-     "title": "Game flow",
-     "url": "https://planning-poker.vudia.site/game-flow.html",
-     "desc": "How a Planning Poker round runs in Jira: secret voting, notes, the round timer, Suggest estimate, revealing votes, re-voting and saving the final estimate."
+      "slug": "crm-for-jira",
+      "name": "CRM",
+      "alsoKnownAs": [
+        "CRM for Jira"
+      ],
+      "tagline": "A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them",
+      "description": "Keep leads, deals, contacts, companies, products and tasks in one place, linked to the Jira work items that deliver them, so you always know what is closing next and where sales stand. Pipeline board, dashboard, reports, CSV import, roles, custom fields and Jira Automation.",
+      "listing": "https://marketplace.atlassian.com/apps/3433374711/crm",
+      "docsHome": "https://crm.vudia.site/",
+      "privacy": "https://crm.vudia.site/privacy.html",
+      "security": "https://crm.vudia.site/security.html",
+      "facts": [
+        "Jira Cloud app, built on Atlassian Forge",
+        "Runs on Atlassian infrastructure and stores no data outside Atlassian",
+        "Free for up to 10 users"
+      ],
+      "docPages": [
+        {
+          "title": "Quick start",
+          "url": "https://crm.vudia.site/quick-start.html",
+          "desc": "Add a lead, convert it into a deal, win it and see it in the numbers, in about ten minutes. The same example is used throughout these docs."
+        },
+        {
+          "title": "Leads, deals and the pipeline",
+          "url": "https://crm.vudia.site/pipeline.html",
+          "desc": "How a prospect becomes a sale: the statuses, the deal stages, win probability and the weighted forecast."
+        },
+        {
+          "title": "Records, notes and timeline",
+          "url": "https://crm.vudia.site/records.html",
+          "desc": "The card you get when you open any record, and the three tabs on it: tasks, notes and timeline."
+        },
+        {
+          "title": "Leads",
+          "url": "https://crm.vudia.site/leads.html",
+          "desc": "Capture prospects, rate and assign them, work them on a board or in a table, and convert the good ones into deals."
+        },
+        {
+          "title": "Deals",
+          "url": "https://crm.vudia.site/deals.html",
+          "desc": "Create deals, move them through the pipeline on a board or in a table, attach products, and close them as won or lost."
+        },
+        {
+          "title": "Contacts and companies",
+          "url": "https://crm.vudia.site/contacts-companies.html",
+          "desc": "Keep the people and organisations you sell to, link them to each other, and merge duplicates."
+        },
+        {
+          "title": "Products",
+          "url": "https://crm.vudia.site/products.html",
+          "desc": "A catalogue of what you sell, with price, cost and margin, ready to attach to leads and deals."
+        },
+        {
+          "title": "Tasks",
+          "url": "https://crm.vudia.site/tasks.html",
+          "desc": "To-dos, calls, emails and meetings, with due dates and priorities, on their own list or on any record."
+        },
+        {
+          "title": "Search and filters",
+          "url": "https://crm.vudia.site/finding.html",
+          "desc": "Find a record in seconds and narrow a list to what matters today."
+        },
+        {
+          "title": "Bulk actions, import and export",
+          "url": "https://crm.vudia.site/bulk-csv.html",
+          "desc": "Change many records at once, bring in existing data from a spreadsheet, and take data out."
+        },
+        {
+          "title": "Dashboard",
+          "url": "https://crm.vudia.site/dashboard.html",
+          "desc": "Where sales stand at a glance: headline figures against the period before, the conversion funnel, revenue by month, and the deals and tasks that come next."
+        },
+        {
+          "title": "Reports",
+          "url": "https://crm.vudia.site/reports.html",
+          "desc": "Seven ready-made reports, each a table with a Total row, a period where it has one, and CSV export."
+        },
+        {
+          "title": "Activities",
+          "url": "https://crm.vudia.site/activities.html",
+          "desc": "The audit trail: who created, changed, reassigned, converted, merged or deleted what, and when."
+        },
+        {
+          "title": "Settings",
+          "url": "https://crm.vudia.site/settings.html",
+          "desc": "The currency, the stale-deal threshold, your deal stages, lead statuses and value lists, custom fields, users and roles, and the data tools."
+        },
+        {
+          "title": "Custom fields",
+          "url": "https://crm.vudia.site/custom-fields.html",
+          "desc": "Add fields of your own to contacts, companies, deals and leads: text, number, date or dropdown."
+        },
+        {
+          "title": "Linking to Jira and sharing records",
+          "url": "https://crm.vudia.site/jira.html",
+          "desc": "Connect records to the Jira work items that deliver them, see the customer on the work item, and send a colleague straight to a record."
+        },
+        {
+          "title": "Finding work items with JQL",
+          "url": "https://crm.vudia.site/jql.html",
+          "desc": "Search Jira work items by deal stage, owner, lead status or company, and use the results in filters and boards."
+        },
+        {
+          "title": "Jira Automation",
+          "url": "https://crm.vudia.site/automation.html",
+          "desc": "Add CRM steps to a Jira Automation rule, so that something happening in Jira updates the CRM."
+        },
+        {
+          "title": "Limits and behaviour",
+          "url": "https://crm.vudia.site/limits.html",
+          "desc": "Every limit and fixed behaviour in one place: sizes, formats and what happens at the edges."
+        },
+        {
+          "title": "Permissions and access",
+          "url": "https://crm.vudia.site/permissions.html",
+          "desc": "Roles and permissions: who can see and change what in the app, and which Jira permissions the app itself asks for."
+        },
+        {
+          "title": "Glossary",
+          "url": "https://crm.vudia.site/glossary.html",
+          "desc": "The terms used across these docs and in the app, in one place."
+        },
+        {
+          "title": "Troubleshooting",
+          "url": "https://crm.vudia.site/troubleshooting.html",
+          "desc": "Symptom, likely cause and what to do, for the problems people meet most often."
+        },
+        {
+          "title": "FAQ and support",
+          "url": "https://crm.vudia.site/faq.html",
+          "desc": "Short answers to common questions, and how to reach support."
+        },
+        {
+          "title": "What's new",
+          "url": "https://crm.vudia.site/changelog.html",
+          "desc": "User-visible changes to CRM, newest first."
+        }
+      ],
+      "seoTitle": "CRM for Jira: leads, deals and contacts inside Jira – Vudia",
+      "useCases": [
+        {
+          "title": "Track leads and turn the good ones into deals",
+          "text": "Rate and assign prospects, work them through five statuses and convert the qualified ones. The deal is created and linked, so you always see where it came from."
+        },
+        {
+          "title": "Run a sales pipeline on a board",
+          "text": "Drag deals through your own stages on a board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged."
+        },
+        {
+          "title": "Forecast with weighted pipeline",
+          "text": "Every stage has a win probability, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason."
+        },
+        {
+          "title": "See the customer behind a Jira work item",
+          "text": "Link records to the Jira work items that deliver them. Every work item gets a CRM panel, and JQL finds work by deal stage, owner, lead status or company."
+        },
+        {
+          "title": "Keep customers, companies and products in one place",
+          "text": "Contacts belong to companies, products attach to deals and the amount follows. Add custom fields and merge duplicates."
+        },
+        {
+          "title": "Report on sales from the dashboard",
+          "text": "Open deals, pipeline value, revenue won and win rate against the previous period, a conversion funnel and seven ready-made reports with CSV export."
+        },
+        {
+          "title": "Bring your data in and automate the routine",
+          "text": "Import contacts, companies, leads, deals and products from CSV or Excel with a five-step wizard. Jira Automation can move deals, create leads, add notes and create tasks."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is CRM for Jira?",
+          "a": "CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place."
+        },
+        {
+          "q": "Do I need a separate login?",
+          "a": "No. You use your Jira account and open the app from the Apps menu in the Jira sidebar."
+        },
+        {
+          "q": "Does the app change anything in Jira?",
+          "a": "Only its own read-only CRM fields on work items linked to a record, so that JQL can find them. It never creates, transitions or comments on a work item, and it changes no other field."
+        },
+        {
+          "q": "Can I change the pipeline stages?",
+          "a": "Yes. An Administrator, or anyone whose role includes Deal stages, can rename, add and remove stages, up to 12 before Won and Lost. There is one pipeline per site."
+        },
+        {
+          "q": "Can I drag deals between columns?",
+          "a": "Yes. Drag a card to another column on the board. Won and Lost ask for a reason first."
+        },
+        {
+          "q": "Can I add my own fields?",
+          "a": "Yes. Text, number, date and dropdown fields can be added to contacts, companies, deals and leads."
+        },
+        {
+          "q": "Can I import data from a spreadsheet?",
+          "a": "Yes. Import contacts, companies, leads, deals and products from a .csv or .xlsx file of up to 5,000 rows, and tasks from CSV. You can export CSV from any list."
+        },
+        {
+          "q": "Does it work with Jira Automation?",
+          "a": "Yes, as actions: a rule can move deals, create a lead, add a note or create a task. A change in the CRM cannot start a rule."
+        },
+        {
+          "q": "Who can see and change what?",
+          "a": "Every person has a role. Administrator, User and Viewer are built in, and you can create custom roles that control which sections a person sees and what they can change."
+        },
+        {
+          "q": "Can I send email or log meetings from the app?",
+          "a": "No. The app does not connect to email or a calendar. Write what happened as a note, and add a task for what comes next."
+        },
+        {
+          "q": "How many records can it hold?",
+          "a": "Each section is designed for up to 5,000 records."
+        },
+        {
+          "q": "Where is the data stored?",
+          "a": "In Atlassian's storage for the app, on your own Atlassian site. The app has no servers of its own."
+        }
+      ],
+      "image": "/assets/screens/crm-for-jira.png",
+      "imageAlt": "CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability",
+      "shortName": "CRM",
+      "landing": {
+        "heroTitle": "Leads, customers and deals next to your Jira work",
+        "heroImage": "/assets/screens/crm-board.png",
+        "heroAlt": "CRM for Jira: a deal pipeline board with the New, Discovery, Negotiation and Proposal stages, each deal showing its amount, close date and win probability",
+        "intro": "CRM puts the sales side next to the delivery side: you track who might buy, what you are selling and what to do next, and you can point any record at the Jira work item that delivers it.",
+        "whyTitle": "Customers in one place, work in another. What gets lost?",
+        "why": [
+          {
+            "icon": "stack",
+            "title": "Customers live somewhere else",
+            "text": "Many teams already run their work in Jira but keep their customers in a spreadsheet or a separate CRM."
+          },
+          {
+            "icon": "link",
+            "title": "The deal and the work never meet",
+            "text": "Without a link between a deal and the Jira work item that delivers it, the team doing the work cannot see the customer behind it."
+          },
+          {
+            "icon": "chart",
+            "title": "Hard to see what is closing next",
+            "text": "A raw pipeline total treats a brand new deal and a nearly signed one as equal. A weighted pipeline gives a more realistic forecast."
+          }
+        ],
+        "solutionTitle": "Sales next to delivery, inside Jira",
+        "solutionIntro": "One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.",
+        "gallery": [
+          {
+            "image": "/assets/screens/crm-app/pipeline.jpg",
+            "title": "See every deal and what is running late",
+            "text": "Your own stages with a total for each, and late or quiet deals flagged.",
+            "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
+          },
+          {
+            "image": "/assets/screens/crm-app/work-items.jpg",
+            "title": "Customers next to the work",
+            "text": "Each Jira work item shows its companies, contacts, leads and deals.",
+            "alt": "The CRM panel on a Jira work item showing a linked company, contact and deal"
+          },
+          {
+            "image": "/assets/screens/crm-app/dashboard.jpg",
+            "title": "See where deals drop out",
+            "text": "A conversion funnel for the period, with revenue won, win rate and new leads.",
+            "alt": "CRM dashboard with a conversion funnel and revenue won by month"
+          },
+          {
+            "image": "/assets/screens/crm-app/deal.jpg",
+            "title": "The whole deal on one card",
+            "text": "Stage, amount, products and the Jira work that delivers it.",
+            "alt": "A deal card with its stage, amount, products and linked Jira work items"
+          },
+          {
+            "image": "/assets/screens/crm-app/leads.jpg",
+            "title": "From first lead to closed deal",
+            "text": "Track status, source and rating, then turn a lead into a deal in one click.",
+            "alt": "The leads table with status, contact, company and assignee"
+          },
+          {
+            "image": "/assets/screens/crm-app/customer.jpg",
+            "title": "Every customer in one place",
+            "text": "Contacts, deals, products, notes and tasks for each company.",
+            "alt": "A company card with its contacts, deals and linked Jira work items"
+          },
+          {
+            "image": "/assets/screens/crm-app/reports.jpg",
+            "title": "Reports ready to share",
+            "text": "Seven ready-made reports with totals, a period filter and CSV export.",
+            "alt": "The Pipeline by stage report with amounts weighted by win probability"
+          },
+          {
+            "image": "/assets/screens/crm-app/workflow.jpg",
+            "title": "Your stages, statuses and lists",
+            "text": "Rename, reorder and add deal stages, lead statuses, sources, types and reasons.",
+            "alt": "The lead statuses settings with open and closed statuses"
+          },
+          {
+            "image": "/assets/screens/crm-app/roles.jpg",
+            "title": "Decide who changes what",
+            "text": "Administrator, User and Viewer, or roles of your own, for every section and setting.",
+            "alt": "The role editor with view, create, edit and delete permissions per section"
+          },
+          {
+            "image": "/assets/screens/crm-app/import.jpg",
+            "title": "Bring your customers with you",
+            "text": "Upload a CSV or Excel file and match its columns and values to the CRM's fields.",
+            "alt": "The import wizard matching file columns to deal fields"
+          }
+        ],
+        "ctaTitle": "Put your customers next to your Jira work",
+        "ctaText": "Free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
+      },
+      "hover": [
+        "#0a14e8",
+        "#3b4dff",
+        "#27bdf2"
+      ]
     },
     {
-     "title": "Manage games",
-     "url": "https://planning-poker.vudia.site/manage-games.html",
-     "desc": "The Games screen of Planning poker+ for Jira: search and filters, cloning a game, copying its link, reports and CSV export."
+      "slug": "sumgrid",
+      "name": "Sumgrid: Pivot Tables & Sums for Jira",
+      "alsoKnownAs": [
+        "Time in Status + Gadget",
+        "Time in Status Gadget for Jira"
+      ],
+      "tagline": "Pivot tables for Jira work items: group by assignee, sprint, epic or any field and add up story points, estimates or time spent",
+      "description": "Build pivot tables from Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards. Export to Excel or CSV.",
+      "listing": "https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira",
+      "docsHome": "https://aging.vudia.site/",
+      "privacy": "https://aging.vudia.site/privacy",
+      "security": "https://aging.vudia.site/security",
+      "facts": [
+        "Jira Cloud app, built on Atlassian Forge",
+        "Reads work items in your browser with your own Jira permissions and writes nothing back to Jira",
+        "Free for up to 10 users"
+      ],
+      "docPages": [
+        {
+          "title": "Overview and user guide",
+          "url": "https://aging.vudia.site/",
+          "desc": "Building pivot reports from a space, filter, board or JQL; rows, columns and values; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits."
+        }
+      ],
+      "redirectFrom": [
+        "time-in-status-gadget"
+      ],
+      "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia",
+      "image": "/assets/screens/sumgrid.png",
+      "imageAlt": "Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button",
+      "useCases": [
+        {
+          "title": "Add up story points by person and sprint",
+          "text": "Group work items by assignee, sprint, epic or almost any field, and add up story points, estimates, time spent or any number field. Totals are shown for every row, every column and the whole table."
+        },
+        {
+          "title": "Click any figure to see the work items behind it",
+          "text": "Every figure opens the work items it adds up, with columns you choose. Open them in Jira search to bulk-change them."
+        },
+        {
+          "title": "Roll epics, stories and subtasks into one tree",
+          "text": "The tree view lists work items under their parents, and each line adds up the item and everything below it, so an epic shows the story points, estimates and time of its whole branch."
+        },
+        {
+          "title": "Compare time spent with the estimate",
+          "text": "Work out a value from two fields with a formula, such as time spent as a percentage of the original estimate, and highlight the figures that cross a threshold. Warnings point out work items over their estimate and open ones past due."
+        },
+        {
+          "title": "Report on timesheets and lead time",
+          "text": "A timesheet adds up the time people logged, by person and day, week or month. Time-in-status values give lead time, cycle time, the age of open work and the time spent in each status."
+        },
+        {
+          "title": "Chart it, export it, put it on a dashboard",
+          "text": "Show a report as bars, lines or a donut, export it to Excel or CSV, and save it for yourself or for everyone on the site. A dashboard gadget shows any saved report with fresh data every time the dashboard loads."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is Sumgrid?",
+          "a": "Sumgrid is a Jira Cloud app by Vudia that builds pivot tables from Jira work items: group by any field and add up story points, estimates, time spent or any number. It was previously listed as Time in Status."
+        },
+        {
+          "q": "Does it change anything in Jira?",
+          "a": "No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item."
+        },
+        {
+          "q": "Where do the work items come from?",
+          "a": "From a space, a saved filter, a board or any JQL query. With a space, a filter or a board you can narrow the result further with JQL."
+        },
+        {
+          "q": "What does it store?",
+          "a": "The reports you save: name, sharing, source and layout, the account that made each, and each person's favourites. It does not store work items, figures or totals."
+        },
+        {
+          "q": "Can I export a report?",
+          "a": "Yes. Excel gives a workbook with the pivot table and a sheet of work items, and CSV gives the pivot table alone. Both files are made in your browser."
+        },
+        {
+          "q": "Can I show a report on a Jira dashboard?",
+          "a": "Yes. Add the Sumgrid gadget, pick a saved report, and choose the chart, the table or both. The same report can be on several dashboards."
+        },
+        {
+          "q": "Why does a shared report show different numbers to a colleague?",
+          "a": "Each person sees the work items their own Jira permissions allow. A shared report never shows anyone a work item they could not already find in Jira."
+        },
+        {
+          "q": "Why does a work item appear in two rows?",
+          "a": "It has two values in that field, for example two labels or two sprints. The totals still count it once."
+        },
+        {
+          "q": "Can I add up a story point field from another app?",
+          "a": "Only if the field is a number. A field that stores text cannot be added up."
+        },
+        {
+          "q": "How many work items can a report cover?",
+          "a": "Up to 10,000 work items. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
+        },
+        {
+          "q": "Is there a free plan?",
+          "a": "Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
+        }
+      ],
+      "hover": [
+        "#5b3df5",
+        "#8a63ff",
+        "#f2a43a"
+      ]
     },
     {
-     "title": "Jira configuration",
-     "url": "https://planning-poker.vudia.site/jira-configuration.html",
-     "desc": "What Jira needs so Planning poker+ can save estimates: the Story Points or original estimate field on the work item screen, and how to fix write errors."
-    },
-    {
-     "title": "FAQ",
-     "url": "https://planning-poker.vudia.site/faq.html",
-     "desc": "Answers to common questions about Planning poker+ for Jira: finding the app, inviting the team, why someone cannot vote, the ∞ and ☕ cards, split votes, and where estimates are written in Jira."
-    },
-    {
-     "title": "Release notes",
-     "url": "https://planning-poker.vudia.site/release-notes.html",
-     "desc": "What changed in each version, newest first."
-    },
-    {
-     "title": "Support",
-     "url": "https://planning-poker.vudia.site/support.html",
-     "desc": "How to get help with Planning poker+ for Jira, report a problem or request a feature."
+      "slug": "spaceprint",
+      "name": "Spaceprint: Space Templates with Variables",
+      "platform": "Confluence",
+      "alsoKnownAs": [],
+      "tagline": "Create Confluence spaces from reusable templates with the project name, owner and date filled in",
+      "description": "Save an existing Confluence space as a template for new projects, clients or teams. Spaceprint copies the page tree and folders, fills in variables in titles and page text, and shows a report when the copy is complete.",
+      "listing": "https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables",
+      "docsHome": "https://spaceprint.vudia.site/",
+      "privacy": "https://spaceprint.vudia.site/privacy.html",
+      "security": "https://spaceprint.vudia.site/security.html",
+      "facts": [
+        "Confluence Cloud app, built on Atlassian Forge",
+        "Runs on Atlassian infrastructure and declares no external permissions",
+        "Attachments, page labels, restrictions, space roles and the space description can be included in the template"
+      ],
+      "docPages": [
+        {
+          "title": "Quick start",
+          "url": "https://spaceprint.vudia.site/#quick-start",
+          "desc": "Save a template, then use it to create a new Confluence space."
+        },
+        {
+          "title": "Variables",
+          "url": "https://spaceprint.vudia.site/#variables",
+          "desc": "Fill in the project name, owner and date in page titles, folder titles and page text."
+        },
+        {
+          "title": "FAQ",
+          "url": "https://spaceprint.vudia.site/faq.html",
+          "desc": "See what Spaceprint copies, which permissions apply and what to do if a copy is incomplete."
+        }
+      ],
+      "hover": [
+        "#3f6df0",
+        "#7a52ff",
+        "#f08a3c"
+      ]
     }
-   ],
-   "image": "/assets/screens/poker-for-jira.png",
-   "imageAlt": "Planning poker+ for Jira: a team voting with secret cards on a work item, with the Suggest estimate button and voting status",
-   "hover": [
-    "#12112c",
-    "#4a3fd8",
-    "#35aee0"
-   ]
-  },
-  {
-   "slug": "smart-defaults",
-   "name": "Smart Defaults",
-   "alsoKnownAs": [],
-   "tagline": "Pre-fill the Jira Create dialog with default values for each project and issue type",
-   "description": "Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.",
-   "listing": "https://marketplace.atlassian.com/apps/2494740556/smart-defaults",
-   "docsHome": "https://smart-defaults.vudia.site/",
-   "privacy": "https://smart-defaults.vudia.site/privacy.html",
-   "security": "https://smart-defaults.vudia.site/security.html",
-   "facts": [
-    "Jira Cloud app, built on Atlassian Forge",
-    "Runs on Atlassian infrastructure and declares no external permissions",
-    "Free for up to 10 users"
-   ],
-   "docPages": [
+  ],
+  "blog": [
     {
-     "title": "Rules and fields",
-     "url": "https://smart-defaults.vudia.site/rules.html",
-     "desc": "Supported fields, values, {currentUser} and {today}, description formatting, limits"
+      "title": "Estimate a backlog without a meeting: async planning poker in Jira",
+      "path": "/blog/async-planning-poker/",
+      "article": "data/articles/async-planning-poker.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-11.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace. Async games are part of the paid plan."
     },
     {
-     "title": "Default priority per issue type",
-     "url": "https://smart-defaults.vudia.site/default-priority.html",
-     "desc": "Give each issue type its own priority, for example High for every Bug"
+      "title": "Where did the plan break? Time spent vs estimate by epic in Jira",
+      "path": "/blog/time-vs-estimate-by-epic/",
+      "article": "data/articles/time-vs-estimate-by-epic.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-12.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
     },
     {
-     "title": "Description templates",
-     "url": "https://smart-defaults.vudia.site/description-template.html",
-     "desc": "Pre-fill Description with sections, lists and today's date"
+      "title": "Retainers in Jira: how to know when a client's prepaid hours run out",
+      "path": "/blog/prepaid-hours-retainer/",
+      "article": "data/articles/prepaid-hours-retainer.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-9.svg",
+      "readMinutes": 6,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
     },
     {
-     "title": "Default assignee and due date",
-     "url": "https://smart-defaults.vudia.site/default-assignee-due-date.html",
-     "desc": "Assign new issues to their creator and set a due date in N days"
+      "title": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
+      "path": "/blog/sales-forecast-pipeline/",
+      "article": "data/articles/sales-forecast-pipeline.json",
+      "app": "CRM",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-10.svg",
+      "readMinutes": 6,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM is free for up to 10 users and installs from the Atlassian Marketplace."
     },
     {
-     "title": "FAQ",
-     "url": "https://smart-defaults.vudia.site/faq.html",
-     "desc": "Why a default was not applied, sub-tasks, uninstalling"
+      "title": "From deal to margin: what a client really earns you, inside Jira",
+      "path": "/blog/deal-to-margin/",
+      "article": "data/articles/deal-to-margin.json",
+      "app": "CRM",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-8.svg",
+      "readMinutes": 6,
+      "chips": [
+        "CRM",
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore CRM",
+          "/apps/crm-for-jira/"
+        ],
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Both apps are free for up to 10 users and install from the Atlassian Marketplace."
     },
     {
-     "title": "Release notes",
-     "url": "https://smart-defaults.vudia.site/release-notes.html",
-     "desc": "What changed in each version, newest first."
+      "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
+      "url": "https://community.atlassian.com/forums/discussion/3322396",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-1.svg"
     },
     {
-     "title": "Support",
-     "url": "https://smart-defaults.vudia.site/support.html",
-     "desc": "How to reach us and what to include"
+      "title": "Story points by person and sprint: getting the numbers Jira's reports don't show",
+      "url": "https://community.atlassian.com/forums/discussion/3322331",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-18",
+      "cover": "/assets/blog/cover-2.svg"
+    },
+    {
+      "title": "Customers in one tool, the work for them in another: how to connect the two in Jira",
+      "url": "https://community.atlassian.com/forums/discussion/3322030",
+      "app": "CRM",
+      "date": "2026-12-16",
+      "cover": "/assets/blog/cover-3.svg"
+    },
+    {
+      "title": "CAPEX and OPEX in Jira: splitting project cost without a custom field",
+      "url": "https://community.atlassian.com/forums/discussion/3322031",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-16",
+      "cover": "/assets/blog/cover-4.svg"
+    },
+    {
+      "title": "Five questions a planning poker session can answer before the sprint starts",
+      "url": "https://community.atlassian.com/forums/discussion/3317356",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-11-12",
+      "cover": "/assets/blog/cover-5.svg"
+    },
+    {
+      "title": "Agencies: how to see margin per client while the work is still running",
+      "url": "https://community.atlassian.com/forums/discussion/3317277",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-11-11",
+      "cover": "/assets/blog/cover-6.svg"
+    },
+    {
+      "title": "How to work out what a Jira project costs from the worklogs you already have",
+      "url": "https://community.atlassian.com/forums/discussion/3317013",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-11-06",
+      "cover": "/assets/blog/cover-7.svg"
     }
-   ],
-   "hover": [
-    "#2a7fb8",
-    "#5a5cf0",
-    "#1fb58a"
-   ]
-  },
-  {
-   "slug": "cost-tracker-for-jira",
-   "name": "Cost Tracker ++ for Jira",
-   "alsoKnownAs": [
-    "Cost Tracker by Vudia"
-   ],
-   "tagline": "Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue",
-   "description": "Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.",
-   "listing": "https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira",
-   "docsHome": "https://cost.vudia.site/",
-   "privacy": "https://cost.vudia.site/privacy.html",
-   "security": "https://cost.vudia.site/security.html",
-   "facts": [
-    "Jira Cloud app, built on Atlassian Forge",
-    "Free for up to 10 users"
-   ],
-   "docPages": [
-    {
-     "title": "Quick start",
-     "url": "https://cost.vudia.site/quick-start.html",
-     "desc": "Create a cost project, set rates and see real numbers in about ten minutes. The same example is used throughout these docs."
-    },
-    {
-     "title": "How cost is calculated",
-     "url": "https://cost.vudia.site/how-cost-works.html",
-     "desc": "From a Jira worklog to a number on the Overview: what is read, how each hour is priced, and what is added."
-    },
-    {
-     "title": "Rates, roles and the team",
-     "url": "https://cost.vudia.site/rates.html",
-     "desc": "How an hourly rate is chosen for each worklog, how roles and cost accounts fit in, and how to change a rate without rewriting history."
-    },
-    {
-     "title": "Cost projects and scope",
-     "url": "https://cost.vudia.site/projects.html",
-     "desc": "Create and manage cost projects: what a scope is, the project tabs, the Projects table, statuses, attributes and changing the type or currency."
-    },
-    {
-     "title": "Expenses",
-     "url": "https://cost.vudia.site/expenses.html",
-     "desc": "Record costs that do not come from logged time, one-off or recurring, and see them counted in actual cost and the forecast."
-    },
-    {
-     "title": "Revenue and profit",
-     "url": "https://cost.vudia.site/revenue.html",
-     "desc": "Track what a project earns, by billable hours or as a fixed price, and see profit and margin next to cost."
-    },
-    {
-     "title": "Budget and milestones",
-     "url": "https://cost.vudia.site/budget.html",
-     "desc": "Set a budget, plan spend over time with milestones, and read the Overview's progress against schedule, scope and cost."
-    },
-    {
-     "title": "Cost accounts",
-     "url": "https://cost.vudia.site/accounts.html",
-     "desc": "Named buckets of work, such as CAPEX and OPEX or a client, defined by JQL, that can carry their own rates and receive expenses."
-    },
-    {
-     "title": "Portfolios",
-     "url": "https://cost.vudia.site/portfolios.html",
-     "desc": "Group several cost projects for a combined view of cost, budget and team."
-    },
-    {
-     "title": "Reports",
-     "url": "https://cost.vudia.site/reports.html",
-     "desc": "Break a project or portfolio's cost down by period, person or account over a timeframe, save the report and export it to XLSX."
-    },
-    {
-     "title": "Sharing and ownership",
-     "url": "https://cost.vudia.site/sharing.html",
-     "desc": "Who can open or change a project or portfolio, how to share them, and how to hand a project to someone else."
-    },
-    {
-     "title": "Limits and behaviour",
-     "url": "https://cost.vudia.site/limits.html",
-     "desc": "Every limit and fixed behaviour in one place: sizes, caching, formats and what happens at the edges."
-    },
-    {
-     "title": "Permissions and access",
-     "url": "https://cost.vudia.site/permissions.html",
-     "desc": "Who can do what in the app, and which Jira permissions the app itself asks for."
-    },
-    {
-     "title": "Glossary",
-     "url": "https://cost.vudia.site/glossary.html",
-     "desc": "The terms used across these docs and in the app, in one place."
-    },
-    {
-     "title": "Troubleshooting",
-     "url": "https://cost.vudia.site/troubleshooting.html",
-     "desc": "Symptom, likely cause and what to do, for the problems people meet most often."
-    },
-    {
-     "title": "FAQ and support",
-     "url": "https://cost.vudia.site/faq.html",
-     "desc": "Short answers to common questions, and how to reach support."
-    },
-    {
-     "title": "What's new",
-     "url": "https://cost.vudia.site/changelog.html",
-     "desc": "User-visible changes to Cost Tracker, newest first."
-    }
-   ],
-   "image": "/assets/screens/cost-tracker-for-jira.png",
-   "imageAlt": "Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin",
-   "useCases": [
-    {
-     "title": "Turn Jira worklogs into project cost",
-     "text": "Cost Tracker reads the time your team already logs in Jira, so nobody logs hours a second time. Each worklog is priced by the rate in force on the day it was logged, and the sum is the labor cost."
-    },
-    {
-     "title": "Set rates per person, role or account",
-     "text": "A rate can belong to a person, a role, a cost account or the project, and it can change from a given date, so a raise does not rewrite last month's cost. Cost rates and billing rates are kept separately."
-    },
-    {
-     "title": "Compare cost with budget and milestones",
-     "text": "Set a budget in money or hours and plan spend over time with milestones. The Overview shows schedule, scope and cost progress side by side, with a line such as \"400 ahead of plan\" when spending runs past the plan."
-    },
-    {
-     "title": "Track expenses, revenue and profit",
-     "text": "Add costs that worklogs do not capture, such as licences and contractor invoices, one-off or recurring. With revenue on, billed by the hour or at a fixed price, profit and margin appear next to cost."
-    },
-    {
-     "title": "Watch prepaid hours and retainers",
-     "text": "Attach a prepaid package of hours to a cost account and draw it down with the time logged on that account's work items. You see the hours left, a warning when the package runs low and the date it is expected to run out."
-    },
-    {
-     "title": "Combine projects into portfolios and reports",
-     "text": "A cost project is defined by one or more Jira spaces or any JQL filter. Group projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX."
-    }
-   ],
-   "faq": [
-    {
-     "q": "What is Cost Tracker for Jira?",
-     "a": "Cost Tracker is a Jira Cloud app by Vudia that turns the worklogs your team already logs into project cost. It adds what each person costs per hour, what a project has spent and earned, and whether it is on budget."
-    },
-    {
-     "q": "Does it replace Jira's own time tracking?",
-     "a": "No. It reads the worklogs your team already logs in Jira. There is no second place to log time."
-    },
-    {
-     "q": "Does the app change anything in Jira?",
-     "a": "No. It only reads issues, worklogs and users. It never creates, edits or comments on an issue."
-    },
-    {
-     "q": "How is cost calculated?",
-     "a": "Every worklog is priced on its own by the first rate found, in this order: the person's own rate, the rate of the cost account the issue belongs to, the rate of the person's role, then the project's default hourly rate. Expenses are added to get the actual cost."
-    },
-    {
-     "q": "A person's rate went up. How do I keep last month's cost?",
-     "a": "Set the new rate with an Effective from date. Hours before that date keep the old rate."
-    },
-    {
-     "q": "Can I track revenue and profit?",
-     "a": "Yes, on monetary projects. Revenue can accrue from hours at billing rates or come from a fixed price, and you can add fixed revenue entries by hand. Profit is revenue minus actual cost, and margin is profit as a share of revenue."
-    },
-    {
-     "q": "Can I work in hours instead of money?",
-     "a": "Yes. A project can be time-based, with a budget in hours and no rates. You can change the type later in Settings, and the app asks you to confirm first."
-    },
-    {
-     "q": "Are different currencies converted?",
-     "a": "No. Each project has one currency, and a portfolio or report adds money only across projects that share it."
-    },
-    {
-     "q": "Is there a limit on project size?",
-     "a": "Yes: 500 issues per cost project. This is a deliberate limit. If a scope is bigger, the page says \"first 500 of about N issues\", and you can split the project by space or by period."
-    },
-    {
-     "q": "Can I export data?",
-     "a": "Yes, to XLSX, from expenses, fixed revenue, portfolios and reports."
-    },
-    {
-     "q": "Who can open the app and see rates?",
-     "a": "By default everyone on the Jira site can open it, and a Jira administrator can limit it to chosen groups. Inside the app, access is decided per project: Viewer, Editor or Owner."
-    },
-    {
-     "q": "Where does the data live?",
-     "a": "In Forge storage on your own Atlassian site. See the privacy policy for exactly what is kept."
-    }
-   ],
-   "hover": [
-    "#0a6b3a",
-    "#1f9a55",
-    "#c3dc4a"
-   ]
-  },
-  {
-   "slug": "crm-for-jira",
-   "name": "CRM",
-   "alsoKnownAs": [
-    "CRM for Jira"
-   ],
-   "tagline": "A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them",
-   "description": "Keep leads, deals, contacts, companies, products and tasks in one place, linked to the Jira work items that deliver them, so you always know what is closing next and where sales stand. Pipeline board, dashboard, reports, CSV import, roles, custom fields and Jira Automation.",
-   "listing": "https://marketplace.atlassian.com/apps/3433374711/crm",
-   "docsHome": "https://crm.vudia.site/",
-   "privacy": "https://crm.vudia.site/privacy.html",
-   "security": "https://crm.vudia.site/security.html",
-   "facts": [
-    "Jira Cloud app, built on Atlassian Forge",
-    "Runs on Atlassian infrastructure and stores no data outside Atlassian",
-    "Free for up to 10 users"
-   ],
-   "docPages": [
-    {
-     "title": "Quick start",
-     "url": "https://crm.vudia.site/quick-start.html",
-     "desc": "Add a lead, convert it into a deal, win it and see it in the numbers, in about ten minutes. The same example is used throughout these docs."
-    },
-    {
-     "title": "Leads, deals and the pipeline",
-     "url": "https://crm.vudia.site/pipeline.html",
-     "desc": "How a prospect becomes a sale: the statuses, the deal stages, win probability and the weighted forecast."
-    },
-    {
-     "title": "Records, notes and timeline",
-     "url": "https://crm.vudia.site/records.html",
-     "desc": "The card you get when you open any record, and the three tabs on it: tasks, notes and timeline."
-    },
-    {
-     "title": "Leads",
-     "url": "https://crm.vudia.site/leads.html",
-     "desc": "Capture prospects, rate and assign them, work them on a board or in a table, and convert the good ones into deals."
-    },
-    {
-     "title": "Deals",
-     "url": "https://crm.vudia.site/deals.html",
-     "desc": "Create deals, move them through the pipeline on a board or in a table, attach products, and close them as won or lost."
-    },
-    {
-     "title": "Contacts and companies",
-     "url": "https://crm.vudia.site/contacts-companies.html",
-     "desc": "Keep the people and organisations you sell to, link them to each other, and merge duplicates."
-    },
-    {
-     "title": "Products",
-     "url": "https://crm.vudia.site/products.html",
-     "desc": "A catalogue of what you sell, with price, cost and margin, ready to attach to leads and deals."
-    },
-    {
-     "title": "Tasks",
-     "url": "https://crm.vudia.site/tasks.html",
-     "desc": "To-dos, calls, emails and meetings, with due dates and priorities, on their own list or on any record."
-    },
-    {
-     "title": "Search and filters",
-     "url": "https://crm.vudia.site/finding.html",
-     "desc": "Find a record in seconds and narrow a list to what matters today."
-    },
-    {
-     "title": "Bulk actions, import and export",
-     "url": "https://crm.vudia.site/bulk-csv.html",
-     "desc": "Change many records at once, bring in existing data from a spreadsheet, and take data out."
-    },
-    {
-     "title": "Dashboard",
-     "url": "https://crm.vudia.site/dashboard.html",
-     "desc": "Where sales stand at a glance: headline figures against the period before, the conversion funnel, revenue by month, and the deals and tasks that come next."
-    },
-    {
-     "title": "Reports",
-     "url": "https://crm.vudia.site/reports.html",
-     "desc": "Seven ready-made reports, each a table with a Total row, a period where it has one, and CSV export."
-    },
-    {
-     "title": "Activities",
-     "url": "https://crm.vudia.site/activities.html",
-     "desc": "The audit trail: who created, changed, reassigned, converted, merged or deleted what, and when."
-    },
-    {
-     "title": "Settings",
-     "url": "https://crm.vudia.site/settings.html",
-     "desc": "The currency, the stale-deal threshold, your deal stages, lead statuses and value lists, custom fields, users and roles, and the data tools."
-    },
-    {
-     "title": "Custom fields",
-     "url": "https://crm.vudia.site/custom-fields.html",
-     "desc": "Add fields of your own to contacts, companies, deals and leads: text, number, date or dropdown."
-    },
-    {
-     "title": "Linking to Jira and sharing records",
-     "url": "https://crm.vudia.site/jira.html",
-     "desc": "Connect records to the Jira work items that deliver them, see the customer on the work item, and send a colleague straight to a record."
-    },
-    {
-     "title": "Finding work items with JQL",
-     "url": "https://crm.vudia.site/jql.html",
-     "desc": "Search Jira work items by deal stage, owner, lead status or company, and use the results in filters and boards."
-    },
-    {
-     "title": "Jira Automation",
-     "url": "https://crm.vudia.site/automation.html",
-     "desc": "Add CRM steps to a Jira Automation rule, so that something happening in Jira updates the CRM."
-    },
-    {
-     "title": "Limits and behaviour",
-     "url": "https://crm.vudia.site/limits.html",
-     "desc": "Every limit and fixed behaviour in one place: sizes, formats and what happens at the edges."
-    },
-    {
-     "title": "Permissions and access",
-     "url": "https://crm.vudia.site/permissions.html",
-     "desc": "Roles and permissions: who can see and change what in the app, and which Jira permissions the app itself asks for."
-    },
-    {
-     "title": "Glossary",
-     "url": "https://crm.vudia.site/glossary.html",
-     "desc": "The terms used across these docs and in the app, in one place."
-    },
-    {
-     "title": "Troubleshooting",
-     "url": "https://crm.vudia.site/troubleshooting.html",
-     "desc": "Symptom, likely cause and what to do, for the problems people meet most often."
-    },
-    {
-     "title": "FAQ and support",
-     "url": "https://crm.vudia.site/faq.html",
-     "desc": "Short answers to common questions, and how to reach support."
-    },
-    {
-     "title": "What's new",
-     "url": "https://crm.vudia.site/changelog.html",
-     "desc": "User-visible changes to CRM, newest first."
-    }
-   ],
-   "seoTitle": "CRM for Jira: leads, deals and contacts inside Jira – Vudia",
-   "useCases": [
-    {
-     "title": "Track leads and turn the good ones into deals",
-     "text": "Rate and assign prospects, work them through five statuses and convert the qualified ones. The deal is created and linked, so you always see where it came from."
-    },
-    {
-     "title": "Run a sales pipeline on a board",
-     "text": "Drag deals through your own stages on a board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged."
-    },
-    {
-     "title": "Forecast with weighted pipeline",
-     "text": "Every stage has a win probability, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason."
-    },
-    {
-     "title": "See the customer behind a Jira work item",
-     "text": "Link records to the Jira work items that deliver them. Every work item gets a CRM panel, and JQL finds work by deal stage, owner, lead status or company."
-    },
-    {
-     "title": "Keep customers, companies and products in one place",
-     "text": "Contacts belong to companies, products attach to deals and the amount follows. Add custom fields and merge duplicates."
-    },
-    {
-     "title": "Report on sales from the dashboard",
-     "text": "Open deals, pipeline value, revenue won and win rate against the previous period, a conversion funnel and seven ready-made reports with CSV export."
-    },
-    {
-     "title": "Bring your data in and automate the routine",
-     "text": "Import contacts, companies, leads, deals and products from CSV or Excel with a five-step wizard. Jira Automation can move deals, create leads, add notes and create tasks."
-    }
-   ],
-   "faq": [
-    {
-     "q": "What is CRM for Jira?",
-     "a": "CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place."
-    },
-    {
-     "q": "Do I need a separate login?",
-     "a": "No. You use your Jira account and open the app from the Apps menu in the Jira sidebar."
-    },
-    {
-     "q": "Does the app change anything in Jira?",
-     "a": "Only its own read-only CRM fields on work items linked to a record, so that JQL can find them. It never creates, transitions or comments on a work item, and it changes no other field."
-    },
-    {
-     "q": "Can I change the pipeline stages?",
-     "a": "Yes. An Administrator, or anyone whose role includes Deal stages, can rename, add and remove stages, up to 12 before Won and Lost. There is one pipeline per site."
-    },
-    {
-     "q": "Can I drag deals between columns?",
-     "a": "Yes. Drag a card to another column on the board. Won and Lost ask for a reason first."
-    },
-    {
-     "q": "Can I add my own fields?",
-     "a": "Yes. Text, number, date and dropdown fields can be added to contacts, companies, deals and leads."
-    },
-    {
-     "q": "Can I import data from a spreadsheet?",
-     "a": "Yes. Import contacts, companies, leads, deals and products from a .csv or .xlsx file of up to 5,000 rows, and tasks from CSV. You can export CSV from any list."
-    },
-    {
-     "q": "Does it work with Jira Automation?",
-     "a": "Yes, as actions: a rule can move deals, create a lead, add a note or create a task. A change in the CRM cannot start a rule."
-    },
-    {
-     "q": "Who can see and change what?",
-     "a": "Every person has a role. Administrator, User and Viewer are built in, and you can create custom roles that control which sections a person sees and what they can change."
-    },
-    {
-     "q": "Can I send email or log meetings from the app?",
-     "a": "No. The app does not connect to email or a calendar. Write what happened as a note, and add a task for what comes next."
-    },
-    {
-     "q": "How many records can it hold?",
-     "a": "Each section is designed for up to 5,000 records."
-    },
-    {
-     "q": "Where is the data stored?",
-     "a": "In Atlassian's storage for the app, on your own Atlassian site. The app has no servers of its own."
-    }
-   ],
-   "image": "/assets/screens/crm-for-jira.png",
-   "imageAlt": "CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability",
-   "shortName": "CRM",
-   "landing": {
-    "heroTitle": "Leads, customers and deals next to your Jira work",
-    "heroImage": "/assets/screens/crm-board.png",
-    "heroAlt": "CRM for Jira: a deal pipeline board with the New, Discovery, Negotiation and Proposal stages, each deal showing its amount, close date and win probability",
-    "intro": "CRM puts the sales side next to the delivery side: you track who might buy, what you are selling and what to do next, and you can point any record at the Jira work item that delivers it.",
-    "whyTitle": "Customers in one place, work in another. What gets lost?",
-    "why": [
-     {
-      "icon": "stack",
-      "title": "Customers live somewhere else",
-      "text": "Many teams already run their work in Jira but keep their customers in a spreadsheet or a separate CRM."
-     },
-     {
-      "icon": "link",
-      "title": "The deal and the work never meet",
-      "text": "Without a link between a deal and the Jira work item that delivers it, the team doing the work cannot see the customer behind it."
-     },
-     {
-      "icon": "chart",
-      "title": "Hard to see what is closing next",
-      "text": "A raw pipeline total treats a brand new deal and a nearly signed one as equal. A weighted pipeline gives a more realistic forecast."
-     }
-    ],
-    "solutionTitle": "Sales next to delivery, inside Jira",
-    "solutionIntro": "One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.",
-    "gallery": [
-     {
-      "image": "/assets/screens/crm-app/pipeline.jpg",
-      "title": "See every deal and what is running late",
-      "text": "Your own stages with a total for each, and late or quiet deals flagged.",
-      "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
-     },
-     {
-      "image": "/assets/screens/crm-app/work-items.jpg",
-      "title": "Customers next to the work",
-      "text": "Each Jira work item shows its companies, contacts, leads and deals.",
-      "alt": "The CRM panel on a Jira work item showing a linked company, contact and deal"
-     },
-     {
-      "image": "/assets/screens/crm-app/dashboard.jpg",
-      "title": "See where deals drop out",
-      "text": "A conversion funnel for the period, with revenue won, win rate and new leads.",
-      "alt": "CRM dashboard with a conversion funnel and revenue won by month"
-     },
-     {
-      "image": "/assets/screens/crm-app/deal.jpg",
-      "title": "The whole deal on one card",
-      "text": "Stage, amount, products and the Jira work that delivers it.",
-      "alt": "A deal card with its stage, amount, products and linked Jira work items"
-     },
-     {
-      "image": "/assets/screens/crm-app/leads.jpg",
-      "title": "From first lead to closed deal",
-      "text": "Track status, source and rating, then turn a lead into a deal in one click.",
-      "alt": "The leads table with status, contact, company and assignee"
-     },
-     {
-      "image": "/assets/screens/crm-app/customer.jpg",
-      "title": "Every customer in one place",
-      "text": "Contacts, deals, products, notes and tasks for each company.",
-      "alt": "A company card with its contacts, deals and linked Jira work items"
-     },
-     {
-      "image": "/assets/screens/crm-app/reports.jpg",
-      "title": "Reports ready to share",
-      "text": "Seven ready-made reports with totals, a period filter and CSV export.",
-      "alt": "The Pipeline by stage report with amounts weighted by win probability"
-     },
-     {
-      "image": "/assets/screens/crm-app/workflow.jpg",
-      "title": "Your stages, statuses and lists",
-      "text": "Rename, reorder and add deal stages, lead statuses, sources, types and reasons.",
-      "alt": "The lead statuses settings with open and closed statuses"
-     },
-     {
-      "image": "/assets/screens/crm-app/roles.jpg",
-      "title": "Decide who changes what",
-      "text": "Administrator, User and Viewer, or roles of your own, for every section and setting.",
-      "alt": "The role editor with view, create, edit and delete permissions per section"
-     },
-     {
-      "image": "/assets/screens/crm-app/import.jpg",
-      "title": "Bring your customers with you",
-      "text": "Upload a CSV or Excel file and match its columns and values to the CRM's fields.",
-      "alt": "The import wizard matching file columns to deal fields"
-     }
-    ],
-    "ctaTitle": "Put your customers next to your Jira work",
-    "ctaText": "Free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
-   },
-   "hover": [
-    "#0a14e8",
-    "#3b4dff",
-    "#27bdf2"
-   ]
-  },
-  {
-   "slug": "sumgrid",
-   "name": "Sumgrid: Pivot Tables & Sums for Jira",
-   "alsoKnownAs": [
-    "Time in Status + Gadget",
-    "Time in Status Gadget for Jira"
-   ],
-   "tagline": "Pivot tables for Jira work items: group by assignee, sprint, epic or any field and add up story points, estimates or time spent",
-   "description": "Build pivot tables from Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards. Export to Excel or CSV.",
-   "listing": "https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira",
-   "docsHome": "https://aging.vudia.site/",
-   "privacy": "https://aging.vudia.site/privacy",
-   "security": "https://aging.vudia.site/security",
-   "facts": [
-    "Jira Cloud app, built on Atlassian Forge",
-    "Reads work items in your browser with your own Jira permissions and writes nothing back to Jira",
-    "Free for up to 10 users"
-   ],
-   "docPages": [
-    {
-     "title": "Overview and user guide",
-     "url": "https://aging.vudia.site/",
-     "desc": "Building pivot reports from a space, filter, board or JQL; rows, columns and values; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits."
-    }
-   ],
-   "redirectFrom": [
-    "time-in-status-gadget"
-   ],
-   "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia",
-   "image": "/assets/screens/sumgrid.png",
-   "imageAlt": "Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button",
-   "useCases": [
-    {
-     "title": "Add up story points by person and sprint",
-     "text": "Group work items by assignee, sprint, epic or almost any field, and add up story points, estimates, time spent or any number field. Totals are shown for every row, every column and the whole table."
-    },
-    {
-     "title": "Click any figure to see the work items behind it",
-     "text": "Every figure opens the work items it adds up, with columns you choose. Open them in Jira search to bulk-change them."
-    },
-    {
-     "title": "Roll epics, stories and subtasks into one tree",
-     "text": "The tree view lists work items under their parents, and each line adds up the item and everything below it, so an epic shows the story points, estimates and time of its whole branch."
-    },
-    {
-     "title": "Compare time spent with the estimate",
-     "text": "Work out a value from two fields with a formula, such as time spent as a percentage of the original estimate, and highlight the figures that cross a threshold. Warnings point out work items over their estimate and open ones past due."
-    },
-    {
-     "title": "Report on timesheets and lead time",
-     "text": "A timesheet adds up the time people logged, by person and day, week or month. Time-in-status values give lead time, cycle time, the age of open work and the time spent in each status."
-    },
-    {
-     "title": "Chart it, export it, put it on a dashboard",
-     "text": "Show a report as bars, lines or a donut, export it to Excel or CSV, and save it for yourself or for everyone on the site. A dashboard gadget shows any saved report with fresh data every time the dashboard loads."
-    }
-   ],
-   "faq": [
-    {
-     "q": "What is Sumgrid?",
-     "a": "Sumgrid is a Jira Cloud app by Vudia that builds pivot tables from Jira work items: group by any field and add up story points, estimates, time spent or any number. It was previously listed as Time in Status."
-    },
-    {
-     "q": "Does it change anything in Jira?",
-     "a": "No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item."
-    },
-    {
-     "q": "Where do the work items come from?",
-     "a": "From a space, a saved filter, a board or any JQL query. With a space, a filter or a board you can narrow the result further with JQL."
-    },
-    {
-     "q": "What does it store?",
-     "a": "The reports you save: name, sharing, source and layout, the account that made each, and each person's favourites. It does not store work items, figures or totals."
-    },
-    {
-     "q": "Can I export a report?",
-     "a": "Yes. Excel gives a workbook with the pivot table and a sheet of work items, and CSV gives the pivot table alone. Both files are made in your browser."
-    },
-    {
-     "q": "Can I show a report on a Jira dashboard?",
-     "a": "Yes. Add the Sumgrid gadget, pick a saved report, and choose the chart, the table or both. The same report can be on several dashboards."
-    },
-    {
-     "q": "Why does a shared report show different numbers to a colleague?",
-     "a": "Each person sees the work items their own Jira permissions allow. A shared report never shows anyone a work item they could not already find in Jira."
-    },
-    {
-     "q": "Why does a work item appear in two rows?",
-     "a": "It has two values in that field, for example two labels or two sprints. The totals still count it once."
-    },
-    {
-     "q": "Can I add up a story point field from another app?",
-     "a": "Only if the field is a number. A field that stores text cannot be added up."
-    },
-    {
-     "q": "How many work items can a report cover?",
-     "a": "Up to 10,000 work items. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
-    },
-    {
-     "q": "Is there a free plan?",
-     "a": "Sumgrid is free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
-    }
-   ],
-   "hover": [
-    "#5b3df5",
-    "#8a63ff",
-    "#f2a43a"
-   ]
-  },
-  {
-   "slug": "spaceprint",
-   "name": "Spaceprint: Space Templates with Variables",
-   "platform": "Confluence",
-   "alsoKnownAs": [],
-   "tagline": "Create Confluence spaces from reusable templates with the project name, owner and date filled in",
-   "description": "Save an existing Confluence space as a template for new projects, clients or teams. Spaceprint copies the page tree and folders, fills in variables in titles and page text, and shows a report when the copy is complete.",
-   "listing": "https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables",
-   "docsHome": "https://spaceprint.vudia.site/",
-   "privacy": "https://spaceprint.vudia.site/privacy.html",
-   "security": "https://spaceprint.vudia.site/security.html",
-   "facts": [
-    "Confluence Cloud app, built on Atlassian Forge",
-    "Runs on Atlassian infrastructure and declares no external permissions",
-    "Attachments, page labels, restrictions, space roles and the space description can be included in the template"
-   ],
-   "docPages": [
-    {
-     "title": "Quick start",
-     "url": "https://spaceprint.vudia.site/#quick-start",
-     "desc": "Save a template, then use it to create a new Confluence space."
-    },
-    {
-     "title": "Variables",
-     "url": "https://spaceprint.vudia.site/#variables",
-     "desc": "Fill in the project name, owner and date in page titles, folder titles and page text."
-    },
-    {
-     "title": "FAQ",
-     "url": "https://spaceprint.vudia.site/faq.html",
-     "desc": "See what Spaceprint copies, which permissions apply and what to do if a copy is incomplete."
-    }
-   ],
-   "hover": [
-    "#3f6df0",
-    "#7a52ff",
-    "#f08a3c"
-   ]
-  }
- ],
- "blog": [
-  {
-   "title": "Retainers in Jira: how to know when a client's prepaid hours run out",
-   "path": "/blog/prepaid-hours-retainer/",
-   "article": "data/articles/prepaid-hours-retainer.json",
-   "app": "Cost Tracker ++ for Jira",
-   "date": "2026-12-18",
-   "cover": "/assets/blog/cover-9.svg",
-   "readMinutes": 6,
-   "chips": [
-    "Cost Tracker ++"
-   ],
-   "ctas": [
-    [
-     "Explore Cost Tracker",
-     "/apps/cost-tracker-for-jira/"
-    ]
-   ],
-   "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
-  },
-  {
-   "title": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
-   "path": "/blog/sales-forecast-pipeline/",
-   "article": "data/articles/sales-forecast-pipeline.json",
-   "app": "CRM",
-   "date": "2026-12-18",
-   "cover": "/assets/blog/cover-10.svg",
-   "readMinutes": 6,
-   "chips": [
-    "CRM"
-   ],
-   "ctas": [
-    [
-     "Explore CRM",
-     "/apps/crm-for-jira/"
-    ]
-   ],
-   "ctaText": "CRM is free for up to 10 users and installs from the Atlassian Marketplace."
-  },
-  {
-   "title": "From deal to margin: what a client really earns you, inside Jira",
-   "path": "/blog/deal-to-margin/",
-   "article": "data/articles/deal-to-margin.json",
-   "app": "CRM",
-   "date": "2026-12-18",
-   "cover": "/assets/blog/cover-8.svg",
-   "readMinutes": 6,
-   "chips": [
-    "CRM",
-    "Cost Tracker ++"
-   ],
-   "ctas": [
-    [
-     "Explore CRM",
-     "/apps/crm-for-jira/"
-    ],
-    [
-     "Explore Cost Tracker",
-     "/apps/cost-tracker-for-jira/"
-    ]
-   ],
-   "ctaText": "Both apps are free for up to 10 users and install from the Atlassian Marketplace."
-  },
-  {
-   "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
-   "url": "https://community.atlassian.com/forums/discussion/3322396",
-   "app": "Cost Tracker ++ for Jira",
-   "date": "2026-12-18",
-   "cover": "/assets/blog/cover-1.svg"
-  },
-  {
-   "title": "Story points by person and sprint: getting the numbers Jira's reports don't show",
-   "url": "https://community.atlassian.com/forums/discussion/3322331",
-   "app": "Sumgrid: Pivot Tables & Sums for Jira",
-   "date": "2026-12-18",
-   "cover": "/assets/blog/cover-2.svg"
-  },
-  {
-   "title": "Customers in one tool, the work for them in another: how to connect the two in Jira",
-   "url": "https://community.atlassian.com/forums/discussion/3322030",
-   "app": "CRM",
-   "date": "2026-12-16",
-   "cover": "/assets/blog/cover-3.svg"
-  },
-  {
-   "title": "CAPEX and OPEX in Jira: splitting project cost without a custom field",
-   "url": "https://community.atlassian.com/forums/discussion/3322031",
-   "app": "Cost Tracker ++ for Jira",
-   "date": "2026-12-16",
-   "cover": "/assets/blog/cover-4.svg"
-  },
-  {
-   "title": "Five questions a planning poker session can answer before the sprint starts",
-   "url": "https://community.atlassian.com/forums/discussion/3317356",
-   "app": "Planning poker+ for Jira",
-   "date": "2026-11-12",
-   "cover": "/assets/blog/cover-5.svg"
-  },
-  {
-   "title": "Agencies: how to see margin per client while the work is still running",
-   "url": "https://community.atlassian.com/forums/discussion/3317277",
-   "app": "Cost Tracker ++ for Jira",
-   "date": "2026-11-11",
-   "cover": "/assets/blog/cover-6.svg"
-  },
-  {
-   "title": "How to work out what a Jira project costs from the worklogs you already have",
-   "url": "https://community.atlassian.com/forums/discussion/3317013",
-   "app": "Cost Tracker ++ for Jira",
-   "date": "2026-11-06",
-   "cover": "/assets/blog/cover-7.svg"
-  }
- ]
+  ]
 }

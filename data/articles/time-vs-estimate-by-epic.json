@@ -1,0 +1,64 @@
+{
+ "title": "Where did the plan break? Time spent vs estimate by epic in Jira",
+ "description": "How to build a time spent versus estimate report for epics in Jira with Sumgrid: a tree with rolled-up totals, a percentage formula and highlights for overruns.",
+ "intro": [
+  "Every project lead eventually asks which epic ate the budget. Jira can show the time spent on a single work item, but adding it up per epic, with the original estimate next to it, usually means an export and a spreadsheet.",
+  "<a href=\"/apps/sumgrid/\">Sumgrid</a> builds that table inside Jira. This guide walks through a report that answers one question: where did the actual time go beyond the estimate?"
+ ],
+ "short": "Build a pivot report with epics as rows, then add original estimate, time spent and a formula for time spent as a percentage of the estimate. Turn on a highlight at 100%, and switch to the Tree view to see which stories and subtasks caused the overrun.",
+ "sections": [
+  {
+   "id": "start",
+   "title": "Start from the template",
+   "html": "<p>Open <strong>Apps → Sumgrid</strong>, click <strong>New report</strong> and choose the template <strong>Time spent vs estimate by epic</strong>. It fills in the layout. You choose the source: a space, a saved filter, a board or a JQL query, for example <code>project = APP AND created &gt;= -180d</code>.</p><p>Sumgrid only reads Jira. It never changes a work item.</p>"
+  },
+  {
+   "id": "values",
+   "title": "Choose the values",
+   "html": "<p>The rows are the parent (epic). For values, add:</p><ul><li><strong>Original estimate</strong>, in hours;</li><li><strong>Time spent</strong>, in hours;</li><li><strong>Over estimate</strong>, the time spent beyond the original estimate for work items that have an estimate.</li></ul><p>Totals appear for every row, and for the whole table in the last row.</p>"
+  },
+  {
+   "id": "formula",
+   "title": "Add a percentage with a formula",
+   "html": "<p>Click <strong>Add a formula</strong>, pick <strong>÷ as %</strong>, set A to time spent and B to original estimate. Each side is added up over the epic's work items first and then divided, so the total row shows the real overall percentage and not a sum of percentages. A cell where the estimate is empty or zero shows a dash.</p>"
+  },
+  {
+   "id": "highlight",
+   "title": "Make overruns visible",
+   "html": "<p>Use the flag on the formula value to set a rule such as <strong>above 100</strong>. Figures that cross it turn red in the table, the tree and on a dashboard. Turn on <strong>Warnings</strong> in the toolbar as well: it points out work items with more time spent than the original estimate, and open work items past their due date. Click a warning to list them.</p>"
+  },
+  {
+   "id": "tree",
+   "title": "Find the cause in the tree",
+   "html": "<p>Switch <strong>View</strong> to <strong>Tree</strong>. Epics, stories and subtasks are listed under their parents, and every figure on a line adds up the work item and everything below it. Click a column header to sort, and the order applies at every level. Open the red epic and look at which story carries the extra hours.</p><p>With a source of <code>issuetype = Epic</code> and <strong>Add the work items below</strong> turned on, each epic loads with all its work, even when the source does not include it.</p>"
+  },
+  {
+   "id": "drill",
+   "title": "Click the figure, see the work items",
+   "html": "<p>Every figure is clickable. It lists the work items behind it, with columns you choose, up to twelve. <strong>Open in Jira search</strong> opens the same work items in Jira, where you can bulk-change them. Export to Excel gives two sheets: the pivot as you see it and one row per work item.</p>"
+  },
+  {
+   "id": "share",
+   "title": "Save it and put it on a dashboard",
+   "html": "<p>Save the report, choose <strong>Everyone on this site can see</strong> if others need it, and add the Sumgrid gadget to a Jira dashboard. The gadget reads fresh data every time the dashboard loads. Each person sees only the work items their own Jira permissions allow, so two people can see different totals in the same shared report.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does Sumgrid change anything in Jira?",
+   "a": "No. It only reads. It has no permission to create, edit, transition or comment on a work item."
+  },
+  {
+   "q": "Why is an epic in italics in the tree?",
+   "a": "It is not in the report's source; Show parents added it so you can see where the work belongs. Its own estimate and time are left out of the totals."
+  },
+  {
+   "q": "How many work items can a report hold?",
+   "a": "Up to 10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
+  },
+  {
+   "q": "Why does a timesheet show fewer hours than the time spent in Jira?",
+   "a": "A timesheet counts only worklogs dated inside its period. Time spent is everything ever logged."
+  }
+ ]
+}
