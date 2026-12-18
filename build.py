@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=15">
+<link rel="stylesheet" href="/assets/style.css?v=16">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -229,7 +229,10 @@ def app_landing(a):
         f'<figure class="slide"><img src="{e(g["image"])}" alt="{e(g["alt"])}" width="1500" height="734" loading="lazy"><figcaption><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p></figcaption></figure>'
         for g in L["gallery"]
     )
-    uses = "\n".join(f'<div class="use"><h3>{e(u["title"])}</h3><p>{e(u["text"])}</p></div>' for u in a.get("useCases", []))
+    uses = "\n".join(
+        f'<div class="use u{i + 1}"><span class="n">{i + 1:02d}</span><h3>{e(u["title"])}</h3><p>{e(u["text"])}</p></div>'
+        for i, u in enumerate(a.get("useCases", []))
+    )
     faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in a.get("faq", []))
     aka = f"<li>Also called: {e(', '.join(a['alsoKnownAs']))}</li>\n" if a["alsoKnownAs"] else ""
     facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])

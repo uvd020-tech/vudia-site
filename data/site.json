@@ -458,31 +458,31 @@
    "useCases": [
     {
      "title": "Track leads and turn the good ones into deals",
-     "text": "Capture prospects, rate and assign them, and work them through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified, convert it: the deal is created and linked, so you always see where it came from. Leads stay out of your forecast until they become deals."
+     "text": "Rate and assign prospects, work them through five statuses and convert the qualified ones. The deal is created and linked, so you always see where it came from."
     },
     {
      "title": "Run a sales pipeline on a board",
-     "text": "Deals move through the stages of your pipeline (New, Discovery, Negotiation, Proposal, Won, Lost by default), on a drag-and-drop board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged. Administrators can rename, add and remove stages."
+     "text": "Drag deals through your own stages on a board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged."
     },
     {
      "title": "Forecast with weighted pipeline",
-     "text": "Every stage has a win probability, and the weighted pipeline multiplies each open deal's amount by it, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason, which turns \"we keep losing on price\" into a number in the reports."
+     "text": "Every stage has a win probability, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason."
     },
     {
      "title": "See the customer behind a Jira work item",
-     "text": "Link leads, contacts, companies and deals to the Jira work items that deliver them. Every work item gets a CRM panel with its customer and deal, and linked work items can be found with JQL by deal stage, owner, lead status or company."
+     "text": "Link records to the Jira work items that deliver them. Every work item gets a CRM panel, and JQL finds work by deal stage, owner, lead status or company."
     },
     {
      "title": "Keep customers, companies and products in one place",
-     "text": "Contacts belong to companies, and a company can have a parent. Attach products from your catalogue to a deal and its amount follows. Add custom text, number, date and dropdown fields, and merge duplicates."
+     "text": "Contacts belong to companies, products attach to deals and the amount follows. Add custom fields and merge duplicates."
     },
     {
      "title": "Report on sales from the dashboard",
-     "text": "The dashboard shows open deals, pipeline value, weighted pipeline, revenue won, win rate and conversion rate against the previous period, plus a conversion funnel and revenue by month. Seven ready-made reports export to CSV."
+     "text": "Open deals, pipeline value, revenue won and win rate against the previous period, a conversion funnel and seven ready-made reports with CSV export."
     },
     {
      "title": "Bring your data in and automate the routine",
-     "text": "Import contacts, companies, leads, deals and products from a .csv or .xlsx file with a five-step wizard. Jira Automation rules can move deals, create leads, add notes and create tasks, for example: when a work item moves to Done, move its deals to Won."
+     "text": "Import contacts, companies, leads, deals and products from CSV or Excel with a five-step wizard. Jira Automation can move deals, create leads, add notes and create tasks."
     }
    ],
    "faq": [
