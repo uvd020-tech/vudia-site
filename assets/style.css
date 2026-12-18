@@ -170,7 +170,9 @@ footer.site a:hover { color: #fff; }
 @media print {
   header.site nav, .button { display: none; }
   body { background: #fff; color: #000; }
-  body::before, 
+  body::before { display: none; }
+}
+
 figure.shot { margin: 1.4rem 0; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(40, 20, 120, .12); }
 
