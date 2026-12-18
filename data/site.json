@@ -565,46 +565,52 @@
     "solutionIntro": "One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.",
     "gallery": [
      {
+      "image": "/assets/screens/crm/leads.jpg",
+      "title": "Track leads and turn the good ones into deals",
+      "text": "Rate and assign prospects, work them through five statuses and convert the qualified ones. The deal is created and linked, so you always see where it came from.",
+      "alt": "The leads table with status, contact, company and assignee"
+     },
+     {
       "image": "/assets/screens/crm/pipeline.jpg",
-      "title": "See every deal and what is running late",
-      "text": "Your own stages with a total for each, and late or quiet deals flagged.",
+      "title": "Run a sales pipeline on a board",
+      "text": "Drag deals through your own stages on a board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged.",
       "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
      },
      {
+      "image": "/assets/screens/crm/dashboard.jpg",
+      "title": "Forecast with weighted pipeline",
+      "text": "Every stage has a win probability, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason.",
+      "alt": "CRM dashboard with a conversion funnel and revenue won by month"
+     },
+     {
       "image": "/assets/screens/crm/work-items.jpg",
-      "title": "Customers next to the work",
-      "text": "Each Jira work item shows its companies, contacts, leads and deals.",
+      "title": "See the customer behind a Jira work item",
+      "text": "Link records to the Jira work items that deliver them. Every work item gets a CRM panel, and JQL finds work by deal stage, owner, lead status or company.",
       "alt": "The CRM panel on a Jira work item showing a linked company, contact and deal"
      },
      {
-      "image": "/assets/screens/crm/dashboard.jpg",
-      "title": "See where deals drop out",
-      "text": "A conversion funnel for the period, with revenue won, win rate and new leads.",
-      "alt": "CRM dashboard with a conversion funnel and revenue won by month"
+      "image": "/assets/screens/crm/customer.jpg",
+      "title": "Keep customers, companies and products in one place",
+      "text": "Contacts belong to companies, products attach to deals and the amount follows. Add custom fields and merge duplicates.",
+      "alt": "A company card with its contacts, deals and linked Jira work items"
+     },
+     {
+      "image": "/assets/screens/crm/reports.jpg",
+      "title": "Report on sales from the dashboard",
+      "text": "Open deals, pipeline value, revenue won and win rate against the previous period, a conversion funnel and seven ready-made reports with CSV export.",
+      "alt": "The Pipeline by stage report with amounts weighted by win probability"
+     },
+     {
+      "image": "/assets/screens/crm/import.jpg",
+      "title": "Bring your data in and automate the routine",
+      "text": "Import contacts, companies, leads, deals and products from CSV or Excel with a five-step wizard. Jira Automation can move deals, create leads, add notes and create tasks.",
+      "alt": "The import wizard matching file columns to deal fields"
      },
      {
       "image": "/assets/screens/crm/deal.jpg",
       "title": "The whole deal on one card",
       "text": "Stage, amount, products and the Jira work that delivers it.",
       "alt": "A deal card with its stage, amount, products and linked Jira work items"
-     },
-     {
-      "image": "/assets/screens/crm/leads.jpg",
-      "title": "From first lead to closed deal",
-      "text": "Track status, source and rating, then turn a lead into a deal in one click.",
-      "alt": "The leads table with status, contact, company and assignee"
-     },
-     {
-      "image": "/assets/screens/crm/customer.jpg",
-      "title": "Every customer in one place",
-      "text": "Contacts, deals, products, notes and tasks for each company.",
-      "alt": "A company card with its contacts, deals and linked Jira work items"
-     },
-     {
-      "image": "/assets/screens/crm/reports.jpg",
-      "title": "Reports ready to share",
-      "text": "Seven ready-made reports with totals, a period filter and CSV export.",
-      "alt": "The Pipeline by stage report with amounts weighted by win probability"
      },
      {
       "image": "/assets/screens/crm/workflow.jpg",
@@ -617,12 +623,6 @@
       "title": "Decide who changes what",
       "text": "Administrator, User and Viewer, or roles of your own, for every section and setting.",
       "alt": "The role editor with view, create, edit and delete permissions per section"
-     },
-     {
-      "image": "/assets/screens/crm/import.jpg",
-      "title": "Bring your customers with you",
-      "text": "Upload a CSV or Excel file and match its columns and values to the CRM's fields.",
-      "alt": "The import wizard matching file columns to deal fields"
      }
     ],
     "ctaTitle": "Put your customers next to your Jira work",

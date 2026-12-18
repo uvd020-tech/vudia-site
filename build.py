@@ -257,12 +257,6 @@ def app_landing(a):
 </div>
 </section>
 <section class="band">
-<h2 class="big">What you can do with {e(a['name'])}</h2>
-<div class="uses">
-{uses}
-</div>
-</section>
-<section class="band">
 <h2 class="big">Questions and answers</h2>
 <div class="qas">
 {faq}
