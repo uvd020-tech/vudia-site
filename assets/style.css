@@ -150,3 +150,6 @@ footer.site a:hover { color: var(--teal); }
   header.site nav, .button { display: none; }
   body { background: #fff; color: #000; }
 }
+
+figure.shot { margin: 1.4rem 0; }
+figure.shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }

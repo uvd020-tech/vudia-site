@@ -54,6 +54,11 @@ marketplace-apps-status.md`).
   приложения и добавляет `FAQPage` в JSON-LD. Сейчас заполнены только у CRM; тексты — из docs crm.vudia.site (faq, pipeline, jira, dashboard).
   Новые факты не выдумывать, брать из документации приложения.
 
+## Картинки для поиска и нейросетей (18.12.2026)
+- Для Poker, CRM, Cost Tracker, Sumgrid в `site.json` есть `image` и `imageAlt`: баннер листинга в `assets/screens/<slug>.png`
+  (hero-картинка листинга, `product-listing/files/<id>?fileType=image&mode=full-fit`). `build.py` выводит `og:image`, `twitter:image`
+  (summary_large_image), `image` + `screenshot` в JSON-LD и видимую картинку с alt на странице. Сменили баннер в листинге — заменить файл.
+
 ## Правила
 - Тексты не придумывать: новый факт — с источником в этом файле. Цифр установок, клиентов,
   рейтингов не писать (устаревают); `AggregateRating` и `Offer` в разметку не добавлять.

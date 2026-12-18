@@ -76,7 +76,9 @@
      "url": "https://planning-poker.vudia.site/support.html",
      "desc": "How to get help with Planning poker+ for Jira, report a problem or request a feature."
     }
-   ]
+   ],
+   "image": "/assets/screens/poker-for-jira.png",
+   "imageAlt": "Planning poker+ for Jira: a team voting with secret cards on a work item, with the Suggest estimate button and voting status"
   },
   {
    "slug": "smart-defaults",
@@ -233,7 +235,9 @@
      "url": "https://cost.vudia.site/changelog.html",
      "desc": "User-visible changes to Cost Tracker, newest first."
     }
-   ]
+   ],
+   "image": "/assets/screens/cost-tracker-for-jira.png",
+   "imageAlt": "Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin"
   },
   {
    "slug": "crm-for-jira",
@@ -454,7 +458,9 @@
      "q": "Where is the data stored?",
      "a": "In Atlassian's storage for the app, on your own Atlassian site. The app has no servers of its own."
     }
-   ]
+   ],
+   "image": "/assets/screens/crm-for-jira.png",
+   "imageAlt": "CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability"
   },
   {
    "slug": "sumgrid",
@@ -484,7 +490,9 @@
    "redirectFrom": [
     "time-in-status-gadget"
    ],
-   "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia"
+   "seoTitle": "Sumgrid: pivot tables for Jira work items – Vudia",
+   "image": "/assets/screens/sumgrid.png",
+   "imageAlt": "Sumgrid for Jira: a pivot table of story points by assignee and sprint, with totals, a Done percentage and an Export button"
   },
   {
    "slug": "spaceprint",

@@ -44,8 +44,12 @@ def org():
     }
 
 
-def layout(title, description, path, body, blocks, og_type="website"):
+def layout(title, description, path, body, blocks, og_type="website", image=None, image_alt=""):
     canonical = BASE + path
+    img_meta = ""
+    if image:
+        img_meta = (f'<meta property="og:image" content="{BASE}{image}">\n<meta property="og:image:alt" content="{e(image_alt)}">\n'
+                    f'<meta name="twitter:image" content="{BASE}{image}">\n<meta name="twitter:image:alt" content="{e(image_alt)}">\n')
     scripts = "\n".join(
         '<script type="application/ld+json">\n%s\n</script>' % jsonld(dict({"@context": "https://schema.org"}, **b))
         for b in blocks
@@ -64,10 +68,11 @@ def layout(title, description, path, body, blocks, og_type="website"):
 <meta property="og:site_name" content="{e(SITE['name'])}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}">
+{img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -206,6 +211,9 @@ def app_page(a):
         f'<div><dt><a href="{e(d["url"])}">{e(d["title"])}</a></dt><dd>{e(d["desc"])}</dd></div>'
         for d in a["docPages"]
     )
+    shot = ""
+    if a.get("image"):
+        shot = f'<figure class="shot"><img src="{e(a["image"])}" alt="{e(a.get("imageAlt", ""))}" loading="lazy"></figure>\n'
     uses = ""
     if a.get("useCases"):
         items = "\n".join(f"<li><strong>{e(u['title'])}.</strong> {e(u['text'])}</li>" for u in a["useCases"])
@@ -217,7 +225,7 @@ def app_page(a):
     body = f"""<p class="crumbs"><a href="/">{e(SITE['name'])}</a> / <a href="/#apps">Apps</a> / {e(a['name'])}</p>
 <div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for {e(platform)} Cloud</p><h1>{e(a['name'])}</h1></div></div>
 <p class="lead">{e(a['tagline'])}.</p>
-<p>{e(a['description'])}</p>
+{shot}<p>{e(a['description'])}</p>
 <p><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
 {uses}<h2>At a glance</h2>
 <ul class="plain">
@@ -247,6 +255,9 @@ def app_page(a):
         "url": a["listing"],
         "publisher": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/", "email": SITE["email"]},
     }
+    if a.get("image"):
+        app_ld["image"] = BASE + a["image"]
+        app_ld["screenshot"] = {"@type": "ImageObject", "url": BASE + a["image"], "caption": a.get("imageAlt", "")}
     if a["alsoKnownAs"]:
         app_ld["alternateName"] = a["alsoKnownAs"]
     blocks = [
@@ -261,7 +272,7 @@ def app_page(a):
             {"@type": "ListItem", "position": 3, "name": a["name"], "item": BASE + app_url(a)},
         ]},
     ]
-    write(f"apps/{a['slug']}/index.html", layout(title, desc, app_url(a), body, blocks))
+    write(f"apps/{a['slug']}/index.html", layout(title, desc, app_url(a), body, blocks, image=a.get("image"), image_alt=a.get("imageAlt", "")))
 
 
 def redirects():
