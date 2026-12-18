@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=37">
+<link rel="stylesheet" href="/assets/style.css?v=40">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -422,6 +422,8 @@ def blog():
         a = by_name.get(post["app"])
         grad = a["hover"] if a else ["#4a2fe0", "#6d4aff", "#2dd4bf"]
         mark = f'<span class="cover-logo">{logo(a)}</span>' if a else ""
+        if post.get("cover"):
+            return f'<span class="cover has-art"><img src="{e(post["cover"])}" alt="" width="800" height="450" loading="lazy"></span>'
         return f'<span class="cover" style="--hover: linear-gradient(135deg, {grad[0]} 0%, {grad[1]} 55%, {grad[2]} 100%)">{mark}</span>'
 
     def card(post, featured=False):

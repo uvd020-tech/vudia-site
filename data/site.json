@@ -803,43 +803,50 @@
    "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
    "url": "https://community.atlassian.com/forums/discussion/3322396",
    "app": "Cost Tracker ++ for Jira",
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "cover": "/assets/blog/cover-1.svg"
   },
   {
    "title": "Story points by person and sprint: getting the numbers Jira's reports don't show",
    "url": "https://community.atlassian.com/forums/discussion/3322331",
    "app": "Sumgrid: Pivot Tables & Sums for Jira",
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "cover": "/assets/blog/cover-2.svg"
   },
   {
    "title": "Customers in one tool, the work for them in another: how to connect the two in Jira",
    "url": "https://community.atlassian.com/forums/discussion/3322030",
    "app": "CRM",
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "cover": "/assets/blog/cover-3.svg"
   },
   {
    "title": "CAPEX and OPEX in Jira: splitting project cost without a custom field",
    "url": "https://community.atlassian.com/forums/discussion/3322031",
    "app": "Cost Tracker ++ for Jira",
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "cover": "/assets/blog/cover-4.svg"
   },
   {
    "title": "Five questions a planning poker session can answer before the sprint starts",
    "url": "https://community.atlassian.com/forums/discussion/3317356",
    "app": "Planning poker+ for Jira",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "cover": "/assets/blog/cover-5.svg"
   },
   {
    "title": "Agencies: how to see margin per client while the work is still running",
    "url": "https://community.atlassian.com/forums/discussion/3317277",
    "app": "Cost Tracker ++ for Jira",
-   "date": "2026-11-11"
+   "date": "2026-11-11",
+   "cover": "/assets/blog/cover-6.svg"
   },
   {
    "title": "How to work out what a Jira project costs from the worklogs you already have",
    "url": "https://community.atlassian.com/forums/discussion/3317013",
    "app": "Cost Tracker ++ for Jira",
-   "date": "2026-11-06"
+   "date": "2026-11-06",
+   "cover": "/assets/blog/cover-7.svg"
   }
  ]
 }
