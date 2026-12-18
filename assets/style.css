@@ -300,14 +300,16 @@ h2.big.center { text-align: center; margin: 56px auto 0; max-width: none; color:
 .slide .frame { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, #efeafd, #e7f3f6 60%, #fbf1e1); }
 .slide .frame img { position: absolute; inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: contain; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 22px rgba(40, 20, 120, .22)); }
 
-/* Home cards turn violet on hover (ikuTeam style) */
+/* Home cards fill with the Vudia logo gradient on hover (ikuTeam style) */
 .panel .card { position: relative; overflow: hidden; isolation: isolate; }
 .panel .card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .25s;
-  background: radial-gradient(420px 260px at 100% 0%, rgba(139, 108, 255, .9), transparent 70%), radial-gradient(380px 240px at 0% 110%, rgba(45, 212, 191, .5), transparent 70%), linear-gradient(135deg, #4a2fe0, #6d4aff); }
+  background: linear-gradient(135deg, #0f9a84 0%, #3f6df0 52%, #6d4aff 100%); }
+.panel .card .logo { transition: box-shadow .25s; }
 .panel .card h3 a, .panel .card p { transition: color .2s; }
 .panel .card .mini { transition: background .2s, color .2s, border-color .2s; }
 @media (hover: hover) {
   .panel .card:hover { border-color: transparent; }
+  .panel .card:hover .logo { box-shadow: 0 0 0 7px rgba(255, 255, 255, .26); }
   .panel .card:hover::before { opacity: 1; }
   .panel .card:hover h3 a, .panel .card:hover .plain { color: #fff; }
   .panel .card:hover p { color: rgba(255, 255, 255, .88); }
