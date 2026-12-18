@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=35">
+<link rel="stylesheet" href="/assets/style.css?v=36">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -413,17 +413,63 @@ def blog():
     def nice(d):
         y, m, dd = d.split("-")
         return f"{months[int(m) - 1]} {int(dd)}, {y}"
-    items = "\n".join(
-        f'''<article class="post"><p class="eyebrow">{e(b['app'])} &middot; {e(nice(b['date']))}</p>
-<h3><a href="{e(b['url'])}">{e(b['title'])}</a></h3>
-<p class="muted">Article on the Atlassian Community</p></article>'''
-        for b in SITE["blog"]
+    by_name = {a["name"]: a for a in SITE["apps"]}
+
+    def cover(post):
+        a = by_name.get(post["app"])
+        grad = a["hover"] if a else ["#4a2fe0", "#6d4aff", "#2dd4bf"]
+        mark = f'<span class="cover-logo">{logo(a)}</span>' if a else ""
+        return f'<span class="cover" style="--hover: linear-gradient(135deg, {grad[0]} 0%, {grad[1]} 55%, {grad[2]} 100%)">{mark}</span>'
+
+    def card(post, featured=False):
+        a = by_name.get(post["app"])
+        short = a.get("shortName") or a["name"].split(":")[0].replace(" for Jira", "") if a else post["app"]
+        cls = "post feature" if featured else "post"
+        return f"""<article class="{cls}" data-app="{e(post['app'])}">
+<a class="cover-link" href="{e(post['url'])}" rel="noopener" tabindex="-1" aria-hidden="true">{cover(post)}</a>
+<div class="post-body">
+<p class="post-meta"><span class="chip">{e(short)}</span><span>{e(nice(post['date']))}</span></p>
+<h2 class="post-title"><a href="{e(post['url'])}" rel="noopener">{e(post['title'])}</a></h2>
+<p class="muted">Article on the Atlassian Community</p>
+<p><a class="mini" href="{e(post['url'])}" rel="noopener">Read more</a></p>
+</div>
+</article>"""
+
+    posts = SITE["blog"]
+    apps_used = []
+    for p in posts:
+        if p["app"] not in apps_used:
+            apps_used.append(p["app"])
+    def label(n):
+        a = by_name.get(n)
+        return (a.get("shortName") or a["name"].split(":")[0].replace(" for Jira", "")) if a else n
+    filters = '<button type="button" class="pill" data-filter="" aria-pressed="true">All posts</button>' + "".join(
+        f'<button type="button" class="pill" data-filter="{e(n)}" aria-pressed="false">{e(label(n))}</button>' for n in apps_used
     )
-    body = f"""<h1>Blog</h1>
-<p class="lead">Practical guides for Jira teams: project cost, estimation, pivot reports and customer records. Each one is published on the Atlassian Community.</p>
-<div class="posts">
-{items}
-</div>"""
+    grid = "\n".join(card(p) for p in posts[1:])
+    hero = """<section class="hero">
+<h1>Blog</h1>
+<p class="lead">Practical guides for Jira teams: project cost, estimation, pivot reports and customer records.</p>
+</section>"""
+    body = f"""{hero}
+<div class="pills" role="group" aria-label="Filter posts">{filters}</div>
+<div class="blog-list">
+{card(posts[0], True)}
+<div class="post-grid">
+{grid}
+</div>
+</div>
+<script>
+(function () {{
+  var pills = document.querySelectorAll(".pill"), posts = document.querySelectorAll(".post");
+  pills.forEach(function (p) {{
+    p.addEventListener("click", function () {{
+      pills.forEach(function (q) {{ q.setAttribute("aria-pressed", q === p ? "true" : "false"); }});
+      posts.forEach(function (x) {{ x.hidden = !!p.dataset.filter && x.dataset.app !== p.dataset.filter; }});
+    }});
+  }});
+}})();
+</script>"""
     title = "Blog – practical guides for Jira teams – Vudia"
     desc = "Practical guides for Jira teams on project cost, planning poker, pivot reports and CRM, published on the Atlassian Community."
     blocks = [
