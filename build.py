@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=24">
+<link rel="stylesheet" href="/assets/style.css?v=25">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -303,10 +303,6 @@ def app_landing(a):
 <p>{e(L['ctaText'])}</p>
 <p><a class="button light" href="{e(a['listing'])}">Start free trial</a><a class="button glass" href="{e(a['docsHome'])}">Documentation</a></p>
 </section>
-<h2>At a glance</h2>
-<ul class="plain">
-{aka}{facts}
-</ul>
 <h2>Documentation</h2>
 <p>The user guide, reference and troubleshooting live on the {e(short)} documentation site.</p>
 <p><a class="button secondary" href="{e(a['docsHome'])}">Open the documentation</a></p>
