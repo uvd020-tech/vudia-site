@@ -296,3 +296,11 @@ h2.big.center { text-align: center; margin: 56px auto 0; max-width: none; color:
 .acard .mini:hover { background: var(--ink); color: #fff; text-decoration: none; }
 .acard .plain { font-size: .9rem; }
 .panel[hidden] { display: none; }
+
+/* Carousel: picture first, title and text underneath (ikuTeam style) */
+.carousel { gap: 28px; }
+.slide { flex-basis: min(88%, 680px); background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+.slide img { border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 2px 4px rgba(40, 20, 120, .04), 0 12px 32px rgba(40, 20, 120, .08); }
+.slide figcaption { padding: 22px 4px 8px; }
+.slide h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 10px; }
+.slide p { font-size: 1.05rem; max-width: 34em; }
