@@ -800,6 +800,44 @@
   ],
   "blog": [
     {
+      "title": "Story points or hours? Choosing a deck and an estimation field for planning poker in Jira",
+      "path": "/blog/planning-poker-decks-and-fields/",
+      "article": "data/articles/planning-poker-decks-and-fields.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-16.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "A timesheet inside Jira: hours by person and day, without a separate tool",
+      "path": "/blog/jira-timesheet-hours-by-person/",
+      "article": "data/articles/jira-timesheet-hours-by-person.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-15.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Live or async planning poker: which one fits your team?",
       "path": "/blog/live-or-async-planning-poker/",
       "article": "data/articles/live-or-async-planning-poker.json",

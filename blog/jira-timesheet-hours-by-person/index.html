@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A timesheet inside Jira: hours by person and day, without a separate tool – Vudia</title>
+<meta name="description" content="How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.">
+<link rel="canonical" href="https://vudia.site/blog/jira-timesheet-hours-by-person/">
+<meta property="og:title" content="A timesheet inside Jira: hours by person and day, without a separate tool – Vudia">
+<meta property="og:description" content="How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.">
+<meta property="og:url" content="https://vudia.site/blog/jira-timesheet-hours-by-person/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A timesheet inside Jira: hours by person and day, without a separate tool",
+ "description": "How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "mainEntityOfPage": "https://vudia.site/blog/jira-timesheet-hours-by-person/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does the timesheet show fewer hours than Time spent in Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Sumgrid change any worklogs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only reads Jira and cannot create, edit or delete anything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I filter the timesheet to some people?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "A timesheet inside Jira: hours by person and day, without a separate tool",
+   "item": "https://vudia.site/blog/jira-timesheet-hours-by-person/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Sumgrid</span><span>December 19, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">A timesheet inside Jira: hours by person and day, without a separate tool</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Worklogs in Jira are easy to enter and hard to read back. To answer who logged how much last week, you open work items one by one, or export everything and build a table by hand.</p>
+<p>The Timesheet view in <a href="/apps/sumgrid/">Sumgrid</a> adds up the time people logged and lays it out by person and day, inside Jira and on fresh data.</p>
+<p class="in-short"><strong>In short:</strong> In Sumgrid choose View → Timesheet, pick a period, and you get hours by person and day. Group by epic, space or week, click any figure to see the worklogs behind it, and save the report for the team.</p>
+<h2 id="start">Open the timesheet</h2>
+<p>Go to <strong>Apps → Sumgrid</strong>, click <strong>New report</strong> and choose <strong>Timesheet: hours by person and day</strong>. It shows this week's logged time. Pick the source, a space, a saved filter, a board or JQL; the timesheet adds up worklogs on that source's work items.</p>
+<h2 id="period">Pick the period</h2>
+<p>Choose this week, last week, this month, last month, the last 30 days, or your own dates. Dates follow your own calendar. The table starts as hours by person and day for short periods, by week up to two months, and by month after that.</p><p>Every day or week of the period gets a column, so gaps are visible, and weekends are shaded.</p>
+<h2 id="group">Regroup it the way you need</h2>
+<p><strong>Logged by</strong>, <strong>Logged on</strong> (day, week or month) and <strong>Time logged</strong> join the usual rows, columns and values. Some useful layouts:</p><ul><li>epic → work item, with people across the top, to see who spent time where;</li><li>a space by week, to compare projects;</li><li>person by day, the default, to spot an empty day before the month closes.</li></ul>
+<h2 id="drill">Check what is behind a number</h2>
+<p>Click a figure and the worklogs behind it are listed, with the day, the person and the time. Hours count on the day the worklog was logged for, not the day it was typed in.</p>
+<h2 id="share">Save it for the team</h2>
+<p>Save the report and choose <strong>Everyone on this site can see</strong>, or add it to a Jira dashboard with the Sumgrid gadget. Sumgrid reads work items as the person looking at the report, with that person's Jira permissions, so people see only what they could already find in Jira. Export to Excel gives the table and a second sheet with one row per work item; hours are decimal hours.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Why does the timesheet show fewer hours than Time spent in Jira?</summary><p>A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged.</p></details>
+<details class="qa"><summary>Does Sumgrid change any worklogs?</summary><p>No. It only reads Jira and cannot create, edit or delete anything.</p></details>
+<details class="qa"><summary>Can I filter the timesheet to some people?</summary><p>Yes. Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together.</p></details>
+</div>
+<div class="art-cta"><p>Sumgrid installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/sumgrid/">Explore Sumgrid</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#start">Open the timesheet</a></li><li><a href="#period">Pick the period</a></li><li><a href="#group">Regroup it the way you need</a></li><li><a href="#drill">Check what is behind a number</a></li><li><a href="#share">Save it for the team</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

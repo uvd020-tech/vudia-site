@@ -1,0 +1,50 @@
+{
+ "title": "A timesheet inside Jira: hours by person and day, without a separate tool",
+ "description": "How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.",
+ "intro": [
+  "Worklogs in Jira are easy to enter and hard to read back. To answer who logged how much last week, you open work items one by one, or export everything and build a table by hand.",
+  "The Timesheet view in <a href=\"/apps/sumgrid/\">Sumgrid</a> adds up the time people logged and lays it out by person and day, inside Jira and on fresh data."
+ ],
+ "short": "In Sumgrid choose View → Timesheet, pick a period, and you get hours by person and day. Group by epic, space or week, click any figure to see the worklogs behind it, and save the report for the team.",
+ "sections": [
+  {
+   "id": "start",
+   "title": "Open the timesheet",
+   "html": "<p>Go to <strong>Apps → Sumgrid</strong>, click <strong>New report</strong> and choose <strong>Timesheet: hours by person and day</strong>. It shows this week's logged time. Pick the source, a space, a saved filter, a board or JQL; the timesheet adds up worklogs on that source's work items.</p>"
+  },
+  {
+   "id": "period",
+   "title": "Pick the period",
+   "html": "<p>Choose this week, last week, this month, last month, the last 30 days, or your own dates. Dates follow your own calendar. The table starts as hours by person and day for short periods, by week up to two months, and by month after that.</p><p>Every day or week of the period gets a column, so gaps are visible, and weekends are shaded.</p>"
+  },
+  {
+   "id": "group",
+   "title": "Regroup it the way you need",
+   "html": "<p><strong>Logged by</strong>, <strong>Logged on</strong> (day, week or month) and <strong>Time logged</strong> join the usual rows, columns and values. Some useful layouts:</p><ul><li>epic → work item, with people across the top, to see who spent time where;</li><li>a space by week, to compare projects;</li><li>person by day, the default, to spot an empty day before the month closes.</li></ul>"
+  },
+  {
+   "id": "drill",
+   "title": "Check what is behind a number",
+   "html": "<p>Click a figure and the worklogs behind it are listed, with the day, the person and the time. Hours count on the day the worklog was logged for, not the day it was typed in.</p>"
+  },
+  {
+   "id": "share",
+   "title": "Save it for the team",
+   "html": "<p>Save the report and choose <strong>Everyone on this site can see</strong>, or add it to a Jira dashboard with the Sumgrid gadget. Sumgrid reads work items as the person looking at the report, with that person's Jira permissions, so people see only what they could already find in Jira. Export to Excel gives the table and a second sheet with one row per work item; hours are decimal hours.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why does the timesheet show fewer hours than Time spent in Jira?",
+   "a": "A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged."
+  },
+  {
+   "q": "Does Sumgrid change any worklogs?",
+   "a": "No. It only reads Jira and cannot create, edit or delete anything."
+  },
+  {
+   "q": "Can I filter the timesheet to some people?",
+   "a": "Yes. Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together."
+  }
+ ]
+}
