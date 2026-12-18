@@ -197,7 +197,7 @@ nav.main a[aria-current] { color: var(--violet); }
 .app-hero .hero-sub { font-size: 1.3rem; font-weight: 400; color: #fff; margin: 0 auto 6px; max-width: 24em; }
 .app-hero .eyebrow { margin-bottom: 18px; }
 .app-hero h1.giant { font-size: clamp(5.5rem, 17vw, 13rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; margin: 0 auto; color: #fff; max-width: none; text-shadow: 0 6px 60px rgba(40, 20, 120, .28); }
-.hero-shot { position: relative; z-index: 2; max-width: 880px; margin: -1.9rem auto -170px; padding: 0 20px; }
+.hero-shot { position: relative; z-index: 2; max-width: 880px; margin: 2.6rem auto -170px; padding: 0 20px; }
 .hero-shot img { display: block; width: 100%; height: auto; border-radius: 18px 18px 0 0; box-shadow: 0 30px 80px rgba(40, 20, 120, .35); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 .lead-block { text-align: center; max-width: 780px; margin: 0 auto; padding-top: 200px; }
 .lead-big { font-size: 1.5rem; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); margin: 0 0 26px; }
@@ -249,7 +249,7 @@ details.qa p { margin: 0; padding: 0 40px 22px 4px; color: var(--muted); }
   .app-hero h1.giant { font-size: 5rem; }
   .app-hero .hero-sub { font-size: 1.05rem; }
   .app-hero h1.giant { line-height: 1.05; }
-  .hero-shot { margin: .8rem auto -110px; padding: 0 12px; }
+  .hero-shot { margin: 1.8rem auto -110px; padding: 0 12px; }
   .lead-block { padding-top: 130px; }
   .lead-big { font-size: 1.2rem; }
   h2.big { font-size: 1.9rem; }
