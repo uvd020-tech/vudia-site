@@ -536,7 +536,98 @@
     }
    ],
    "image": "/assets/screens/crm-for-jira.png",
-   "imageAlt": "CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability"
+   "imageAlt": "CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability",
+   "shortName": "CRM",
+   "landing": {
+    "heroTitle": "Leads, customers and deals next to your Jira work",
+    "heroImage": "/assets/screens/crm-board.png",
+    "heroAlt": "CRM for Jira: a deal pipeline board with the New, Discovery, Negotiation and Proposal stages, each deal showing its amount, close date and win probability",
+    "intro": "CRM puts the sales side next to the delivery side: you track who might buy, what you are selling and what to do next, and you can point any record at the Jira work item that delivers it.",
+    "whyTitle": "Customers in one place, work in another. What gets lost?",
+    "why": [
+     {
+      "icon": "stack",
+      "title": "Customers live somewhere else",
+      "text": "Many teams already run their work in Jira but keep their customers in a spreadsheet or a separate CRM."
+     },
+     {
+      "icon": "link",
+      "title": "The deal and the work never meet",
+      "text": "Without a link between a deal and the Jira work item that delivers it, the team doing the work cannot see the customer behind it."
+     },
+     {
+      "icon": "chart",
+      "title": "Hard to see what is closing next",
+      "text": "A raw pipeline total treats a brand new deal and a nearly signed one as equal. A weighted pipeline gives a more realistic forecast."
+     }
+    ],
+    "solutionTitle": "Sales next to delivery, inside Jira",
+    "solutionIntro": "One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.",
+    "gallery": [
+     {
+      "image": "/assets/screens/crm/pipeline.jpg",
+      "title": "See every deal and what is running late",
+      "text": "Your own stages with a total for each, and late or quiet deals flagged.",
+      "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
+     },
+     {
+      "image": "/assets/screens/crm/work-items.jpg",
+      "title": "Customers next to the work",
+      "text": "Each Jira work item shows its companies, contacts, leads and deals.",
+      "alt": "The CRM panel on a Jira work item showing a linked company, contact and deal"
+     },
+     {
+      "image": "/assets/screens/crm/dashboard.jpg",
+      "title": "See where deals drop out",
+      "text": "A conversion funnel for the period, with revenue won, win rate and new leads.",
+      "alt": "CRM dashboard with a conversion funnel and revenue won by month"
+     },
+     {
+      "image": "/assets/screens/crm/deal.jpg",
+      "title": "The whole deal on one card",
+      "text": "Stage, amount, products and the Jira work that delivers it.",
+      "alt": "A deal card with its stage, amount, products and linked Jira work items"
+     },
+     {
+      "image": "/assets/screens/crm/leads.jpg",
+      "title": "From first lead to closed deal",
+      "text": "Track status, source and rating, then turn a lead into a deal in one click.",
+      "alt": "The leads table with status, contact, company and assignee"
+     },
+     {
+      "image": "/assets/screens/crm/customer.jpg",
+      "title": "Every customer in one place",
+      "text": "Contacts, deals, products, notes and tasks for each company.",
+      "alt": "A company card with its contacts, deals and linked Jira work items"
+     },
+     {
+      "image": "/assets/screens/crm/reports.jpg",
+      "title": "Reports ready to share",
+      "text": "Seven ready-made reports with totals, a period filter and CSV export.",
+      "alt": "The Pipeline by stage report with amounts weighted by win probability"
+     },
+     {
+      "image": "/assets/screens/crm/workflow.jpg",
+      "title": "Your stages, statuses and lists",
+      "text": "Rename, reorder and add deal stages, lead statuses, sources, types and reasons.",
+      "alt": "The lead statuses settings with open and closed statuses"
+     },
+     {
+      "image": "/assets/screens/crm/roles.jpg",
+      "title": "Decide who changes what",
+      "text": "Administrator, User and Viewer, or roles of your own, for every section and setting.",
+      "alt": "The role editor with view, create, edit and delete permissions per section"
+     },
+     {
+      "image": "/assets/screens/crm/import.jpg",
+      "title": "Bring your customers with you",
+      "text": "Upload a CSV or Excel file and match its columns and values to the CRM's fields.",
+      "alt": "The import wizard matching file columns to deal fields"
+     }
+    ],
+    "ctaTitle": "Put your customers next to your Jira work",
+    "ctaText": "Free for up to 10 users. Pricing for larger teams is on the Marketplace listing."
+   }
   },
   {
    "slug": "sumgrid",

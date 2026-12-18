@@ -20,7 +20,7 @@
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=10">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -202,23 +202,80 @@ gtag('config', 'G-HLG2699H0J');
 <a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
 <nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
 </div></header>
-<main id="content"><div class="wrap">
-<p class="crumbs"><a href="/">Vudia</a> / <a href="/#apps">Apps</a> / CRM</p>
-<div class="app-head"><img class="logo lg" src="/assets/logos/crm-for-jira.png" alt="" width="144" height="144"><div><p class="eyebrow">App for Jira Cloud</p><h1>CRM</h1></div></div>
-<p class="lead">A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them.</p>
-<figure class="shot"><img src="/assets/screens/crm-for-jira.png" alt="CRM for Jira: a deal pipeline board with New, Discovery, Negotiation and Proposal columns, each deal showing amount, close date and win probability" loading="lazy"></figure>
-<p>Keep leads, deals, contacts, companies, products and tasks in one place, linked to the Jira work items that deliver them, so you always know what is closing next and where sales stand. Pipeline board, dashboard, reports, CSV import, roles, custom fields and Jira Automation.</p>
-<p><a class="button" href="https://marketplace.atlassian.com/apps/3433374711/crm">View on Atlassian Marketplace</a><a class="button secondary" href="https://crm.vudia.site/">Documentation</a></p>
-<h2>What you can do with CRM</h2>
-<ul class="plain">
-<li><strong>Track leads and turn the good ones into deals.</strong> Capture prospects, rate and assign them, and work them through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified, convert it: the deal is created and linked, so you always see where it came from. Leads stay out of your forecast until they become deals.</li>
-<li><strong>Run a sales pipeline on a board.</strong> Deals move through the stages of your pipeline (New, Discovery, Negotiation, Proposal, Won, Lost by default), on a drag-and-drop board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged. Administrators can rename, add and remove stages.</li>
-<li><strong>Forecast with weighted pipeline.</strong> Every stage has a win probability, and the weighted pipeline multiplies each open deal&#x27;s amount by it, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason, which turns &quot;we keep losing on price&quot; into a number in the reports.</li>
-<li><strong>See the customer behind a Jira work item.</strong> Link leads, contacts, companies and deals to the Jira work items that deliver them. Every work item gets a CRM panel with its customer and deal, and linked work items can be found with JQL by deal stage, owner, lead status or company.</li>
-<li><strong>Keep customers, companies and products in one place.</strong> Contacts belong to companies, and a company can have a parent. Attach products from your catalogue to a deal and its amount follows. Add custom text, number, date and dropdown fields, and merge duplicates.</li>
-<li><strong>Report on sales from the dashboard.</strong> The dashboard shows open deals, pipeline value, weighted pipeline, revenue won, win rate and conversion rate against the previous period, plus a conversion funnel and revenue by month. Seven ready-made reports export to CSV.</li>
-<li><strong>Bring your data in and automate the routine.</strong> Import contacts, companies, leads, deals and products from a .csv or .xlsx file with a five-step wizard. Jira Automation rules can move deals, create leads, add notes and create tasks, for example: when a work item moves to Done, move its deals to Won.</li>
-</ul>
+<main id="content">
+<section class="hero app-hero">
+<div class="wrap">
+<p class="eyebrow">App for Jira Cloud &middot; by Vudia</p>
+<p class="hero-sub">Leads, customers and deals next to your Jira work</p>
+<h1 class="giant">CRM</h1>
+</div>
+<figure class="hero-shot"><img src="/assets/screens/crm-board.png" alt="CRM for Jira: a deal pipeline board with the New, Discovery, Negotiation and Proposal stages, each deal showing its amount, close date and win probability" width="864" height="339"></figure>
+</section><div class="wrap">
+<div class="lead-block">
+<p class="lead-big">CRM puts the sales side next to the delivery side: you track who might buy, what you are selling and what to do next, and you can point any record at the Jira work item that delivers it.</p>
+<p class="lead-actions"><a class="button" href="https://marketplace.atlassian.com/apps/3433374711/crm">View on Atlassian Marketplace</a><a class="button secondary" href="https://crm.vudia.site/">Documentation</a></p>
+</div>
+<section class="band">
+<h2 class="big">Customers in one place, work in another. What gets lost?</h2>
+<div class="why">
+<div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><h3>Customers live somewhere else</h3><p>Many teams already run their work in Jira but keep their customers in a spreadsheet or a separate CRM.</p></div>
+<div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>The deal and the work never meet</h3><p>Without a link between a deal and the Jira work item that delivers it, the team doing the work cannot see the customer behind it.</p></div>
+<div class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><h3>Hard to see what is closing next</h3><p>A raw pipeline total treats a brand new deal and a nearly signed one as equal. A weighted pipeline gives a more realistic forecast.</p></div>
+</div>
+</section>
+<section class="band">
+<h2 class="big">Sales next to delivery, inside Jira</h2>
+<p class="lead">One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.</p>
+<div class="carousel-wrap">
+<div class="carousel" id="carousel" tabindex="0" aria-label="Screenshots">
+<figure class="slide"><img src="/assets/screens/crm/pipeline.jpg" alt="CRM for Jira pipeline board with overdue and stale deals highlighted" width="1500" height="734" loading="lazy"><figcaption><h3>See every deal and what is running late</h3><p>Your own stages with a total for each, and late or quiet deals flagged.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/work-items.jpg" alt="The CRM panel on a Jira work item showing a linked company, contact and deal" width="1500" height="734" loading="lazy"><figcaption><h3>Customers next to the work</h3><p>Each Jira work item shows its companies, contacts, leads and deals.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/dashboard.jpg" alt="CRM dashboard with a conversion funnel and revenue won by month" width="1500" height="734" loading="lazy"><figcaption><h3>See where deals drop out</h3><p>A conversion funnel for the period, with revenue won, win rate and new leads.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/deal.jpg" alt="A deal card with its stage, amount, products and linked Jira work items" width="1500" height="734" loading="lazy"><figcaption><h3>The whole deal on one card</h3><p>Stage, amount, products and the Jira work that delivers it.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/leads.jpg" alt="The leads table with status, contact, company and assignee" width="1500" height="734" loading="lazy"><figcaption><h3>From first lead to closed deal</h3><p>Track status, source and rating, then turn a lead into a deal in one click.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/customer.jpg" alt="A company card with its contacts, deals and linked Jira work items" width="1500" height="734" loading="lazy"><figcaption><h3>Every customer in one place</h3><p>Contacts, deals, products, notes and tasks for each company.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/reports.jpg" alt="The Pipeline by stage report with amounts weighted by win probability" width="1500" height="734" loading="lazy"><figcaption><h3>Reports ready to share</h3><p>Seven ready-made reports with totals, a period filter and CSV export.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/workflow.jpg" alt="The lead statuses settings with open and closed statuses" width="1500" height="734" loading="lazy"><figcaption><h3>Your stages, statuses and lists</h3><p>Rename, reorder and add deal stages, lead statuses, sources, types and reasons.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/roles.jpg" alt="The role editor with view, create, edit and delete permissions per section" width="1500" height="734" loading="lazy"><figcaption><h3>Decide who changes what</h3><p>Administrator, User and Viewer, or roles of your own, for every section and setting.</p></figcaption></figure>
+<figure class="slide"><img src="/assets/screens/crm/import.jpg" alt="The import wizard matching file columns to deal fields" width="1500" height="734" loading="lazy"><figcaption><h3>Bring your customers with you</h3><p>Upload a CSV or Excel file and match its columns and values to the CRM&#x27;s fields.</p></figcaption></figure>
+</div>
+<div class="carousel-nav"><button type="button" id="prev" aria-label="Previous screenshot">&larr;</button><button type="button" id="next" aria-label="Next screenshot">&rarr;</button></div>
+</div>
+</section>
+<section class="band">
+<h2 class="big">What you can do with CRM</h2>
+<div class="uses">
+<div class="use"><h3>Track leads and turn the good ones into deals</h3><p>Capture prospects, rate and assign them, and work them through five statuses: New, Contacted, Qualified, Converted or Lost. When a lead is qualified, convert it: the deal is created and linked, so you always see where it came from. Leads stay out of your forecast until they become deals.</p></div>
+<div class="use"><h3>Run a sales pipeline on a board</h3><p>Deals move through the stages of your pipeline (New, Discovery, Negotiation, Proposal, Won, Lost by default), on a drag-and-drop board or in a table. Each deal carries an amount, a close date and a next step, and stale deals are flagged. Administrators can rename, add and remove stages.</p></div>
+<div class="use"><h3>Forecast with weighted pipeline</h3><p>Every stage has a win probability, and the weighted pipeline multiplies each open deal&#x27;s amount by it, so a brand new deal and a nearly signed one no longer count the same. Won and lost deals ask for a reason, which turns &quot;we keep losing on price&quot; into a number in the reports.</p></div>
+<div class="use"><h3>See the customer behind a Jira work item</h3><p>Link leads, contacts, companies and deals to the Jira work items that deliver them. Every work item gets a CRM panel with its customer and deal, and linked work items can be found with JQL by deal stage, owner, lead status or company.</p></div>
+<div class="use"><h3>Keep customers, companies and products in one place</h3><p>Contacts belong to companies, and a company can have a parent. Attach products from your catalogue to a deal and its amount follows. Add custom text, number, date and dropdown fields, and merge duplicates.</p></div>
+<div class="use"><h3>Report on sales from the dashboard</h3><p>The dashboard shows open deals, pipeline value, weighted pipeline, revenue won, win rate and conversion rate against the previous period, plus a conversion funnel and revenue by month. Seven ready-made reports export to CSV.</p></div>
+<div class="use"><h3>Bring your data in and automate the routine</h3><p>Import contacts, companies, leads, deals and products from a .csv or .xlsx file with a five-step wizard. Jira Automation rules can move deals, create leads, add notes and create tasks, for example: when a work item moves to Done, move its deals to Won.</p></div>
+</div>
+</section>
+<section class="band">
+<h2 class="big">Questions and answers</h2>
+<div class="qas">
+<details class="qa"><summary>What is CRM for Jira?</summary><p>CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place.</p></details>
+<details class="qa"><summary>Do I need a separate login?</summary><p>No. You use your Jira account and open the app from the Apps menu in the Jira sidebar.</p></details>
+<details class="qa"><summary>Does the app change anything in Jira?</summary><p>Only its own read-only CRM fields on work items linked to a record, so that JQL can find them. It never creates, transitions or comments on a work item, and it changes no other field.</p></details>
+<details class="qa"><summary>Can I change the pipeline stages?</summary><p>Yes. An Administrator, or anyone whose role includes Deal stages, can rename, add and remove stages, up to 12 before Won and Lost. There is one pipeline per site.</p></details>
+<details class="qa"><summary>Can I drag deals between columns?</summary><p>Yes. Drag a card to another column on the board. Won and Lost ask for a reason first.</p></details>
+<details class="qa"><summary>Can I add my own fields?</summary><p>Yes. Text, number, date and dropdown fields can be added to contacts, companies, deals and leads.</p></details>
+<details class="qa"><summary>Can I import data from a spreadsheet?</summary><p>Yes. Import contacts, companies, leads, deals and products from a .csv or .xlsx file of up to 5,000 rows, and tasks from CSV. You can export CSV from any list.</p></details>
+<details class="qa"><summary>Does it work with Jira Automation?</summary><p>Yes, as actions: a rule can move deals, create a lead, add a note or create a task. A change in the CRM cannot start a rule.</p></details>
+<details class="qa"><summary>Who can see and change what?</summary><p>Every person has a role. Administrator, User and Viewer are built in, and you can create custom roles that control which sections a person sees and what they can change.</p></details>
+<details class="qa"><summary>Can I send email or log meetings from the app?</summary><p>No. The app does not connect to email or a calendar. Write what happened as a note, and add a task for what comes next.</p></details>
+<details class="qa"><summary>How many records can it hold?</summary><p>Each section is designed for up to 5,000 records.</p></details>
+<details class="qa"><summary>Where is the data stored?</summary><p>In Atlassian&#x27;s storage for the app, on your own Atlassian site. The app has no servers of its own.</p></details>
+</div>
+</section>
+<section class="cta-block">
+<h2>Put your customers next to your Jira work</h2>
+<p>Free for up to 10 users. Pricing for larger teams is on the Marketplace listing.</p>
+<p><a class="button light" href="https://marketplace.atlassian.com/apps/3433374711/crm">View on Atlassian Marketplace</a><a class="button glass" href="https://crm.vudia.site/">Documentation</a></p>
+</section>
 <h2>At a glance</h2>
 <ul class="plain">
 <li>Also called: CRM for Jira</li>
@@ -226,22 +283,6 @@ gtag('config', 'G-HLG2699H0J');
 <li>Runs on Atlassian infrastructure and stores no data outside Atlassian</li>
 <li>Free for up to 10 users</li>
 </ul>
-<p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
-<h2>Questions and answers</h2>
-<dl class="faq">
-<div><dt>What is CRM for Jira?</dt><dd>CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place.</dd></div>
-<div><dt>Do I need a separate login?</dt><dd>No. You use your Jira account and open the app from the Apps menu in the Jira sidebar.</dd></div>
-<div><dt>Does the app change anything in Jira?</dt><dd>Only its own read-only CRM fields on work items linked to a record, so that JQL can find them. It never creates, transitions or comments on a work item, and it changes no other field.</dd></div>
-<div><dt>Can I change the pipeline stages?</dt><dd>Yes. An Administrator, or anyone whose role includes Deal stages, can rename, add and remove stages, up to 12 before Won and Lost. There is one pipeline per site.</dd></div>
-<div><dt>Can I drag deals between columns?</dt><dd>Yes. Drag a card to another column on the board. Won and Lost ask for a reason first.</dd></div>
-<div><dt>Can I add my own fields?</dt><dd>Yes. Text, number, date and dropdown fields can be added to contacts, companies, deals and leads.</dd></div>
-<div><dt>Can I import data from a spreadsheet?</dt><dd>Yes. Import contacts, companies, leads, deals and products from a .csv or .xlsx file of up to 5,000 rows, and tasks from CSV. You can export CSV from any list.</dd></div>
-<div><dt>Does it work with Jira Automation?</dt><dd>Yes, as actions: a rule can move deals, create a lead, add a note or create a task. A change in the CRM cannot start a rule.</dd></div>
-<div><dt>Who can see and change what?</dt><dd>Every person has a role. Administrator, User and Viewer are built in, and you can create custom roles that control which sections a person sees and what they can change.</dd></div>
-<div><dt>Can I send email or log meetings from the app?</dt><dd>No. The app does not connect to email or a calendar. Write what happened as a note, and add a task for what comes next.</dd></div>
-<div><dt>How many records can it hold?</dt><dd>Each section is designed for up to 5,000 records.</dd></div>
-<div><dt>Where is the data stored?</dt><dd>In Atlassian&#x27;s storage for the app, on your own Atlassian site. The app has no servers of its own.</dd></div>
-</dl>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://crm.vudia.site/quick-start.html">Quick start</a></dt><dd>Add a lead, convert it into a deal, win it and see it in the numbers, in about ten minutes. The same example is used throughout these docs.</dd></div>
@@ -276,6 +317,15 @@ gtag('config', 'G-HLG2699H0J');
 </ul>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:info@vudia.site">info@vudia.site</a>. To report a security issue: <a href="mailto:security@vudia.site">security@vudia.site</a>.</p>
+<script>
+(function () {
+  var c = document.getElementById("carousel"); if (!c) return;
+  function step(d) { var s = c.querySelector(".slide"); c.scrollBy({ left: d * (s.getBoundingClientRect().width + 20), behavior: "smooth" }); }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  c.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") step(1); if (ev.key === "ArrowLeft") step(-1); });
+})();
+</script>
 </div></main>
 <footer class="site"><div class="wrap">
 <span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>

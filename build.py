@@ -44,7 +44,7 @@ def org():
     }
 
 
-def layout(title, description, path, body, blocks, og_type="website", image=None, image_alt=""):
+def layout(title, description, path, body, blocks, og_type="website", image=None, image_alt="", hero=""):
     canonical = BASE + path
     img_meta = ""
     if image:
@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=10">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -88,7 +88,8 @@ gtag('config', '{GA_ID}');
 <a class="brand" href="/"><img class="mark" src="{BRAND_MARK}" alt="" width="26" height="26">{e(SITE['name'])}</a>
 <nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
 </div></header>
-<main id="content"><div class="wrap">
+<main id="content">
+{hero}<div class="wrap">
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
@@ -201,6 +202,102 @@ def about():
     write("about/index.html", layout(title, desc, "/about/", body, blocks))
 
 
+ICONS = {
+    "stack": '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+    "link": '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    "chart": '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>',
+}
+
+
+def app_landing(a):
+    """Marketing-style page for an app that has a "landing" block in site.json."""
+    L = a["landing"]
+    platform = a.get("platform", "Jira")
+    short = a.get("shortName", a["name"])
+    hero = f"""<section class="hero app-hero">
+<div class="wrap">
+<p class="eyebrow">App for {e(platform)} Cloud &middot; by {e(SITE['name'])}</p>
+<p class="hero-sub">{e(L['heroTitle'])}</p>
+<h1 class="giant">{e(short)}</h1>
+</div>
+<figure class="hero-shot"><img src="{e(L['heroImage'])}" alt="{e(L['heroAlt'])}" width="864" height="339"></figure>
+</section>"""
+    why = "\n".join(
+        f'<div class="why-card"><span class="why-icon">{ICONS[w["icon"]]}</span><h3>{e(w["title"])}</h3><p>{e(w["text"])}</p></div>' for w in L["why"]
+    )
+    slides = "\n".join(
+        f'<figure class="slide"><img src="{e(g["image"])}" alt="{e(g["alt"])}" width="1500" height="734" loading="lazy"><figcaption><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p></figcaption></figure>'
+        for g in L["gallery"]
+    )
+    uses = "\n".join(f'<div class="use"><h3>{e(u["title"])}</h3><p>{e(u["text"])}</p></div>' for u in a.get("useCases", []))
+    faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in a.get("faq", []))
+    aka = f"<li>Also called: {e(', '.join(a['alsoKnownAs']))}</li>\n" if a["alsoKnownAs"] else ""
+    facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
+    docs = "\n".join(f'<div><dt><a href="{e(d["url"])}">{e(d["title"])}</a></dt><dd>{e(d["desc"])}</dd></div>' for d in a["docPages"])
+    body = f"""<div class="lead-block">
+<p class="lead-big">{e(L['intro'])}</p>
+<p class="lead-actions"><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
+</div>
+<section class="band">
+<h2 class="big">{e(L['whyTitle'])}</h2>
+<div class="why">
+{why}
+</div>
+</section>
+<section class="band">
+<h2 class="big">{e(L['solutionTitle'])}</h2>
+<p class="lead">{e(L['solutionIntro'])}</p>
+<div class="carousel-wrap">
+<div class="carousel" id="carousel" tabindex="0" aria-label="Screenshots">
+{slides}
+</div>
+<div class="carousel-nav"><button type="button" id="prev" aria-label="Previous screenshot">&larr;</button><button type="button" id="next" aria-label="Next screenshot">&rarr;</button></div>
+</div>
+</section>
+<section class="band">
+<h2 class="big">What you can do with {e(a['name'])}</h2>
+<div class="uses">
+{uses}
+</div>
+</section>
+<section class="band">
+<h2 class="big">Questions and answers</h2>
+<div class="qas">
+{faq}
+</div>
+</section>
+<section class="cta-block">
+<h2>{e(L['ctaTitle'])}</h2>
+<p>{e(L['ctaText'])}</p>
+<p><a class="button light" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button glass" href="{e(a['docsHome'])}">Documentation</a></p>
+</section>
+<h2>At a glance</h2>
+<ul class="plain">
+{aka}{facts}
+</ul>
+<h2>Documentation</h2>
+<dl class="docs">
+{docs}
+</dl>
+<h2>Policies</h2>
+<ul class="plain">
+<li><a href="{e(a['privacy'])}">Privacy policy</a></li>
+<li><a href="{e(a['security'])}">Security policy</a></li>
+</ul>
+<h2>Questions</h2>
+<p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>
+<script>
+(function () {{
+  var c = document.getElementById("carousel"); if (!c) return;
+  function step(d) {{ var s = c.querySelector(".slide"); c.scrollBy({{ left: d * (s.getBoundingClientRect().width + 20), behavior: "smooth" }}); }}
+  document.getElementById("prev").addEventListener("click", function () {{ step(-1); }});
+  document.getElementById("next").addEventListener("click", function () {{ step(1); }});
+  c.addEventListener("keydown", function (ev) {{ if (ev.key === "ArrowRight") step(1); if (ev.key === "ArrowLeft") step(-1); }});
+}})();
+</script>"""
+    return hero, body
+
+
 def app_page(a):
     platform = a.get("platform", "Jira")
     facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
@@ -243,6 +340,9 @@ def app_page(a):
 </ul>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>"""
+    hero_html = ""
+    if a.get("landing"):
+        hero_html, body = app_landing(a)
     title = a.get("seoTitle") or f"{a['name']} – {SITE['name']}"
     desc = a["tagline"] + "."
     app_ld = {
@@ -272,7 +372,7 @@ def app_page(a):
             {"@type": "ListItem", "position": 3, "name": a["name"], "item": BASE + app_url(a)},
         ]},
     ]
-    write(f"apps/{a['slug']}/index.html", layout(title, desc, app_url(a), body, blocks, image=a.get("image"), image_alt=a.get("imageAlt", "")))
+    write(f"apps/{a['slug']}/index.html", layout(title, desc, app_url(a), body, blocks, image=a.get("image"), image_alt=a.get("imageAlt", ""), hero=hero_html))
 
 
 def redirects():
