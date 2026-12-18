@@ -307,13 +307,9 @@ def app_landing(a):
 <ul class="plain">
 {aka}{facts}
 </ul>
-<h2>Documentation and policies</h2>
+<h2>Documentation</h2>
 <p>The user guide, reference and troubleshooting live on the {e(short)} documentation site.</p>
 <p><a class="button secondary" href="{e(a['docsHome'])}">Open the documentation</a></p>
-<ul class="plain">
-<li><a href="{e(a['privacy'])}">Privacy policy</a></li>
-<li><a href="{e(a['security'])}">Security policy</a></li>
-</ul>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>
 <script>
