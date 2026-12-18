@@ -162,8 +162,8 @@ footer.site a:hover { color: #fff; }
   header.site .wrap { padding: 8px 8px 8px 14px; }
   nav.main a { padding: 7px 11px; }
   .logo.lg { width: 56px; height: 56px; border-radius: 13px; }
-  footer.site { padding-bottom: 110px; }
-  @media (prefers-reduced-motion: reduce) {
+}
+@media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
   .card:hover { transform: none; }
 }
