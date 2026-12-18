@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=21">
+<link rel="stylesheet" href="/assets/style.css?v=22">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -256,7 +256,7 @@ def app_landing(a):
         f'<div class="why-card"><span class="why-icon">{ICONS[w["icon"]]}</span><h3>{e(w["title"])}</h3><p>{e(w["text"])}</p></div>' for w in L["why"]
     )
     slides = "\n".join(
-        f'<figure class="slide"><img src="{e(g["image"])}" alt="{e(g["alt"])}" width="1500" height="734" loading="lazy"><figcaption><h3>{e(g["title"])}</h3><p>{e(g["text"])}</p></figcaption></figure>'
+        f'<figure class="slide"><img src="{e(g["image"])}" alt="{e(g["alt"])}" width="1500" height="734" loading="lazy"></figure>'
         for g in L["gallery"]
     )
     uses = "\n".join(
