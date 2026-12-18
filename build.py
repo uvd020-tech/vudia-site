@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=19">
+<link rel="stylesheet" href="/assets/style.css?v=21">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -132,21 +132,51 @@ def home():
     for a in SITE["apps"]:
         platform = a.get("platform", "Jira")
         cards_by_platform.setdefault(platform, []).append(
-            f"""<article class="card">
-<div class="card-head">{logo(a)}<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3></div>
+            f"""<article class="acard">
+<span class="acard-logo">{logo(a)}</span>
+<h3><a href="{app_url(a)}">{e(a['name'])}</a></h3>
 <p>{e(a['tagline'])}.</p>
-<p class="links"><a href="{app_url(a)}">Details</a><a href="{e(a['listing'])}">Atlassian Marketplace</a><a href="{e(a['docsHome'])}">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="{app_url(a)}">Explore app</a><a class="plain" href="{e(a['listing'])}">Marketplace</a></p>
 </article>"""
         )
-    app_sections = "\n".join(
-        f"""<section aria-labelledby="apps-{e(platform.lower())}">
-<h2 id="apps-{e(platform.lower())}">Apps for {e(platform)}</h2>
-<div class="grid">
-{chr(10).join(cards)}
-</div>
-</section>"""
-        for platform, cards in cards_by_platform.items()
+    platforms = list(cards_by_platform)
+    tabs = "".join(
+        f'<button type="button" role="tab" class="tab" data-tab="{e(p.lower())}" aria-selected="{"true" if n == 0 else "false"}">for {e(p)}</button>'
+        for n, p in enumerate(platforms)
     )
+    app_sections = f"""<section class="apps-switch" aria-labelledby="apps-title">
+<h2 id="apps-title" class="big center">A better way to work in Jira and Confluence</h2>
+<div class="tabs" role="tablist" aria-label="Platform">{tabs}</div>
+""" + "\n".join(
+        f"""<div class="panel" id="panel-{e(p.lower())}" data-panel="{e(p.lower())}">
+<h3 class="sr">Apps for {e(p)}</h3>
+<div class="acards">
+{chr(10).join(cards_by_platform[p])}
+</div>
+<div class="carousel-nav"><button type="button" class="pv" aria-label="Previous apps">&larr;</button><button type="button" class="nx" aria-label="Next apps">&rarr;</button></div>
+</div>"""
+        for p in platforms
+    ) + """
+</section>
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab"), panels = document.querySelectorAll(".panel");
+  if (!tabs.length) return;
+  document.documentElement.classList.add("js");
+  function show(name) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
+    panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  panels.forEach(function (p) {
+    var c = p.querySelector(".acards");
+    function step(d) { var a = c.querySelector(".acard"); c.scrollBy({ left: d * (a.getBoundingClientRect().width + 20), behavior: "smooth" }); }
+    p.querySelector(".pv").addEventListener("click", function () { step(-1); });
+    p.querySelector(".nx").addEventListener("click", function () { step(1); });
+  });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); }); });
+  show(tabs[0].dataset.tab);
+})();
+</script>"""
     body = f"""<section class="hero">
 <p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>

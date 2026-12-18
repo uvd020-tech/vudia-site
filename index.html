@@ -16,7 +16,7 @@
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=19">
+<link rel="stylesheet" href="/assets/style.css?v=21">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -58,46 +58,77 @@ gtag('config', 'G-HLG2699H0J');
 <p class="lead">Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
 </section>
 <div id="apps">
-<section aria-labelledby="apps-jira">
-<h2 id="apps-jira">Apps for Jira</h2>
-<div class="grid">
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/poker-for-jira.png" alt="" width="144" height="144"><h3><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></h3></div>
+<section class="apps-switch" aria-labelledby="apps-title">
+<h2 id="apps-title" class="big center">A better way to work in Jira and Confluence</h2>
+<div class="tabs" role="tablist" aria-label="Platform"><button type="button" role="tab" class="tab" data-tab="jira" aria-selected="true">for Jira</button><button type="button" role="tab" class="tab" data-tab="confluence" aria-selected="false">for Confluence</button></div>
+<div class="panel" id="panel-jira" data-panel="jira">
+<h3 class="sr">Apps for Jira</h3>
+<div class="acards">
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/poker-for-jira.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></h3>
 <p>Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira.</p>
-<p class="links"><a href="/apps/poker-for-jira/">Details</a><a href="https://marketplace.atlassian.com/apps/36487747/poker-for-jira">Atlassian Marketplace</a><a href="https://planning-poker.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/poker-for-jira/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/36487747/poker-for-jira">Marketplace</a></p>
 </article>
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/smart-defaults.png" alt="" width="144" height="144"><h3><a href="/apps/smart-defaults/">Smart Defaults</a></h3></div>
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/smart-defaults.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/smart-defaults/">Smart Defaults</a></h3>
 <p>Pre-fill the Jira Create dialog with default values for each project and issue type.</p>
-<p class="links"><a href="/apps/smart-defaults/">Details</a><a href="https://marketplace.atlassian.com/apps/2494740556/smart-defaults">Atlassian Marketplace</a><a href="https://smart-defaults.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/smart-defaults/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/2494740556/smart-defaults">Marketplace</a></p>
 </article>
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/cost-tracker-for-jira.png" alt="" width="144" height="144"><h3><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></h3></div>
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/cost-tracker-for-jira.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></h3>
 <p>Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue.</p>
-<p class="links"><a href="/apps/cost-tracker-for-jira/">Details</a><a href="https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira">Atlassian Marketplace</a><a href="https://cost.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/cost-tracker-for-jira/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira">Marketplace</a></p>
 </article>
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/crm-for-jira.png" alt="" width="144" height="144"><h3><a href="/apps/crm-for-jira/">CRM</a></h3></div>
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/crm-for-jira.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/crm-for-jira/">CRM</a></h3>
 <p>A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them.</p>
-<p class="links"><a href="/apps/crm-for-jira/">Details</a><a href="https://marketplace.atlassian.com/apps/3433374711/crm">Atlassian Marketplace</a><a href="https://crm.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/crm-for-jira/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/3433374711/crm">Marketplace</a></p>
 </article>
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/sumgrid.png" alt="" width="144" height="144"><h3><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></h3></div>
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/sumgrid.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></h3>
 <p>Pivot tables for Jira work items: group by assignee, sprint, epic or any field and add up story points, estimates or time spent.</p>
-<p class="links"><a href="/apps/sumgrid/">Details</a><a href="https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira">Atlassian Marketplace</a><a href="https://aging.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/sumgrid/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira">Marketplace</a></p>
 </article>
 </div>
-</section>
-<section aria-labelledby="apps-confluence">
-<h2 id="apps-confluence">Apps for Confluence</h2>
-<div class="grid">
-<article class="card">
-<div class="card-head"><img class="logo" src="/assets/logos/spaceprint.png" alt="" width="144" height="144"><h3><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></h3></div>
+<div class="carousel-nav"><button type="button" class="pv" aria-label="Previous apps">&larr;</button><button type="button" class="nx" aria-label="Next apps">&rarr;</button></div>
+</div>
+<div class="panel" id="panel-confluence" data-panel="confluence">
+<h3 class="sr">Apps for Confluence</h3>
+<div class="acards">
+<article class="acard">
+<span class="acard-logo"><img class="logo" src="/assets/logos/spaceprint.png" alt="" width="144" height="144"></span>
+<h3><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></h3>
 <p>Create Confluence spaces from reusable templates with the project name, owner and date filled in.</p>
-<p class="links"><a href="/apps/spaceprint/">Details</a><a href="https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables">Atlassian Marketplace</a><a href="https://spaceprint.vudia.site/">Documentation</a></p>
+<p class="acard-actions"><a class="mini" href="/apps/spaceprint/">Explore app</a><a class="plain" href="https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables">Marketplace</a></p>
 </article>
 </div>
+<div class="carousel-nav"><button type="button" class="pv" aria-label="Previous apps">&larr;</button><button type="button" class="nx" aria-label="Next apps">&rarr;</button></div>
+</div>
 </section>
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab"), panels = document.querySelectorAll(".panel");
+  if (!tabs.length) return;
+  document.documentElement.classList.add("js");
+  function show(name) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
+    panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  panels.forEach(function (p) {
+    var c = p.querySelector(".acards");
+    function step(d) { var a = c.querySelector(".acard"); c.scrollBy({ left: d * (a.getBoundingClientRect().width + 20), behavior: "smooth" }); }
+    p.querySelector(".pv").addEventListener("click", function () { step(-1); });
+    p.querySelector(".nx").addEventListener("click", function () { step(1); });
+  });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); }); });
+  show(tabs[0].dataset.tab);
+})();
+</script>
 </div>
 <h2>About Vudia</h2>
 <p>Our goal is simple: solve real, everyday problems for agile and cross-functional teams with clean, intuitive tools that don&#x27;t get in the way. No bloat, no unnecessary complexity, just apps that do their job well and are easy to set up. Our apps are built on Atlassian Forge and listed on the <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace</a>.</p>
