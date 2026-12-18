@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -86,7 +86,7 @@ gtag('config', '{GA_ID}');
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="/"><img class="mark" src="{BRAND_MARK}" alt="" width="26" height="26">{e(SITE['name'])}</a>
-<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About</a></nav>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About</a><a class="cta" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace &#8599;</a></nav>
 </div></header>
 <main id="content"><div class="wrap">
 {body}
