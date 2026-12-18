@@ -362,3 +362,19 @@ details.qa p { padding: 0 64px 26px 28px; font-size: 1.05rem; max-width: 52em; }
 .mini:hover { background: var(--ink); color: #fff; text-decoration: none; }
 @media (max-width: 900px) { .post-grid { grid-template-columns: 1fr 1fr; } .blog-list .post.feature { flex-direction: column; } .post.feature .cover-link { flex: none; } .post.feature .cover { min-height: 0; aspect-ratio: 16 / 9; } }
 @media (max-width: 600px) { .post-grid { grid-template-columns: 1fr; } .post.feature .post-body { padding: 22px 24px 26px; } .post.feature .post-title { font-size: 1.45rem; } }
+
+/* Screenshot carousel: full-width, large cards, arrows laid over the cards (ikuTeam style) */
+body { overflow-x: clip; }
+.carousel-wrap { --slide-w: clamp(300px, 42vw, 640px); width: 100vw; margin-left: calc(50% - 50vw); }
+.carousel { gap: 24px; padding: 4px 28px 8px max(20px, calc((100vw - var(--max)) / 2 + 28px)); scroll-padding-left: max(20px, calc((100vw - var(--max)) / 2 + 28px)); scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 var(--slide-w); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: 0 2px 4px rgba(40, 20, 120, .04), 0 12px 32px rgba(40, 20, 120, .06); }
+.slide .frame { border: 0; border-radius: 0; }
+.slide figcaption { padding: 28px 30px 34px; }
+.slide h3 { font-size: 1.55rem; line-height: 1.2; margin-bottom: 12px; }
+.slide p { font-size: 1.1rem; max-width: none; }
+.carousel-nav { position: absolute; left: 0; right: 0; top: calc(var(--slide-w) * 2 / 3 - 28px); display: flex; justify-content: space-between; margin: 0; padding: 0 22px; pointer-events: none; }
+.carousel-nav button { pointer-events: auto; width: 56px; height: 56px; font-size: 1.3rem; background: #fff; border: 0; box-shadow: 0 6px 22px rgba(40, 20, 120, .22); }
+.carousel-nav button[hidden] { display: none; }
+.carousel-nav button#next:only-of-type, .carousel-nav button#next { margin-left: auto; }
+@media (max-width: 760px) { .carousel-wrap { --slide-w: 82vw; } .slide figcaption { padding: 22px 22px 26px; } .slide h3 { font-size: 1.3rem; } .carousel-nav button { width: 46px; height: 46px; } }

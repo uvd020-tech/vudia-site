@@ -20,7 +20,7 @@
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=36">
+<link rel="stylesheet" href="/assets/style.css?v=37">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -284,9 +284,12 @@ gtag('config', 'G-HLG2699H0J');
 <script>
 (function () {
   var c = document.getElementById("carousel"); if (!c) return;
-  function step(d) { var s = c.querySelector(".slide"); c.scrollBy({ left: d * (s.getBoundingClientRect().width + 20), behavior: "smooth" }); }
-  document.getElementById("prev").addEventListener("click", function () { step(-1); });
-  document.getElementById("next").addEventListener("click", function () { step(1); });
+  function step(d) { var s = c.querySelector(".slide"); c.scrollBy({ left: d * (s.getBoundingClientRect().width + parseFloat(getComputedStyle(c).columnGap || 24)), behavior: "smooth" }); }
+  var pv = document.getElementById("prev"), nx = document.getElementById("next");
+  function edges() { pv.hidden = c.scrollLeft < 8; nx.hidden = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8; }
+  pv.addEventListener("click", function () { step(-1); });
+  nx.addEventListener("click", function () { step(1); });
+  c.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); edges();
   c.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") step(1); if (ev.key === "ArrowLeft") step(-1); });
 })();
 </script>
