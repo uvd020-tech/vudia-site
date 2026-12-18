@@ -33,6 +33,16 @@ Support: info@vudia.site
 - [Sumgrid: Pivot Tables & Sums for Jira documentation](https://aging.vudia.site/): User guide for Sumgrid: Pivot Tables & Sums for Jira.
 - [Spaceprint: Space Templates with Variables documentation](https://spaceprint.vudia.site/): User guide for Spaceprint: Space Templates with Variables.
 
+## Blog
+
+- [How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations](https://community.atlassian.com/forums/discussion/3322396): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [Story points by person and sprint: getting the numbers Jira's reports don't show](https://community.atlassian.com/forums/discussion/3322331): Sumgrid: Pivot Tables & Sums for Jira, article on the Atlassian Community.
+- [Customers in one tool, the work for them in another: how to connect the two in Jira](https://community.atlassian.com/forums/discussion/3322030): CRM, article on the Atlassian Community.
+- [CAPEX and OPEX in Jira: splitting project cost without a custom field](https://community.atlassian.com/forums/discussion/3322031): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [Five questions a planning poker session can answer before the sprint starts](https://community.atlassian.com/forums/discussion/3317356): Planning poker+ for Jira, article on the Atlassian Community.
+- [Agencies: how to see margin per client while the work is still running](https://community.atlassian.com/forums/discussion/3317277): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [How to work out what a Jira project costs from the worklogs you already have](https://community.atlassian.com/forums/discussion/3317013): Cost Tracker ++ for Jira, article on the Atlassian Community.
+
 ## Company
 
 - [About Vudia](https://vudia.site/about/): Who we are, how to contact us and where to report a security issue.

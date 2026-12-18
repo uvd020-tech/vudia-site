@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -86,14 +86,14 @@ gtag('config', '{GA_ID}');
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="/"><img class="mark" src="{BRAND_MARK}" alt="" width="26" height="26">{e(SITE['name'])}</a>
-<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About</a><a class="cta" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace &#8599;</a></nav>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace &#8599;</a></nav>
 </div></header>
 <main id="content"><div class="wrap">
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
 <span>&copy; {e(SITE['name'])} &middot; <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></span>
-<span><a href="/about/">About</a> &middot; <a href="{e(SITE['marketplaceVendor'])}">Vudia on the Atlassian Marketplace</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="{e(SITE['marketplaceVendor'])}">Vudia on the Atlassian Marketplace</a></span>
 </div></footer>
 </body>
 </html>
@@ -294,6 +294,37 @@ def redirects():
 """)
 
 
+def blog():
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    def nice(d):
+        y, m, dd = d.split("-")
+        return f"{months[int(m) - 1]} {int(dd)}, {y}"
+    items = "\n".join(
+        f'''<article class="post"><p class="eyebrow">{e(b['app'])} &middot; {e(nice(b['date']))}</p>
+<h3><a href="{e(b['url'])}">{e(b['title'])}</a></h3>
+<p class="muted">Article on the Atlassian Community</p></article>'''
+        for b in SITE["blog"]
+    )
+    body = f"""<h1>Blog</h1>
+<p class="lead">Practical guides for Jira teams: project cost, estimation, pivot reports and customer records. Each one is published on the Atlassian Community.</p>
+<div class="posts">
+{items}
+</div>"""
+    title = "Blog – practical guides for Jira teams – Vudia"
+    desc = "Practical guides for Jira teams on project cost, planning poker, pivot reports and CRM, published on the Atlassian Community."
+    blocks = [
+        org(),
+        {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": b["url"], "name": b["title"]} for i, b in enumerate(SITE["blog"])
+        ]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog/"},
+        ]},
+    ]
+    write("blog/index.html", layout(title, desc, "/blog/", body, blocks))
+
+
 def not_found():
     body = """<h1>Page not found</h1>
 <p class="lead">This page does not exist.</p>
@@ -308,7 +339,7 @@ def robots():
 
 
 def sitemap():
-    paths = ["/", "/about/"] + [app_url(a) for a in SITE["apps"]]
+    paths = ["/", "/about/", "/blog/"] + [app_url(a) for a in SITE["apps"]]
     urls = "\n".join(
         f"  <url>\n    <loc>{BASE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for p in paths
     )
@@ -330,6 +361,9 @@ def llms():
     L += ["", "## Documentation", ""]
     for a in SITE["apps"]:
         L.append(f"- [{a['name']} documentation]({a['docsHome']}): User guide for {a['name']}.")
+    L += ["", "## Blog", ""]
+    for b in SITE["blog"]:
+        L.append(f"- [{b['title']}]({b['url']}): {b['app']}, article on the Atlassian Community.")
     L += ["", "## Company", "",
           f"- [About Vudia]({BASE}/about/): Who we are, how to contact us and where to report a security issue."]
     L += ["", "## Policies", ""]
@@ -344,6 +378,7 @@ def llms():
 if __name__ == "__main__":
     home()
     about()
+    blog()
     for app in SITE["apps"]:
         app_page(app)
     redirects()
