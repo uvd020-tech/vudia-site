@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=22">
+<link rel="stylesheet" href="/assets/style.css?v=23">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -268,7 +268,7 @@ def app_landing(a):
     facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
     body = f"""<div class="lead-block">
 <p class="lead-big">{e(L['intro'])}</p>
-<p class="lead-actions"><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
+<p class="lead-actions"><a class="button" href="{e(a['listing'])}">Start free trial</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
 </div>
 <section class="band">
 <h2 class="big">{e(L['whyTitle'])}</h2>
@@ -301,7 +301,7 @@ def app_landing(a):
 <section class="cta-block">
 <h2>{e(L['ctaTitle'])}</h2>
 <p>{e(L['ctaText'])}</p>
-<p><a class="button light" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button glass" href="{e(a['docsHome'])}">Documentation</a></p>
+<p><a class="button light" href="{e(a['listing'])}">Start free trial</a><a class="button glass" href="{e(a['docsHome'])}">Documentation</a></p>
 </section>
 <h2>At a glance</h2>
 <ul class="plain">
