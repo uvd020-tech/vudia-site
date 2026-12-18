@@ -282,19 +282,10 @@ h2.big.center { text-align: center; margin: 56px auto 0; max-width: none; color:
 .tabs { display: flex; width: max-content; margin: 26px auto 34px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255, 255, 255, .7); }
 .tab { border: 0; background: transparent; font: inherit; font-size: .95rem; padding: 9px 20px; border-radius: 999px; cursor: pointer; color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-.acards { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; scrollbar-width: thin; }
-.acard { flex: 0 0 min(82%, 290px); scroll-snap-align: start; display: flex; flex-direction: column; padding: 24px 24px 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 2px 4px rgba(40, 20, 120, .04), 0 12px 32px rgba(40, 20, 120, .06); transition: transform .18s, box-shadow .18s; }
-.acard:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(40, 20, 120, .13); }
-.acard-logo { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 22px; background: var(--soft); border: 1px solid var(--line); margin-bottom: 22px; }
-.acard-logo .logo { width: 62px; height: 62px; border-radius: 15px; }
-.acard h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; }
-.acard h3 a { color: var(--ink); }
-.acard h3 a:hover { color: var(--violet); text-decoration: none; }
-.acard p { color: var(--muted); font-size: .97rem; margin: 0 0 22px; flex: 1; }
-.acard .acard-actions { display: flex; align-items: center; gap: 16px; margin: 0; flex: none; }
-.acard .mini { font-size: .9rem; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: #fff; }
-.acard .mini:hover { background: var(--ink); color: #fff; text-decoration: none; }
-.acard .plain { font-size: .9rem; }
+.panel .card .acard-actions { display: flex; align-items: center; gap: 16px; margin: 0; flex: none; }
+.panel .card .mini { font-size: .9rem; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: #fff; }
+.panel .card .mini:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.panel .card .plain { font-size: .9rem; }
 .panel[hidden] { display: none; }
 
 /* Carousel: picture first, title and text underneath (ikuTeam style) */
