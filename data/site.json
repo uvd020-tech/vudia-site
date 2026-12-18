@@ -800,6 +800,15 @@
  ],
  "blog": [
   {
+   "title": "From deal to margin: what a client really earns you, inside Jira",
+   "path": "/blog/deal-to-margin/",
+   "article": "data/articles/deal-to-margin.json",
+   "app": "CRM",
+   "date": "2026-12-18",
+   "cover": "/assets/blog/cover-8.svg",
+   "readMinutes": 6
+  },
+  {
    "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
    "url": "https://community.atlassian.com/forums/discussion/3322396",
    "app": "Cost Tracker ++ for Jira",

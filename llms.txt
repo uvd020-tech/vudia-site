@@ -35,6 +35,7 @@ Support: info@vudia.site
 
 ## Blog
 
+- [From deal to margin: what a client really earns you, inside Jira](https://vudia.site/blog/deal-to-margin/): guide on vudia.site.
 - [How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations](https://community.atlassian.com/forums/discussion/3322396): Cost Tracker ++ for Jira, article on the Atlassian Community.
 - [Story points by person and sprint: getting the numbers Jira's reports don't show](https://community.atlassian.com/forums/discussion/3322331): Sumgrid: Pivot Tables & Sums for Jira, article on the Atlassian Community.
 - [Customers in one tool, the work for them in another: how to connect the two in Jira](https://community.atlassian.com/forums/discussion/3322030): CRM, article on the Atlassian Community.

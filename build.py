@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=40">
+<link rel="stylesheet" href="/assets/style.css?v=43">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -418,6 +418,12 @@ def blog():
         return f"{months[int(m) - 1]} {int(dd)}, {y}"
     by_name = {a["name"]: a for a in SITE["apps"]}
 
+    def href(post):
+        return post.get("url") or post["path"]
+
+    def rel(post):
+        return "" if post.get("path") else ' rel="noopener"'
+
     def cover(post):
         a = by_name.get(post["app"])
         grad = a["hover"] if a else ["#4a2fe0", "#6d4aff", "#2dd4bf"]
@@ -431,12 +437,12 @@ def blog():
         short = a.get("shortName") or a["name"].split(":")[0].replace(" for Jira", "") if a else post["app"]
         cls = "post feature" if featured else "post"
         return f"""<article class="{cls}" data-app="{e(post['app'])}">
-<a class="cover-link" href="{e(post['url'])}" rel="noopener" tabindex="-1" aria-hidden="true">{cover(post)}</a>
+<a class="cover-link" href="{e(href(post))}"{rel(post)} tabindex="-1" aria-hidden="true">{cover(post)}</a>
 <div class="post-body">
 <p class="post-meta"><span class="chip">{e(short)}</span><span>{e(nice(post['date']))}</span></p>
-<h2 class="post-title"><a href="{e(post['url'])}" rel="noopener">{e(post['title'])}</a></h2>
-<p class="muted">Article on the Atlassian Community</p>
-<p><a class="mini" href="{e(post['url'])}" rel="noopener">Read more</a></p>
+<h2 class="post-title"><a href="{e(href(post))}"{rel(post)}>{e(post['title'])}</a></h2>
+<p class="muted">{"Guide on vudia.site" if post.get("path") else "Article on the Atlassian Community"}</p>
+<p><a class="mini" href="{e(href(post))}"{rel(post)}>Read more</a></p>
 </div>
 </article>"""
 
@@ -480,7 +486,7 @@ def blog():
     blocks = [
         org(),
         {"@type": "ItemList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": b["url"], "name": b["title"]} for i, b in enumerate(SITE["blog"])
+            {"@type": "ListItem", "position": i + 1, "url": b.get("url") or BASE + b["path"], "name": b["title"]} for i, b in enumerate(SITE["blog"])
         ]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": BASE + "/"},
@@ -488,6 +494,61 @@ def blog():
         ]},
     ]
     write("blog/index.html", layout(title, desc, "/blog/", body, blocks))
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def nice_date(d):
+    y, m, dd = d.split("-")
+    return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
+
+
+def articles():
+    """Build one page for every blog entry that has its own text (data/articles/*.json)."""
+    for post in SITE["blog"]:
+        if not post.get("article"):
+            continue
+        A = json.loads((ROOT / post["article"]).read_text(encoding="utf-8"))
+        toc = "".join(f'<li><a href="#{e(s["id"])}">{e(s["title"])}</a></li>' for s in A["sections"]) + '<li><a href="#faq">FAQ</a></li>'
+        sections = "\n".join(f'<h2 id="{e(s["id"])}">{e(s["title"])}</h2>\n{s["html"]}' for s in A["sections"])
+        intro = "\n".join(f"<p>{t}</p>" for t in A["intro"])
+        faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in A["faq"])
+        body = f"""<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span class="chip">Cost Tracker ++</span><span>{e(nice_date(post['date']))}</span><span>{post.get('readMinutes', 5)} min read</span></p>
+<h1 class="art-title">{e(A['title'])}</h1>
+<div class="art-layout">
+<div class="art-main">
+{intro}
+<p class="in-short"><strong>In short:</strong> {A['short']}</p>
+{sections}
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+{faq}
+</div>
+<div class="art-cta"><p>Both apps are free for up to 10 users and install from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a><a class="button secondary" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc">{toc}</ol></div>
+</aside>
+</div>
+</article>"""
+        url = BASE + post["path"]
+        blocks = [
+            org(),
+            {"@type": "BlogPosting", "headline": A["title"], "description": A["description"], "datePublished": post["date"],
+             "dateModified": post["date"], "mainEntityOfPage": url, "author": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/"},
+             "publisher": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/"}},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in A["faq"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog/"},
+                {"@type": "ListItem", "position": 3, "name": A["title"], "item": url},
+            ]},
+        ]
+        write(post["path"].strip("/") + "/index.html", layout(A["title"] + " – Vudia", A["description"], post["path"], body, blocks, og_type="article"))
 
 
 def not_found():
@@ -504,7 +565,7 @@ def robots():
 
 
 def sitemap():
-    paths = ["/", "/about/", "/blog/"] + [app_url(a) for a in SITE["apps"]]
+    paths = ["/", "/about/", "/blog/"] + [p["path"] for p in SITE["blog"] if p.get("path")] + [app_url(a) for a in SITE["apps"]]
     urls = "\n".join(
         f"  <url>\n    <loc>{BASE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for p in paths
     )
@@ -528,7 +589,10 @@ def llms():
         L.append(f"- [{a['name']} documentation]({a['docsHome']}): User guide for {a['name']}.")
     L += ["", "## Blog", ""]
     for b in SITE["blog"]:
-        L.append(f"- [{b['title']}]({b['url']}): {b['app']}, article on the Atlassian Community.")
+        if b.get("path"):
+            L.append(f"- [{b['title']}]({BASE}{b['path']}): guide on vudia.site.")
+        else:
+            L.append(f"- [{b['title']}]({b['url']}): {b['app']}, article on the Atlassian Community.")
     L += ["", "## Company", "",
           f"- [About Vudia]({BASE}/about/): Who we are, how to contact us and where to report a security issue."]
     L += ["", "## Policies", ""]
@@ -544,6 +608,7 @@ if __name__ == "__main__":
     home()
     about()
     blog()
+    articles()
     for app in SITE["apps"]:
         app_page(app)
     redirects()

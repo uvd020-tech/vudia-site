@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From deal to margin: what a client really earns you, inside Jira – Vudia</title>
+<meta name="description" content="How to see the deal amount from CRM next to the real cost of the work in Cost Tracker, so a Jira team can tell whether a client is profitable while the work is still running.">
+<link rel="canonical" href="https://vudia.site/blog/deal-to-margin/">
+<meta property="og:title" content="From deal to margin: what a client really earns you, inside Jira – Vudia">
+<meta property="og:description" content="How to see the deal amount from CRM next to the real cost of the work in Cost Tracker, so a Jira team can tell whether a client is profitable while the work is still running.">
+<meta property="og:url" content="https://vudia.site/blog/deal-to-margin/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=43">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "From deal to margin: what a client really earns you, inside Jira",
+ "description": "How to see the deal amount from CRM next to the real cost of the work in Cost Tracker, so a Jira team can tell whether a client is profitable while the work is still running.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "mainEntityOfPage": "https://vudia.site/blog/deal-to-margin/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do CRM and Cost Tracker need to be installed together?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each works on its own. This guide combines them through JQL, so to follow it you need both installed on the same Jira site."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the deal amount move into Cost Tracker automatically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You enter it once as the project's budget (fixed price) or as a fixed revenue entry."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do my team have to log time somewhere new?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Cost Tracker reads the worklogs your team already logs in Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I see margin for several clients at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Group cost projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "From deal to margin: what a client really earns you, inside Jira",
+   "item": "https://vudia.site/blog/deal-to-margin/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span class="chip">Cost Tracker ++</span><span>December 18, 2026</span><span>6 min read</span></p>
+<h1 class="art-title">From deal to margin: what a client really earns you, inside Jira</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A deal is signed for a number. The team then spends weeks on it, and the question that matters to the person running the business is simple: <strong>did we make money on this client?</strong> Most teams only find out at the end of the quarter, from a spreadsheet someone assembled by hand.</p>
+<p>If the work already lives in Jira, both halves of the answer can too. The deal amount belongs in a CRM. The cost of the work is already sitting in the worklogs your team logs. This guide shows how to put the two side by side with <a href="/apps/crm-for-jira/">CRM</a> and <a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a>, step by step.</p>
+<p class="in-short"><strong>In short:</strong> Record the deal in CRM and link the Jira work items that deliver it. Point a Cost Tracker project or cost account at the same client with JQL. Add the deal amount as revenue. Profit and margin then appear next to the cost. The two apps do not need to talk to each other: the link is a JQL search.</p>
+<h2 id="question">The question: sold for X, cost Y</h2>
+<p>Every client engagement has two numbers. What was agreed (the amount), and what the work actually cost (the people's time at their hourly rates, plus anything bought along the way). The difference, as a share of the amount, is the margin.</p><p>In many teams these two numbers live in different places. The amount is in a sales tool or a spreadsheet. The hours are in Jira. Nobody looks at them together until the work is finished, when it is too late to change scope or price.</p>
+<h2 id="where">Where each number lives</h2>
+<table><thead><tr><th>Number</th><th>Where it lives</th><th>What it needs</th></tr></thead><tbody><tr><td>Deal amount, stage, close date</td><td>CRM</td><td>A deal record, with an amount and a close date</td></tr><tr><td>Which work belongs to the client</td><td>CRM link on Jira work items</td><td>The work items linked to the deal or company</td></tr><tr><td>Hours and what they cost</td><td>Cost Tracker</td><td>Worklogs already logged in Jira, and hourly rates</td></tr><tr><td>Revenue, profit and margin</td><td>Cost Tracker</td><td>Revenue turned on for the project</td></tr></tbody></table><p>Nobody logs hours a second time: Cost Tracker reads the worklogs the team already logs in Jira.</p>
+<h2 id="crm">Step 1: record the deal and link the work</h2>
+<p>In CRM, create the company and the deal. Give the deal its amount, a close date and an owner, and move it along your pipeline stages as it progresses.</p><p>Then link the Jira work items that deliver the deal. Every linked work item gets a CRM panel, and, more importantly for this guide, it carries read-only CRM fields that you can search with JQL. For example, to find all work for one company:</p><pre><code>"CRM Deals.Company" = "Northwind Logistics"</code></pre><p>The documentation lists the searchable fields for deals (name, stage, amount, close date, company, owner), leads, contacts and companies. They follow the record as it changes.</p>
+<h2 id="cost">Step 2: point Cost Tracker at the same client</h2>
+<p>A Cost Tracker project covers a <em>scope</em>: one or more Jira spaces, a saved filter, or any JQL you write. If the client's work is spread over several spaces, the JQL above is the natural way to draw the boundary around it. A cost project then reads exactly the work items linked to that client's deal.</p><p>Cost accounts work the same way. An account is a named bucket of work defined by a search, with its own optional hourly rates, so you can bill one client at a different rate from another, or tag work as CAPEX or OPEX, without adding any field to your issues.</p><p>The cost itself is calculated from the worklogs: each one is priced by the rate that applies to it (the person's own rate first, then the account, role and project defaults), and expenses that worklogs do not capture, such as licences and contractor invoices, are added on top.</p>
+<h2 id="revenue">Step 3: bring the deal amount in as revenue</h2>
+<p>Turn on revenue tracking for the project, then choose how the project earns:</p><ul><li><strong>Fixed price:</strong> the project's budget is the contract amount and counts as revenue, whatever hours are logged. Enter the deal amount as the budget.</li><li><strong>Hourly billing:</strong> revenue accrues from logged hours at each person's billing rate.</li><li><strong>Fixed revenue entries:</strong> add revenue by hand on the Revenue tab, for example a milestone payment or a licence sold.</li></ul><p>Profit is revenue minus actual cost (labor plus expenses). Margin is profit as a share of revenue. Both are shown next to the cost figures, with no separate reconciliation step.</p><p>The deal amount is entered into Cost Tracker by hand: the two apps do not copy values to each other. That is a small, one-time step per deal.</p>
+<h2 id="example">A worked example</h2>
+<p>The numbers below are made up to show the arithmetic.</p><table><thead><tr><th></th><th>Amount</th></tr></thead><tbody><tr><td>Deal amount in CRM (entered as revenue)</td><td>36,900</td></tr><tr><td>Labor cost from worklogs</td><td>18,200</td></tr><tr><td>Expenses (a licence and a contractor)</td><td>2,400</td></tr><tr><td>Actual cost</td><td>20,600</td></tr><tr><td>Profit</td><td>16,300</td></tr><tr><td>Margin</td><td>44%</td></tr></tbody></table><p>Check it again halfway through the work. If the team has already used most of the planned hours and the milestones are still ahead, you see it while there is time to talk to the client about scope.</p>
+<h2 id="limits">What to keep in mind</h2>
+<ul><li>Cost Tracker reads up to 500 work items per cost project. If a client has more, split the project by space or by period.</li><li>Each cost project has one currency, and a portfolio or report adds money only across projects that share it.</li><li>You can create up to 20 cost accounts, because each one costs an extra Jira search every time a project is calculated.</li><li>CRM is designed for up to 5,000 records per section.</li><li>The CRM fields on a work item exist only for work items linked to a record. Unlinked work is not found by these searches.</li></ul>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Do CRM and Cost Tracker need to be installed together?</summary><p>Each works on its own. This guide combines them through JQL, so to follow it you need both installed on the same Jira site.</p></details>
+<details class="qa"><summary>Does the deal amount move into Cost Tracker automatically?</summary><p>No. You enter it once as the project&#x27;s budget (fixed price) or as a fixed revenue entry.</p></details>
+<details class="qa"><summary>Do my team have to log time somewhere new?</summary><p>No. Cost Tracker reads the worklogs your team already logs in Jira.</p></details>
+<details class="qa"><summary>Can I see margin for several clients at once?</summary><p>Yes. Group cost projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX.</p></details>
+</div>
+<div class="art-cta"><p>Both apps are free for up to 10 users and install from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a><a class="button secondary" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#question">The question: sold for X, cost Y</a></li><li><a href="#where">Where each number lives</a></li><li><a href="#crm">Step 1: record the deal and link the work</a></li><li><a href="#cost">Step 2: point Cost Tracker at the same client</a></li><li><a href="#revenue">Step 3: bring the deal amount in as revenue</a></li><li><a href="#example">A worked example</a></li><li><a href="#limits">What to keep in mind</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>
