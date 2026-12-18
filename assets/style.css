@@ -304,3 +304,7 @@ h2.big.center { text-align: center; margin: 56px auto 0; max-width: none; color:
 .slide figcaption { padding: 22px 4px 8px; }
 .slide h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 10px; }
 .slide p { font-size: 1.05rem; max-width: 34em; }
+
+/* Slide picture: real app screenshot centered in a soft frame */
+.slide .frame { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, #efeafd, #e7f3f6 60%, #fbf1e1); }
+.slide .frame img { position: absolute; inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: contain; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 22px rgba(40, 20, 120, .22)); }
