@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=44">
+<link rel="stylesheet" href="/assets/style.css?v=45">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -504,6 +504,21 @@ def nice_date(d):
     return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
 
 
+def related(post):
+    """'Discover more' block: three other own articles, same app first, newest first."""
+    own = [p for p in SITE["blog"] if p.get("article") and p["path"] != post["path"]]
+    same = [p for p in own if p["app"] == post["app"]]
+    rest = [p for p in own if p["app"] != post["app"]]
+    picks = (same + rest)[:3]
+    cards = []
+    for p in picks:
+        d = json.loads((ROOT / p["article"]).read_text(encoding="utf-8"))["description"]
+        cards.append(f"""<a class="rel-card" href="{e(p['path'])}">
+<span class="rel-cover"><img src="{e(p['cover'])}" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">{e(p['title'])}</span><span class="rel-text">{e(d)}</span><span class="rel-date">{e(nice_date(p['date']))}</span></span></a>""")
+    return f'<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid">{"".join(cards)}</div></div></section>'
+
+
 def articles():
     """Build one page for every blog entry that has its own text (data/articles/*.json)."""
     for post in SITE["blog"]:
@@ -536,7 +551,8 @@ def articles():
 <div class="side-card"><h3>Table of contents</h3><ol class="toc">{toc}</ol></div>
 </aside>
 </div>
-</article>"""
+</article>
+{related(post)}"""
         url = BASE + post["path"]
         blocks = [
             org(),
