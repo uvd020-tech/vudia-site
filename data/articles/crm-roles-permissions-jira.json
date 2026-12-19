@@ -1,0 +1,59 @@
+{
+ "title": "Who sees deal amounts? Roles and permissions in CRM for Jira",
+ "description": "How roles work in CRM for Jira: Administrator, User and Viewer, custom roles per section, what each permission covers, and how CRM fields on work items affect visibility.",
+ "intro": [
+  "A CRM holds the numbers that not everybody should see: deal amounts, customer contacts, who owns which account. When the CRM lives in Jira, it helps to know exactly where Jira's permissions end and the app's roles begin.",
+  "This guide covers the roles in <a href=\"/apps/crm-for-jira/\">CRM for Jira</a>, how to build your own, and one place where visibility works differently."
+ ],
+ "short": "Every person has one role. Three are built in: Administrator, User and Viewer. Create custom roles with View, Create, Edit and Delete per section, and on or off for the dashboard, activity feed and settings. The role is checked on the server for every action. CRM fields on linked work items follow Jira's visibility, not CRM roles.",
+ "sections": [
+  {
+   "id": "builtin",
+   "title": "The three built-in roles",
+   "html": "<table><thead><tr><th>Role</th><th>What it allows</th></tr></thead><tbody><tr><td>Administrator</td><td>Everything: every section, every setting, roles, sample data and Delete all data. It cannot be changed.</td></tr><tr><td>User</td><td>View, create and edit leads, deals, contacts, companies, products and tasks; delete tasks; Dashboard, Reports and the activity feed. No deleting other records and no settings.</td></tr><tr><td>Viewer</td><td>Sees every section, the Dashboard, Reports and the activity feed, and changes nothing.</td></tr></tbody></table><p>Jira administrators are always Administrators, so the site's own admins cannot be locked out. Everyone else has the default role, User unless changed, until given another.</p>"
+  },
+  {
+   "id": "custom",
+   "title": "Build a custom role",
+   "html": "<p>In <strong>Settings → Users and roles</strong> press <strong>Create role</strong>. For Leads, Deals, Contacts, Companies, Products and Tasks tick View, Create, Edit and Delete. Create, Edit or Delete always comes with View, and a section without View disappears from the menu. Dashboard and reports and Activity feed are on or off. Settings has four switches: General settings, Deal stages, Custom fields, and Users and roles.</p><p>Two details: the dashboard and reports gather records from every section, so a role that has them sees record names there even from sections it cannot open. And a role with Users and roles can change who can do what, its own role included.</p>"
+  },
+  {
+   "id": "grants",
+   "title": "What each grant covers",
+   "html": "<table><thead><tr><th>Grant</th><th>Covers</th></tr></thead><tbody><tr><td>View</td><td>The section in the menu, its records everywhere they appear, the panel on work items, export to CSV</td></tr><tr><td>Create</td><td>New records, Clone, CSV import. Converting a lead needs Create on deals, and on companies and contacts when it makes new ones</td></tr><tr><td>Edit</td><td>Changing fields, stage or status, notes, products on a deal or lead, linking work items, bulk edit</td></tr><tr><td>Delete</td><td>Deleting records, one or many. Merging needs Edit and Delete</td></tr></tbody></table><p>The app checks the role on its server for every action, so what a role does not allow is refused even outside the app's screens.</p>"
+  },
+  {
+   "id": "owner",
+   "title": "Owner is a label, not a lock",
+   "html": "<p>Owner and assignee say who is responsible. They do not limit who can edit a record; the role does.</p>"
+  },
+  {
+   "id": "fields",
+   "title": "The exception: CRM fields on work items",
+   "html": "<p>A work item linked to CRM records carries read-only CRM fields, such as the deal's name, stage, amount, close date, company and owner. Jira shows these fields to everyone who can see the work item, and they can be found with JQL. CRM roles do not apply to them, because Jira keeps one value of a field for everyone.</p><p>If a work item is visible to people who should not see deal amounts, do not link deals to it, or keep it in a project they cannot browse. The CRM panel on a work item does follow roles: it lists only the record types the viewer's role can see.</p>"
+  },
+  {
+   "id": "jira",
+   "title": "What the app asks of Jira",
+   "html": "<p>Installing the app asks a Jira administrator to approve five permissions: the app's own storage, reading work items, writing its own read-only CRM fields on linked work items, reading user names, and reporting personal data. The app never transitions or comments on a work item. Jira lookups are made as the signed-in user, so it sees only what that person can see.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Who can open the app at all?",
+   "a": "Jira controls that: the Apps menu entry is available to people who can use Jira on the site."
+  },
+  {
+   "q": "Can I give a role access to reports but not to deals?",
+   "a": "Yes, but the dashboard and reports show record names from every section, so that role would see names of records in sections it cannot open."
+  },
+  {
+   "q": "What role do Automation rules use?",
+   "a": "Automation steps run with the role of the person on the rule's connection."
+  },
+  {
+   "q": "Can I duplicate a role?",
+   "a": "Yes. Use the icons on a role's row to edit, duplicate or delete it."
+  }
+ ]
+}

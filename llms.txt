@@ -35,6 +35,8 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Who sees deal amounts? Roles and permissions in CRM for Jira](https://vudia.site/blog/crm-roles-permissions-jira/): guide on vudia.site.
+- [Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history](https://vudia.site/blog/hourly-rates-history-jira/): guide on vudia.site.
 - [Move your customers into Jira: importing contacts, companies and deals from a spreadsheet](https://vudia.site/blog/import-contacts-deals-csv-jira/): guide on vudia.site.
 - [See an overspend before the end date: budget milestones in Jira](https://vudia.site/blog/budget-milestones-jira/): guide on vudia.site.
 - [Story points or hours? Choosing a deck and an estimation field for planning poker in Jira](https://vudia.site/blog/planning-poker-decks-and-fields/): guide on vudia.site.

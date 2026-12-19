@@ -800,6 +800,44 @@
   ],
   "blog": [
     {
+      "title": "Who sees deal amounts? Roles and permissions in CRM for Jira",
+      "path": "/blog/crm-roles-permissions-jira/",
+      "article": "data/articles/crm-roles-permissions-jira.json",
+      "app": "CRM",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-20.svg",
+      "readMinutes": 5,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM for Jira",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
+      "path": "/blog/hourly-rates-history-jira/",
+      "article": "data/articles/hourly-rates-history-jira.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-19",
+      "cover": "/assets/blog/cover-19.svg",
+      "readMinutes": 5,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Move your customers into Jira: importing contacts, companies and deals from a spreadsheet",
       "path": "/blog/import-contacts-deals-csv-jira/",
       "article": "data/articles/import-contacts-deals-csv-jira.json",

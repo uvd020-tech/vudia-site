@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history – Vudia</title>
+<meta name="description" content="How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.">
+<link rel="canonical" href="https://vudia.site/blog/hourly-rates-history-jira/">
+<meta property="og:title" content="Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history – Vudia">
+<meta property="og:description" content="How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.">
+<meta property="og:url" content="https://vudia.site/blog/hourly-rates-history-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
+ "description": "How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "mainEntityOfPage": "https://vudia.site/blog/hourly-rates-history-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does a time-based project use rates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A time-based project has no rates: the Team tab shows hours only. Roles still work and feed the Top roles breakdown."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a person show a mixed rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An account's rate covered only some of their worklogs. For a person with more than one rate the table shows the average, which is cost divided by hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is a person's cost 0?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hours are counted at 0 only when no rate applies yet; a banner says how many hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I add people who have not logged time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, by searching Jira users. Only existing users of your Jira site can be found."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
+   "item": "https://vudia.site/blog/hourly-rates-history-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 19, 2026</span><span>5 min read</span></p>
+<h1 class="art-title">Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>The moment you put money on worklogs, one question decides whether anyone trusts the numbers: which rate was used for this hour? A single flat rate is rarely true, and changing it later should not silently change last quarter's cost.</p>
+<p>This guide explains how <a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> picks a rate for every worklog and how to raise a rate from a date.</p>
+<p class="in-short"><strong>In short:</strong> Every worklog is priced individually, using the first rate found in this order: the person's own rate, the cost account's rate, the role's rate, the project default. Give a rate an Effective from date and earlier hours keep their old price.</p>
+<h2 id="order">How a rate is chosen</h2>
+<p>For each worklog the app takes the first rate it finds, in this order, and stops:</p><table><thead><tr><th>Priority</th><th>Source</th><th>Where you set it</th></tr></thead><tbody><tr><td>1 (highest)</td><td>The person's own rate</td><td>Team tab, row menu</td></tr><tr><td>2</td><td>The rate of the cost account the issue belongs to</td><td>Accounts (site administrators)</td></tr><tr><td>3</td><td>The rate of the person's role</td><td>Team tab, Roles card</td></tr><tr><td>4 (fallback)</td><td>The project's default hourly rate</td><td>Settings → Rates and revenue</td></tr></tbody></table><p>A cost account's rate depends on the issue, not the person, so one person can be priced differently on different issues in the same period.</p>
+<h2 id="example">An example</h2>
+<p>Anna's own rate is 50. Ben has no own rate and the role Developer (40). Carol has nothing. The account "Capitalised work" is 60 and the project default is 30.</p><table><thead><tr><th>Worklog</th><th>Rate used</th><th>Cost</th></tr></thead><tbody><tr><td>Anna, 10 h, any issue</td><td>50, her own rate</td><td>500</td></tr><tr><td>Ben, 5 h, issue in the account</td><td>60, the account's</td><td>300</td></tr><tr><td>Ben, 5 h, ordinary issue</td><td>40, his role</td><td>200</td></tr><tr><td>Carol, 4 h 30</td><td>30, project default</td><td>135</td></tr></tbody></table>
+<h2 id="empty">Empty is not zero</h2>
+<p>Leaving a rate empty means not set here, use the next one. Entering 0 means this work is free, such as unpaid or internal work, and is respected as a real rate. Clearing a rate you entered earlier removes it completely and returns the person to the next level.</p>
+<h2 id="roles">Roles keep it manageable</h2>
+<p>A role is a named group with a shared cost and billing rate, for example Developer or Designer. Roles belong to one cost project. A site administrator can keep a library of common roles under Setup → Roles for quick picking. Deleting a role does not remove its people; they fall to the next level.</p>
+<h2 id="dates">Change a rate from a date</h2>
+<p>Every rate can have a start date. Each worklog is priced by the rate in force on the day it was logged. To raise the Developer rate from 40 to 45 on 1 August, set 45 with <strong>Effective from = 1 Aug</strong>. July's hours stay at 40, August's cost 45. Without the date, July would be repriced too, and the window says that a rate without a date applies to all hours and replaces the history.</p><p>The same window opens from the person's row menu, the role's rate, the project default (Settings → Rates and revenue → Edit rates and history) and the cost account's form.</p>
+<h2 id="billing">Cost rate and billing rate</h2>
+<p>Each person, role and account can carry two rates: a cost rate (what the person costs the business) and a billing rate (what the client is charged). They are resolved independently with the same order. Billing rates matter only when hourly revenue is on; on a fixed-price project they are hidden.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Does a time-based project use rates?</summary><p>No. A time-based project has no rates: the Team tab shows hours only. Roles still work and feed the Top roles breakdown.</p></details>
+<details class="qa"><summary>Why does a person show a mixed rate?</summary><p>An account&#x27;s rate covered only some of their worklogs. For a person with more than one rate the table shows the average, which is cost divided by hours.</p></details>
+<details class="qa"><summary>Why is a person&#x27;s cost 0?</summary><p>Hours are counted at 0 only when no rate applies yet; a banner says how many hours.</p></details>
+<details class="qa"><summary>Can I add people who have not logged time?</summary><p>Yes, by searching Jira users. Only existing users of your Jira site can be found.</p></details>
+</div>
+<div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#order">How a rate is chosen</a></li><li><a href="#example">An example</a></li><li><a href="#empty">Empty is not zero</a></li><li><a href="#roles">Roles keep it manageable</a></li><li><a href="#dates">Change a rate from a date</a></li><li><a href="#billing">Cost rate and billing rate</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>
