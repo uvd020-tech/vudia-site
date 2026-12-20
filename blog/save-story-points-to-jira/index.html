@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning poker estimate won&#x27;t save to Jira? Fixing the Story Points field – Vudia</title>
+<meta name="description" content="Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.">
+<link rel="canonical" href="https://vudia.site/blog/save-story-points-to-jira/">
+<meta property="og:title" content="Planning poker estimate won&#x27;t save to Jira? Fixing the Story Points field – Vudia">
+<meta property="og:description" content="Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.">
+<meta property="og:url" content="https://vudia.site/blog/save-story-points-to-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=46">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Planning poker estimate won't save to Jira? Fixing the Story Points field",
+ "description": "Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "mainEntityOfPage": "https://vudia.site/blog/save-story-points-to-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the app need its own admin settings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Planning poker+ has no admin screen. It needs a Jira field it is allowed to write to, and participants with the right Jira permissions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Whose name appears in the work item's history?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The facilitator's. The app writes the estimate with the facilitator's own Jira permissions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did the coffee card save nothing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "∞ and ☕ are not numbers, so the value is kept in the game only and nothing is written to Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it save without Story Points on the edit screen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if the work item's board has Story Points set as its estimation statistic: the app then writes through the board."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Planning poker estimate won't save to Jira? Fixing the Story Points field",
+   "item": "https://vudia.site/blog/save-story-points-to-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Planning poker+</span><span>December 21, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">Planning poker estimate won&#x27;t save to Jira? Fixing the Story Points field</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>The team agreed on a 5, the facilitator pressed save, and Jira refused. It is almost never the poker app: Jira only lets a value into a field that the work item's screen shows and the user may edit.</p>
+<p><a href="/apps/poker-for-jira/">Planning poker+</a> writes the final estimate straight into Jira and tells you why when it can't. This guide walks through each cause and its fix.</p>
+<p class="in-short"><strong>In short:</strong> Planning poker+ writes the estimate as the facilitator, into Story Points or the original estimate. If Jira refuses, add Story Points to the edit screen (company-managed), turn on Estimation with story points (team-managed), set the board's estimation to Story Points, and check that the facilitator has Edit issues.</p>
+<h2 id="how">How the estimate gets into Jira</h2>
+<p>After the reveal, the facilitator picks the final estimate and saves it. The app writes it <strong>as the facilitator</strong>, with their own Jira permissions, into the field chosen for the game:</p><table><thead><tr><th>Estimation field of the game</th><th>Jira target</th></tr></thead><tbody><tr><td>Story point estimate</td><td>The Story Points field: one named <em>Story Points</em> or <em>Story point estimate</em> on your site</td></tr><tr><td>Original estimate</td><td>The original estimate of the work item's time tracking, in hours</td></tr></tbody></table><p>On success the room confirms with <strong>✓ Estimate saved</strong> and says what was written, for example <em>wrote 3h to Jira (M → 3h)</em>. If Jira refuses, the room shows the reason instead.</p>
+<h2 id="fallback">The second attempt through the board</h2>
+<p>If the direct write fails because the field is not on the work item's edit screen, the app tries once more for Story Points: it writes through the board the work item belongs to, into the estimation field set on that board. Only when both attempts fail does it report an error.</p><p>So the quickest fix is often on the board: open <strong>Board settings → Estimation</strong> and set <strong>Estimation Statistic</strong> to <strong>Story Points</strong>.</p>
+<h2 id="company">Company-managed projects</h2>
+<p>The Story Points field exists on the site but must be on the screen used by the work item type you estimate.</p><ol><li>Go to <strong>Project settings → Screens</strong>. A site admin can do the same from <strong>Jira settings → Issues → Screens</strong>.</li><li>Open the screen scheme and find the screen used by the work item type, usually the Edit screen of Story, Task or Bug.</li><li>Add the <strong>Story Points</strong> field with the Select Field search box.</li><li>With the new issue layout, open <strong>Issue layout</strong> and make sure Story Points is in a visible section, not under <em>Hidden when empty</em>.</li><li>Return to the game and press <strong>Save estimate</strong> again.</li></ol>
+<h2 id="team">Team-managed projects</h2>
+<p>Team-managed projects use the <strong>Story point estimate</strong> field, and it appears only when estimation is on.</p><ol><li>Go to <strong>Project settings → Features</strong>.</li><li>Turn on <strong>Estimation</strong>.</li><li>Under Estimation, select <strong>Story points</strong> as the unit.</li><li>Return to the game and save again.</li></ol>
+<h2 id="time">Estimating in hours</h2>
+<p>Original estimate is part of Jira's time tracking. A site admin turns it on in <strong>Jira settings → Issues → Issue features → Time tracking</strong>. In a company-managed project, add the <strong>Time tracking</strong> field to the edit screen as above; in a team-managed project, turn on Estimation and choose <strong>Time</strong> as the unit.</p><p>Values are written in hours, for example <code>5h</code>. Cards from the Time estimates deck are written as they are, such as <code>2d</code> or <code>1w</code>. Which deck and field suit your team is covered in <a href="/blog/planning-poker-decks-and-fields/">story points or hours</a>.</p>
+<h2 id="permissions">Permissions</h2>
+<table><thead><tr><th>Permission</th><th>Who needs it</th><th>Without it</th></tr></thead><tbody><tr><td>Browse projects</td><td>Everyone in the game</td><td>They join the game but see nothing to estimate</td></tr><tr><td>Edit issues</td><td>The facilitator</td><td>Jira rejects the write and the app shows the error</td></tr></tbody></table><p>If ∞ or ☕ is the final estimate, nothing is written to Jira on purpose: the value is kept in the game and its report only.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Does the app need its own admin settings?</summary><p>No. Planning poker+ has no admin screen. It needs a Jira field it is allowed to write to, and participants with the right Jira permissions.</p></details>
+<details class="qa"><summary>Whose name appears in the work item&#x27;s history?</summary><p>The facilitator&#x27;s. The app writes the estimate with the facilitator&#x27;s own Jira permissions.</p></details>
+<details class="qa"><summary>Why did the coffee card save nothing?</summary><p>∞ and ☕ are not numbers, so the value is kept in the game only and nothing is written to Jira.</p></details>
+<details class="qa"><summary>Can it save without Story Points on the edit screen?</summary><p>Yes, if the work item&#x27;s board has Story Points set as its estimation statistic: the app then writes through the board.</p></details>
+</div>
+<div class="art-cta"><p>Planning poker+ installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/poker-for-jira/">Explore Planning poker+</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#how">How the estimate gets into Jira</a></li><li><a href="#fallback">The second attempt through the board</a></li><li><a href="#company">Company-managed projects</a></li><li><a href="#team">Team-managed projects</a></li><li><a href="#time">Estimating in hours</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/planning-poker-decks-and-fields/">
+<span class="rel-cover"><img src="/assets/blog/cover-16.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Story points or hours? Choosing a deck and an estimation field for planning poker in Jira</span><span class="rel-text">How to choose a card deck and an estimation field in Planning poker+: Fibonacci, T-shirt or time cards, where each estimate is written in Jira, and how to fix write errors.</span><span class="rel-date">December 19, 2026</span></span></a><a class="rel-card" href="/blog/live-or-async-planning-poker/">
+<span class="rel-cover"><img src="/assets/blog/cover-14.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Live or async planning poker: which one fits your team?</span><span class="rel-text">Live and async planning poker in Jira compared: what each mode does in Planning poker+, when to choose which, and how both end with a saved estimate.</span><span class="rel-date">December 19, 2026</span></span></a><a class="rel-card" href="/blog/async-planning-poker/">
+<span class="rel-cover"><img src="/assets/blog/cover-11.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Estimate a backlog without a meeting: async planning poker in Jira</span><span class="rel-text">How to run planning poker asynchronously in Jira: vote by a deadline, keep votes hidden, then review split estimates together and save the results to Story Points.</span><span class="rel-date">December 18, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

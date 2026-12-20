@@ -35,6 +35,10 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Where does work wait? Lead time, cycle time and time in status in Jira](https://vudia.site/blog/cycle-time-time-in-status-jira/): guide on vudia.site.
+- [Licences, travel, hosting: adding non-labor costs to a Jira project](https://vudia.site/blog/project-expenses-jira/): guide on vudia.site.
+- [Planning poker estimate won't save to Jira? Fixing the Story Points field](https://vudia.site/blog/save-story-points-to-jira/): guide on vudia.site.
+- [When the work is done, the deal moves: Jira Automation and JQL with CRM data](https://vudia.site/blog/crm-jira-automation-jql/): guide on vudia.site.
 - [Who sees deal amounts? Roles and permissions in CRM for Jira](https://vudia.site/blog/crm-roles-permissions-jira/): guide on vudia.site.
 - [Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history](https://vudia.site/blog/hourly-rates-history-jira/): guide on vudia.site.
 - [Move your customers into Jira: importing contacts, companies and deals from a spreadsheet](https://vudia.site/blog/import-contacts-deals-csv-jira/): guide on vudia.site.

@@ -1,0 +1,54 @@
+{
+  "title": "When the work is done, the deal moves: Jira Automation and JQL with CRM data",
+  "description": "How to connect sales and delivery in Jira with CRM for Jira: link deals to work items, move deals from Jira Automation rules, and find work by deal stage or owner with JQL.",
+  "intro": [
+    "Sales closes the deal, delivery does the work, and somebody has to tell the CRM when the work is finished. Usually nobody does, and the pipeline drifts away from reality.",
+    "<a href=\"/apps/crm-for-jira/\">CRM for Jira</a> keeps both sides in one place. Linked records let Jira Automation move a deal when its work is done, and JQL find the work behind any deal."
+  ],
+  "short": "Link deals, contacts, companies and leads to Jira work items. Jira Automation then gets four CRM actions: move deals, create a lead, add a note and create a task. Linked work items carry four read-only fields, CRM Deals, Leads, Contacts and Companies, that JQL, filters and boards can use.",
+  "sections": [
+    {
+      "id": "link",
+      "title": "Link records to work items",
+      "html": "<p>Every lead, contact, company and deal card has a <strong>Jira work items</strong> block. Press <strong>Link work item</strong>, type a key such as <code>WEB-42</code> or words from the summary, and click the work item. <strong>+ Create work item</strong> creates a new one in Jira and links it in one step.</p><ul><li>A record can be linked to any number of work items, and a work item to any number of records.</li><li>When a work item moves to another project, its links follow it to the new key.</li><li>Every work item has a <strong>CRM</strong> panel in its details sidebar with its linked deals, contacts, companies and leads, so the delivery team sees the deal's stage and amount without leaving Jira.</li></ul>"
+    },
+    {
+      "id": "actions",
+      "title": "Four actions for Jira Automation",
+      "html": "<p>Search for <strong>CRM</strong> when adding an action to a rule:</p><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody><tr><td>Move deals in CRM</td><td>Moves the open deals linked to the work item to a stage. Won and lost deals stay as they are; a work item with no deals is skipped without an error.</td></tr><tr><td>Create lead in CRM</td><td>Creates a lead, linked to the work item if you keep <code>{{issue.key}}</code>.</td></tr><tr><td>Add note in CRM</td><td>Adds a note to every linked record of the type you choose.</td></tr><tr><td>Create task in CRM</td><td>Creates a task on the work item's linked record, taking a deal first, then a contact, company or lead.</td></tr></tbody></table><p>Text fields accept smart values such as <code>{{issue.summary}}</code>.</p>"
+    },
+    {
+      "id": "rule",
+      "title": "A rule to start with",
+      "html": "<p><strong>When a work item moves to Done, move its deals to Won.</strong> The deal closes when the work is delivered, not when someone remembers to update it.</p><p>Two more ideas from the same actions: when a work item is created from a customer request, create a lead linked to it; when a work item is resolved, add a note to its linked company so account managers see what was delivered.</p><p>The first time you add a CRM step, Jira asks you to connect Automation to the app. Rule runs then act as the person on that connection, and the record's history shows their name. If a step fails, the rule stops and the reason is in the rule's audit log.</p><p>One limit: a rule can't start from a change in the CRM, because Jira doesn't let apps add their own triggers.</p>"
+    },
+    {
+      "id": "jql",
+      "title": "Find work by CRM data",
+      "html": "<p>Every work item linked to a CRM record carries four read-only fields. They follow the record as it changes, and work in JQL, filters, boards and list columns.</p><table><thead><tr><th>Field</th><th>You can search by</th></tr></thead><tbody><tr><td>CRM Deals</td><td>Name, Stage, Amount, CloseDate, Company, Owner</td></tr><tr><td>CRM Leads</td><td>Name, Status, Rating, Source, Company, Assignee</td></tr><tr><td>CRM Contacts</td><td>Name, Title, Company, Owner</td></tr><tr><td>CRM Companies</td><td>Name, Industry, Country, Owner</td></tr></tbody></table><p>Examples:</p><pre>\"CRM Deals.Stage\" = \"Negotiation\"\n\"CRM Deals.Owner\" = currentUser()\n\"CRM Leads.Status\" = \"Qualified\" AND status != Done\n\"CRM Deals\" is not EMPTY</pre><p>Save the second one as a filter and build a board on it: an account manager gets a board of all the work for their own deals.</p>"
+    },
+    {
+      "id": "followups",
+      "title": "Follow-ups on the dashboard",
+      "html": "<p>The <strong>My CRM follow-ups</strong> gadget lists your open CRM tasks and the next steps of your deals that are overdue, due today or due in the next 7 days. Put it next to your Jira work on the same dashboard; each person sees their own.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a rule start when a deal changes stage?",
+      "a": "No. Jira doesn't let apps add their own triggers, so rules start from Jira events and act on the CRM."
+    },
+    {
+      "q": "What happens to won or lost deals in a Move deals rule?",
+      "a": "They stay as they are. Only open deals linked to the work item move."
+    },
+    {
+      "q": "Who can read the CRM fields on a work item?",
+      "a": "Anyone who can see the work item, which is why the fields hold no email addresses or phone numbers."
+    },
+    {
+      "q": "Do links survive moving a work item to another project?",
+      "a": "Yes. Links follow the work item to its new key within a few minutes, and the change is recorded on the record's timeline."
+    }
+  ]
+}

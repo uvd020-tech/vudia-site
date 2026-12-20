@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licences, travel, hosting: adding non-labor costs to a Jira project – Vudia</title>
+<meta name="description" content="How to add expenses to a Jira project&#x27;s cost with Cost Tracker: one-off and recurring expenses, categories and accounts, and how they feed actual cost and the forecast.">
+<link rel="canonical" href="https://vudia.site/blog/project-expenses-jira/">
+<meta property="og:title" content="Licences, travel, hosting: adding non-labor costs to a Jira project – Vudia">
+<meta property="og:description" content="How to add expenses to a Jira project&#x27;s cost with Cost Tracker: one-off and recurring expenses, categories and accounts, and how they feed actual cost and the forecast.">
+<meta property="og:url" content="https://vudia.site/blog/project-expenses-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="stylesheet" href="/assets/style.css?v=46">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Licences, travel, hosting: adding non-labor costs to a Jira project",
+ "description": "How to add expenses to a Jira project's cost with Cost Tracker: one-off and recurring expenses, categories and accounts, and how they feed actual cost and the forecast.",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "mainEntityOfPage": "https://vudia.site/blog/project-expenses-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do expenses count on a time-based project?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A time-based project counts cost in hours, so expenses are not part of it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can an expense repeat without an end?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It must stop somewhere: at the project's end date, on a date you choose or after a number of occurrences."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I split expenses into CAPEX and OPEX?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Book each expense to a cost account; the Accounts card splits cost by account category."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get the list out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use Export to XLSX on the Expenses tab."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Licences, travel, hosting: adding non-labor costs to a Jira project",
+   "item": "https://vudia.site/blog/project-expenses-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 21, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">Licences, travel, hosting: adding non-labor costs to a Jira project</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Worklogs tell you what the team's time cost. They say nothing about the design-tool licence, the contractor's invoice or the monthly hosting bill, and on many projects those are a real share of the money.</p>
+<p><a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> adds such costs to the labor it calculates from worklogs. This guide shows how to record them, how to handle costs that repeat, and where they show up.</p>
+<p class="in-short"><strong>In short:</strong> Open the project's Expenses tab and add each cost with a summary, an amount and a date. Mark repeating costs as recurring. Expenses are added to labor cost to give the project's actual cost, and recurring ones that are still to come feed the forecast against the budget.</p>
+<h2 id="what">What counts as an expense</h2>
+<p>Anything the worklogs do not capture: software licences, travel, hardware, contractor invoices. Expenses are added to labor cost to give the project's <strong>actual cost</strong>.</p><p>On a time-based project, where cost is counted in hours, expenses are not part of cost.</p>
+<h2 id="add">Add an expense</h2>
+<ol><li>Open the project's <strong>Expenses</strong> tab and choose to add an expense.</li><li>Fill in <strong>Summary</strong>, <strong>Amount</strong> (greater than 0) and <strong>Date</strong>. A free-text <strong>Category</strong>, such as <em>Infrastructure</em>, is optional.</li><li>If cost accounts exist, you can book the expense to an <strong>Account</strong>.</li><li>Save. The expense counts toward actual cost at once.</li></ol><p>The Add button stays disabled until summary, amount and date are filled in.</p>
+<h2 id="recurring">Costs that repeat</h2>
+<p>Turn on <strong>Recurring</strong> for a cost such as a monthly hosting fee. Choose how often it repeats (every N months) and when it stops:</p><ul><li>at the project's end date,</li><li>on a specific date, or</li><li>after a number of occurrences.</li></ul><p>If it should stop at the project's end date and the project has none, the tab says it needs one.</p>
+<h2 id="read">Read the Expenses tab</h2>
+<table><thead><tr><th>Figure</th><th>Meaning</th></tr></thead><tbody><tr><td>Actual expenses</td><td>Recorded so far</td></tr><tr><td>Remaining expenses</td><td>Recurring expenses still to come, until they end</td></tr><tr><td>Projected expenses</td><td>Actual plus remaining</td></tr></tbody></table><p>Example: a website redesign has a design-tool licence of 200, paid once, and hosting at 50 per month. After the first month's hosting, actual expenses are 250. With a labor cost of 1,120 from worklogs, the project's actual cost is 1,370.</p>
+<h2 id="overview">Where expenses show up</h2>
+<ul><li><strong>Actual cost</strong> on the Overview includes them, so the cost bar against the budget is the full picture.</li><li>The <strong>monthly cost chart</strong> shows labor and expenses per month, so you can tell which one caused a jump.</li><li>The <strong>Accounts</strong> card splits cost by account category, such as CAPEX and OPEX.</li><li>With a budget set, a <strong>forecast</strong> line adds the recurring expenses still to come to the actual cost and shows by how much that would exceed the budget.</li></ul><p>The forecast is a projection from the expenses you entered, not a prediction from worklog trends. For planned spend over time, see <a href="/blog/budget-milestones-jira/">budget milestones in Jira</a>.</p>
+<h2 id="maintain">Keep the list tidy</h2>
+<p>Editors and the project owner can edit an expense; deleting asks for confirmation. Expenses booked to a cost account that is later deleted are shown as <em>No account</em>. <strong>Export to XLSX</strong> downloads the list, for example for the finance team at month end.</p>
+<h2 id="faq">FAQ</h2>
+<div class="qas">
+<details class="qa"><summary>Do expenses count on a time-based project?</summary><p>No. A time-based project counts cost in hours, so expenses are not part of it.</p></details>
+<details class="qa"><summary>Can an expense repeat without an end?</summary><p>It must stop somewhere: at the project&#x27;s end date, on a date you choose or after a number of occurrences.</p></details>
+<details class="qa"><summary>Can I split expenses into CAPEX and OPEX?</summary><p>Yes. Book each expense to a cost account; the Accounts card splits cost by account category.</p></details>
+<details class="qa"><summary>How do I get the list out?</summary><p>Use Export to XLSX on the Expenses tab.</p></details>
+</div>
+<div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#what">What counts as an expense</a></li><li><a href="#add">Add an expense</a></li><li><a href="#recurring">Costs that repeat</a></li><li><a href="#read">Read the Expenses tab</a></li><li><a href="#overview">Where expenses show up</a></li><li><a href="#maintain">Keep the list tidy</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/hourly-rates-history-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-19.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history</span><span class="rel-text">How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.</span><span class="rel-date">December 19, 2026</span></span></a><a class="rel-card" href="/blog/budget-milestones-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-17.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">See an overspend before the end date: budget milestones in Jira</span><span class="rel-text">How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.</span><span class="rel-date">December 19, 2026</span></span></a><a class="rel-card" href="/blog/prepaid-hours-retainer/">
+<span class="rel-cover"><img src="/assets/blog/cover-9.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Retainers in Jira: how to know when a client&#x27;s prepaid hours run out</span><span class="rel-text">How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.</span><span class="rel-date">December 18, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<span>&copy; Vudia &middot; <a href="mailto:info@vudia.site">info@vudia.site</a></span>
+<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></span>
+</div></footer>
+</body>
+</html>

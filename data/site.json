@@ -800,6 +800,82 @@
   ],
   "blog": [
     {
+      "title": "Where does work wait? Lead time, cycle time and time in status in Jira",
+      "path": "/blog/cycle-time-time-in-status-jira/",
+      "article": "data/articles/cycle-time-time-in-status-jira.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-21",
+      "cover": "/assets/blog/cover-21.svg",
+      "readMinutes": 4,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "Licences, travel, hosting: adding non-labor costs to a Jira project",
+      "path": "/blog/project-expenses-jira/",
+      "article": "data/articles/project-expenses-jira.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-21",
+      "cover": "/assets/blog/cover-22.svg",
+      "readMinutes": 4,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "Planning poker estimate won't save to Jira? Fixing the Story Points field",
+      "path": "/blog/save-story-points-to-jira/",
+      "article": "data/articles/save-story-points-to-jira.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-21",
+      "cover": "/assets/blog/cover-23.svg",
+      "readMinutes": 4,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "When the work is done, the deal moves: Jira Automation and JQL with CRM data",
+      "path": "/blog/crm-jira-automation-jql/",
+      "article": "data/articles/crm-jira-automation-jql.json",
+      "app": "CRM",
+      "date": "2026-12-21",
+      "cover": "/assets/blog/cover-24.svg",
+      "readMinutes": 4,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM for Jira",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Who sees deal amounts? Roles and permissions in CRM for Jira",
       "path": "/blog/crm-roles-permissions-jira/",
       "article": "data/articles/crm-roles-permissions-jira.json",

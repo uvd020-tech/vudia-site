@@ -1,0 +1,59 @@
+{
+  "title": "Planning poker estimate won't save to Jira? Fixing the Story Points field",
+  "description": "Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.",
+  "intro": [
+    "The team agreed on a 5, the facilitator pressed save, and Jira refused. It is almost never the poker app: Jira only lets a value into a field that the work item's screen shows and the user may edit.",
+    "<a href=\"/apps/poker-for-jira/\">Planning poker+</a> writes the final estimate straight into Jira and tells you why when it can't. This guide walks through each cause and its fix."
+  ],
+  "short": "Planning poker+ writes the estimate as the facilitator, into Story Points or the original estimate. If Jira refuses, add Story Points to the edit screen (company-managed), turn on Estimation with story points (team-managed), set the board's estimation to Story Points, and check that the facilitator has Edit issues.",
+  "sections": [
+    {
+      "id": "how",
+      "title": "How the estimate gets into Jira",
+      "html": "<p>After the reveal, the facilitator picks the final estimate and saves it. The app writes it <strong>as the facilitator</strong>, with their own Jira permissions, into the field chosen for the game:</p><table><thead><tr><th>Estimation field of the game</th><th>Jira target</th></tr></thead><tbody><tr><td>Story point estimate</td><td>The Story Points field: one named <em>Story Points</em> or <em>Story point estimate</em> on your site</td></tr><tr><td>Original estimate</td><td>The original estimate of the work item's time tracking, in hours</td></tr></tbody></table><p>On success the room confirms with <strong>✓ Estimate saved</strong> and says what was written, for example <em>wrote 3h to Jira (M → 3h)</em>. If Jira refuses, the room shows the reason instead.</p>"
+    },
+    {
+      "id": "fallback",
+      "title": "The second attempt through the board",
+      "html": "<p>If the direct write fails because the field is not on the work item's edit screen, the app tries once more for Story Points: it writes through the board the work item belongs to, into the estimation field set on that board. Only when both attempts fail does it report an error.</p><p>So the quickest fix is often on the board: open <strong>Board settings → Estimation</strong> and set <strong>Estimation Statistic</strong> to <strong>Story Points</strong>.</p>"
+    },
+    {
+      "id": "company",
+      "title": "Company-managed projects",
+      "html": "<p>The Story Points field exists on the site but must be on the screen used by the work item type you estimate.</p><ol><li>Go to <strong>Project settings → Screens</strong>. A site admin can do the same from <strong>Jira settings → Issues → Screens</strong>.</li><li>Open the screen scheme and find the screen used by the work item type, usually the Edit screen of Story, Task or Bug.</li><li>Add the <strong>Story Points</strong> field with the Select Field search box.</li><li>With the new issue layout, open <strong>Issue layout</strong> and make sure Story Points is in a visible section, not under <em>Hidden when empty</em>.</li><li>Return to the game and press <strong>Save estimate</strong> again.</li></ol>"
+    },
+    {
+      "id": "team",
+      "title": "Team-managed projects",
+      "html": "<p>Team-managed projects use the <strong>Story point estimate</strong> field, and it appears only when estimation is on.</p><ol><li>Go to <strong>Project settings → Features</strong>.</li><li>Turn on <strong>Estimation</strong>.</li><li>Under Estimation, select <strong>Story points</strong> as the unit.</li><li>Return to the game and save again.</li></ol>"
+    },
+    {
+      "id": "time",
+      "title": "Estimating in hours",
+      "html": "<p>Original estimate is part of Jira's time tracking. A site admin turns it on in <strong>Jira settings → Issues → Issue features → Time tracking</strong>. In a company-managed project, add the <strong>Time tracking</strong> field to the edit screen as above; in a team-managed project, turn on Estimation and choose <strong>Time</strong> as the unit.</p><p>Values are written in hours, for example <code>5h</code>. Cards from the Time estimates deck are written as they are, such as <code>2d</code> or <code>1w</code>. Which deck and field suit your team is covered in <a href=\"/blog/planning-poker-decks-and-fields/\">story points or hours</a>.</p>"
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions",
+      "html": "<table><thead><tr><th>Permission</th><th>Who needs it</th><th>Without it</th></tr></thead><tbody><tr><td>Browse projects</td><td>Everyone in the game</td><td>They join the game but see nothing to estimate</td></tr><tr><td>Edit issues</td><td>The facilitator</td><td>Jira rejects the write and the app shows the error</td></tr></tbody></table><p>If ∞ or ☕ is the final estimate, nothing is written to Jira on purpose: the value is kept in the game and its report only.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the app need its own admin settings?",
+      "a": "No. Planning poker+ has no admin screen. It needs a Jira field it is allowed to write to, and participants with the right Jira permissions."
+    },
+    {
+      "q": "Whose name appears in the work item's history?",
+      "a": "The facilitator's. The app writes the estimate with the facilitator's own Jira permissions."
+    },
+    {
+      "q": "Why did the coffee card save nothing?",
+      "a": "∞ and ☕ are not numbers, so the value is kept in the game only and nothing is written to Jira."
+    },
+    {
+      "q": "Can it save without Story Points on the edit screen?",
+      "a": "Yes, if the work item's board has Story Points set as its estimation statistic: the app then writes through the board."
+    }
+  ]
+}
