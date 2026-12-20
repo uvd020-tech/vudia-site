@@ -440,4 +440,6 @@ body { overflow-x: clip; }
 .rel-card:hover .rel-title { color: var(--violet); }
 .rel-text { font-size: .92rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rel-date { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+.discover.inline { margin: 56px 0 40px calc(50% - 50vw); }
+.more-link { margin: 24px 0 0; font-weight: 500; }
 @media (max-width: 860px) { .rel-grid { grid-template-columns: 1fr; } .discover { padding: 40px 0 48px; } }

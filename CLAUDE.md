@@ -136,3 +136,10 @@ marketplace-apps-status.md`).
 
 В кабинете Cloudflare в окне Playwright вход — кнопка «Continue as uvd020@gmail.com using Google»
 на `dash.cloudflare.com/login` (пароль не нужен). Аккаунт Cloudflare: `308a8bafcbd481223525f928f1f5ffaa`.
+
+## Трафик на статьи блога (20.12.2026)
+- На страницах приложений блок «Guides for <app>» (`app_guides` в `build.py`): свои статьи, у которых в `ctas` есть ссылка на
+  страницу этого приложения. На главной — «Latest guides», шесть новых статей. Новая статья попадает туда сама.
+- IndexNow: ключ в файле `60845a7e617f43e6b80b210f6bcb4079.txt` в корне (не удалять). После публикации новых страниц отправить их адреса:
+  `curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"vudia.site","key":"60845a7e617f43e6b80b210f6bcb4079","urlList":[...]}'`
+  (Bing, Yandex и др.; Google IndexNow не принимает — для него «Request indexing» в Search Console).

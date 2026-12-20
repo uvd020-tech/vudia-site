@@ -72,7 +72,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=45">
+<link rel="stylesheet" href="/assets/style.css?v=46">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -177,6 +177,7 @@ def home():
 <div id="apps">
 {app_sections}
 </div>
+<section class="discover inline"><div class="discover-in"><h2>Latest guides</h2><div class="rel-grid">{rel_cards(sorted(own_posts(), key=lambda p: p["date"], reverse=True)[:6])}</div><p class="more-link"><a href="/blog/">All articles on the blog</a></p></div></section>
 <h2>About Vudia</h2>
 <p>{e(SITE['about'][1])} Our apps are built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
 <p>{e(SITE['about'][2])} Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. <a href="/about/">More about Vudia</a>.</p>"""
@@ -284,7 +285,7 @@ def app_landing(a):
 {uses}
 </div>
 </section>
-<section class="band">
+{app_guides(a)}<section class="band">
 <h2 class="big">Questions and answers</h2>
 <div class="qas">
 {faq}
@@ -341,7 +342,7 @@ def app_page(a):
 <p class="lead">{e(a['tagline'])}.</p>
 {shot}<p>{e(a['description'])}</p>
 <p><a class="button" href="{e(a['listing'])}">View on Atlassian Marketplace</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
-{uses}<h2>At a glance</h2>
+{uses}{app_guides(a)}<h2>At a glance</h2>
 <ul class="plain">
 {aka}{facts}
 </ul>
@@ -504,19 +505,36 @@ def nice_date(d):
     return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
 
 
-def related(post):
-    """'Discover more' block: three other own articles, same app first, newest first."""
-    own = [p for p in SITE["blog"] if p.get("article") and p["path"] != post["path"]]
-    same = [p for p in own if p["app"] == post["app"]]
-    rest = [p for p in own if p["app"] != post["app"]]
-    picks = (same + rest)[:3]
+def rel_cards(picks):
     cards = []
     for p in picks:
         d = json.loads((ROOT / p["article"]).read_text(encoding="utf-8"))["description"]
         cards.append(f"""<a class="rel-card" href="{e(p['path'])}">
 <span class="rel-cover"><img src="{e(p['cover'])}" alt="" width="800" height="450" loading="lazy"></span>
 <span class="rel-body"><span class="rel-title">{e(p['title'])}</span><span class="rel-text">{e(d)}</span><span class="rel-date">{e(nice_date(p['date']))}</span></span></a>""")
-    return f'<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid">{"".join(cards)}</div></div></section>'
+    return "".join(cards)
+
+
+def own_posts():
+    return [p for p in SITE["blog"] if p.get("article")]
+
+
+def related(post):
+    """'Discover more' block: three other own articles, same app first, newest first."""
+    own = [p for p in own_posts() if p["path"] != post["path"]]
+    same = [p for p in own if p["app"] == post["app"]]
+    rest = [p for p in own if p["app"] != post["app"]]
+    return f'<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid">{rel_cards((same + rest)[:3])}</div></div></section>'
+
+
+def app_guides(a):
+    """Own articles about this app (by its page link in the article's buttons), newest first."""
+    picks = [p for p in own_posts() if any(c[1] == app_url(a) for c in p.get("ctas", []))]
+    picks.sort(key=lambda p: p["date"], reverse=True)
+    if not picks:
+        return ""
+    short = a.get("shortName", a["name"].split(":")[0])
+    return f'<section class="discover inline"><div class="discover-in"><h2>Guides for {e(short)}</h2><div class="rel-grid">{rel_cards(picks)}</div><p class="more-link"><a href="/blog/">All articles on the blog</a></p></div></section>\n'
 
 
 def articles():
