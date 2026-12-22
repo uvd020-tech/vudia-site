@@ -143,3 +143,12 @@ marketplace-apps-status.md`).
 - IndexNow: ключ в файле `60845a7e617f43e6b80b210f6bcb4079.txt` в корне (не удалять). После публикации новых страниц отправить их адреса:
   `curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"vudia.site","key":"60845a7e617f43e6b80b210f6bcb4079","urlList":[...]}'`
   (Bing, Yandex и др.; Google IndexNow не принимает — для него «Request indexing» в Search Console).
+
+## Правки по дизайн-ревью (22.12.2026, по просьбе Дианы)
+- Шрифт Figtree (переменный, OFL) лежит в `assets/fonts/` и подключён через `@font-face`: раньше стоял системный Avenir Next, а на Windows его нет. Внешних запросов не добавилось.
+- Шкала размеров шрифта (rem): .8125 .875 .9375 1.0625 1.25 1.5 2 2.5 3 3.5 4.5. Новые размеры брать из неё.
+- Главная: под заголовком фраза о пользе и две кнопки (See our apps, Atlassian Marketplace), второй заголовок теперь «Our apps»; карточки по три в ряд, неполный последний ряд по центру (flex).
+  Блок «About» узкий, без фразы про Forge; ссылка «All articles» справа от «Latest guides».
+- Подвал в четыре колонки: Vudia, Apps (из `site.json`), Company, Support (`/about/#policies`, security).
+- Картинка для превью ссылок `assets/og/vudia.png` (1200×630) — у всех страниц без своей `image` (`DEFAULT_OG` в `build.py`).
+- Названия приложений = названия листингов, не менять (Диана, 22.12.2026). Числа установок и оценок не добавлять.

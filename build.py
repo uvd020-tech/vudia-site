@@ -16,6 +16,9 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["url"].rstrip("/")
 BRAND_MARK = "/assets/favicon.svg?v=3"
+# Link preview picture for pages without their own (1200x630, made 2026-12-22).
+DEFAULT_OG = "/assets/og/vudia.png"
+DEFAULT_OG_ALT = "Vudia – apps for Jira and Confluence"
 TODAY = datetime.date.today().isoformat()
 
 # Same bots as planning-poker.vudia.site/robots.txt (checked 2026-11-22).
@@ -47,6 +50,8 @@ def org():
 def layout(title, description, path, body, blocks, og_type="website", image=None, image_alt="", hero=""):
     canonical = BASE + path
     img_meta = ""
+    if not image:
+        image, image_alt = DEFAULT_OG, DEFAULT_OG_ALT
     if image:
         img_meta = (f'<meta property="og:image" content="{BASE}{image}">\n<meta property="og:image:alt" content="{e(image_alt)}">\n'
                     f'<meta name="twitter:image" content="{BASE}{image}">\n<meta name="twitter:image:alt" content="{e(image_alt)}">\n')
@@ -68,11 +73,12 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 <meta property="og:site_name" content="{e(SITE['name'])}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}">
+<meta name="twitter:card" content="summary_large_image">
 {img_meta}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
-<link rel="stylesheet" href="/assets/style.css?v=46">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=47">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -92,13 +98,25 @@ gtag('config', '{GA_ID}');
 {hero}<div class="wrap">
 {body}
 </div></main>
-<footer class="site"><div class="wrap">
-<span>&copy; {e(SITE['name'])} &middot; <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></span>
-<span><a href="/about/">About us</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="{e(SITE['marketplaceVendor'])}">Vudia on the Atlassian Marketplace</a></span>
-</div></footer>
+{footer()}
 </body>
 </html>
 """
+
+
+def footer():
+    apps = "".join(f'<li><a href="{app_url(a)}">{e(a["name"])}</a></li>' for a in SITE["apps"])
+    return f"""<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="{BRAND_MARK}" alt="" width="26" height="26">{e(SITE['name'])}</a>
+<p>{e(SITE['about'][0])}</p>
+<p><a class="button light small" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul>{apps}</ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="{e(SITE['marketplaceVendor'])}">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:{e(SITE['securityEmail'])}">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; {datetime.date.today().year} {e(SITE['name'])}</p>
+</div></footer>"""
 
 
 def write(rel, text):
@@ -144,7 +162,7 @@ def home():
         for n, p in enumerate(platforms)
     )
     app_sections = f"""<section class="apps-switch" aria-labelledby="apps-title">
-<h2 id="apps-title" class="big center">A better way to work in Jira and Confluence</h2>
+<h2 id="apps-title" class="big center">Our apps</h2>
 <div class="tabs" role="tablist" aria-label="Platform">{tabs}</div>
 """ + "\n".join(
         f"""<div class="panel" id="panel-{e(p.lower())}" data-panel="{e(p.lower())}">
@@ -172,15 +190,19 @@ def home():
     body = f"""<section class="hero">
 <p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>
-<p class="lead">{e(SITE['about'][0])}</p>
+<p class="lead">Planning poker, project cost, CRM, pivot tables and more – focused apps that do one job well and are easy to set up.</p>
+<p class="hero-actions"><a class="button light" href="#apps">See our apps</a><a class="button glass" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p>
 </section>
 <div id="apps">
 {app_sections}
 </div>
-<section class="discover inline"><div class="discover-in"><h2>Latest guides</h2><div class="rel-grid">{rel_cards(sorted(own_posts(), key=lambda p: p["date"], reverse=True)[:6])}</div><p class="more-link"><a href="/blog/">All articles on the blog</a></p></div></section>
+<section class="discover inline"><div class="discover-in"><div class="section-head"><h2>Latest guides</h2><a class="mini" href="/blog/">All articles <span aria-hidden="true">&rarr;</span></a></div><div class="rel-grid">{rel_cards(sorted(own_posts(), key=lambda p: p["date"], reverse=True)[:6])}</div></div></section>
+<section class="about-home">
 <h2>About Vudia</h2>
-<p>{e(SITE['about'][1])} Our apps are built on Atlassian Forge and listed on the <a href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace</a>.</p>
-<p>{e(SITE['about'][2])} Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. <a href="/about/">More about Vudia</a>.</p>"""
+<p>{e(SITE['about'][1])}</p>
+<p>{e(SITE['about'][2])} Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>.</p>
+<p><a class="button secondary" href="/about/">More about Vudia</a></p>
+</section>"""
     title = "Vudia – Apps for Jira and Confluence on the Atlassian Marketplace"
     desc = f"{SITE['about'][0]} Explore apps for {app_summary()}."
     blocks = [
@@ -208,7 +230,7 @@ def about():
 <h2>Contact</h2>
 <p>Support and feedback: <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. Hours: {e(SITE['hours'])}.</p>
 <p>To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>
-<h2>Policies</h2>
+<h2 id="policies">Policies</h2>
 <ul class="plain">
 {policies}
 </ul>
