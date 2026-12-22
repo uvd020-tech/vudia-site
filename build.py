@@ -565,10 +565,11 @@ def articles():
         if not post.get("article"):
             continue
         A = json.loads((ROOT / post["article"]).read_text(encoding="utf-8"))
-        toc = "".join(f'<li><a href="#{e(s["id"])}">{e(s["title"])}</a></li>' for s in A["sections"]) + '<li><a href="#faq">FAQ</a></li>'
+        toc = "".join(f'<li><a href="#{e(s["id"])}">{e(s["title"])}</a></li>' for s in A["sections"]) + ('<li><a href="#faq">FAQ</a></li>' if A.get("faq") else "")
         sections = "\n".join(f'<h2 id="{e(s["id"])}">{e(s["title"])}</h2>\n{s["html"]}' for s in A["sections"])
         intro = "\n".join(f"<p>{t}</p>" for t in A["intro"])
-        faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in A["faq"])
+        faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in A.get("faq", []))
+        faq = f'<h2 id="faq">FAQ</h2>\n<div class="qas">\n{faq}\n</div>\n' if faq else ""
         chips = "".join(f'<span class="chip">{e(c)}</span>' for c in post["chips"])
         ctas = "".join(f'<a class="button{" secondary" if i else ""}" href="{e(u)}">{e(t)}</a>' for i, (t, u) in enumerate(post["ctas"]))
         body = f"""<article class="article">
@@ -580,11 +581,7 @@ def articles():
 {intro}
 <p class="in-short"><strong>In short:</strong> {A['short']}</p>
 {sections}
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-{faq}
-</div>
-<div class="art-cta"><p>{e(post['ctaText'])}</p><p>{ctas}</p></div>
+{faq}<div class="art-cta"><p>{e(post['ctaText'])}</p><p>{ctas}</p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
@@ -597,9 +594,9 @@ def articles():
         blocks = [
             org(),
             {"@type": "BlogPosting", "headline": A["title"], "description": A["description"], "datePublished": post["date"],
-             "dateModified": post["date"], "mainEntityOfPage": url, "author": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/"},
+             "dateModified": post.get("updated", post["date"]), "mainEntityOfPage": url, "author": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/"},
              "publisher": {"@type": "Organization", "name": SITE["name"], "url": BASE + "/"}},
-            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in A["faq"]]},
+        ] + ([{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in A["faq"]]}] if A.get("faq") else []) + [
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": BASE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog/"},

@@ -15,12 +15,17 @@
     {
       "id": "build",
       "title": "Build the report",
-      "html": "<ol><li>Open <strong>Apps → Sumgrid</strong> and choose <strong>New report</strong>. The <em>Time</em> group of templates has <strong>Lead time by work type</strong>, which fills the layout for you.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Period</strong>, choose <strong>Resolved</strong> in the last 90 days, so the report covers recently finished work and moves with the calendar.</li><li>Set <strong>Rows</strong> to work type, then add <strong>Cycle time</strong> next to lead time from <strong>Values → Time in status</strong>.</li></ol><p>A report can hold up to six values, so lead time, cycle time and a few single statuses fit side by side.</p>"
+      "html": "<ol><li>Open <strong>Apps → Sumgrid</strong> and choose <strong>New report</strong>. The <em>Time</em> group of templates has <strong>Lead time by work type</strong>, which fills the layout for you.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Period</strong>, choose <strong>Resolved</strong> in the last 90 days, so the report covers recently finished work and moves with the calendar.</li><li>Set <strong>Rows</strong> to work type, then add <strong>Cycle time</strong> next to lead time from <strong>Values → Time in status</strong>.</li></ol><p>A report can hold up to six values, so lead time, cycle time and a few single statuses fit side by side.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/sg-report.jpg\" alt=\"Sumgrid report: average cycle time, time in In Review and lead time for each assignee, with a bar chart of cycle time\" loading=\"lazy\"><figcaption>The same layout with <strong>Rows</strong> set to assignee: cycle time, time in <em>In Review</em> and lead time side by side, with a total row.</figcaption></figure><p>A report covers up to 10,000 work items. Above that it says it covers only the first 10,000 and suggests narrowing the source.</p>"
     },
     {
       "id": "wait",
       "title": "Find the queue",
       "html": "<p>Add <strong>Time in &lt;status&gt;</strong> for the statuses where work hands over, for example <em>Time in Code Review</em> and <em>Time in QA</em>. Every return to a status counts, so work that bounced between review and development three times shows all of it.</p><p>Statuses with the same name in different spaces add up together, which keeps a report across several spaces readable.</p><p>Put the assignee or the month in <strong>Rows</strong> instead of the work type to see whether the wait belongs to one person's queue or grew over time.</p>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<p>The report above covers 90 finished work items of a six-person mobile team. Read it from the <strong>Total</strong> row first:</p><div class=\"example\"><ul><li><strong>Lead time 20.1 days, cycle time 13.4 days.</strong> On average a work item waited about 6.7 days before anyone started it. That is backlog time, not slow building.</li><li><strong>Time in In Review 10.3 days.</strong> Most of the 13.4 days of cycle time is spent waiting for review. Faster coding would barely move the total; a review rota would.</li><li><strong>Olivia Bennett, 20.5 days of cycle time</strong>, the highest in the team. Before drawing a conclusion about one person, open the figure.</li></ul></div><figure class=\"art-shot\"><img src=\"/assets/blog/shots/sg-list.jpg\" alt=\"List of the 12 work items behind Olivia Bennett's cycle time, with status, cycle time and time in current status columns\" loading=\"lazy\"><figcaption>Clicking Olivia's 20.5 days lists her 12 work items, with cycle time and time in current status added from <strong>Columns</strong>.</figcaption></figure><p>Of her ten finished work items, five took under 16 days. Three took more than 36 days, and <em>APP-79 Saved cards list</em> took 43. The average is pulled up by a few long items, so the useful question is what happened to those three, not why Olivia is slow. The two work items with a dash have not finished, so they have no cycle time yet.</p>"
     },
     {
       "id": "outliers",
@@ -36,24 +41,11 @@
       "id": "dashboard",
       "title": "Keep it in sight",
       "html": "<p>Save the report and add the <strong>Sumgrid</strong> gadget to a Jira dashboard. The gadget reads fresh data every time the dashboard loads, so the team sees where work waits without opening a separate report.</p>"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Why do some work items have no cycle time?",
-      "a": "Cycle time starts with the first move into an In Progress kind of status. Work moved straight from To Do to Done never started in that sense, so it has none."
     },
     {
-      "q": "Does Sumgrid change anything in Jira?",
-      "a": "No. It only reads work items and their history. It has no permission to create, edit or move a work item."
-    },
-    {
-      "q": "Why does a large report take a moment to open?",
-      "a": "Time in status values read each work item's status history. Only the values that need it read it."
-    },
-    {
-      "q": "How many work items can a report cover?",
-      "a": "Up to 10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Expecting every work item to have a cycle time.</strong> Cycle time starts with the first move into an In Progress kind of status. Work moved straight from To Do to Done never started in that sense, so it has none, and averages of lead time and cycle time can cover different work items.</li><li><strong>Leaving the period on Created.</strong> The report then covers work created in the window, including work that is still open and has no lead time yet. For delivery speed, choose <strong>Resolved</strong>.</li><li><strong>Judging by the average alone.</strong> Put the maximum next to it, or click the figure and sort by cycle time, as in the example above.</li><li><strong>Different status names across spaces.</strong> Statuses with the same name add up together; <em>QA</em> in one space and <em>Testing</em> in another stay separate values.</li><li><strong>Too wide a source.</strong> Past 10,000 work items the report is cut. A shorter period or a single space keeps it complete.</li></ul>"
     }
   ]
 }

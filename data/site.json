@@ -806,7 +806,7 @@
       "app": "Sumgrid: Pivot Tables & Sums for Jira",
       "date": "2026-12-21",
       "cover": "/assets/blog/cover-21.svg",
-      "readMinutes": 4,
+      "readMinutes": 7,
       "chips": [
         "Sumgrid"
       ],
@@ -816,7 +816,8 @@
           "/apps/sumgrid/"
         ]
       ],
-      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace.",
+      "updated": "2026-12-22"
     },
     {
       "title": "Licences, travel, hosting: adding non-labor costs to a Jira project",
@@ -825,7 +826,7 @@
       "app": "Cost Tracker ++ for Jira",
       "date": "2026-12-21",
       "cover": "/assets/blog/cover-22.svg",
-      "readMinutes": 4,
+      "readMinutes": 7,
       "chips": [
         "Cost Tracker ++"
       ],
@@ -835,7 +836,8 @@
           "/apps/cost-tracker-for-jira/"
         ]
       ],
-      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.",
+      "updated": "2026-12-22"
     },
     {
       "title": "Planning poker estimate won't save to Jira? Fixing the Story Points field",
@@ -844,7 +846,7 @@
       "app": "Planning poker+ for Jira",
       "date": "2026-12-21",
       "cover": "/assets/blog/cover-23.svg",
-      "readMinutes": 4,
+      "readMinutes": 7,
       "chips": [
         "Planning poker+"
       ],
@@ -854,7 +856,8 @@
           "/apps/poker-for-jira/"
         ]
       ],
-      "ctaText": "Planning poker+ installs from the Atlassian Marketplace."
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace.",
+      "updated": "2026-12-22"
     },
     {
       "title": "When the work is done, the deal moves: Jira Automation and JQL with CRM data",
@@ -863,7 +866,7 @@
       "app": "CRM",
       "date": "2026-12-21",
       "cover": "/assets/blog/cover-24.svg",
-      "readMinutes": 4,
+      "readMinutes": 7,
       "chips": [
         "CRM"
       ],
@@ -873,7 +876,8 @@
           "/apps/crm-for-jira/"
         ]
       ],
-      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace.",
+      "updated": "2026-12-22"
     },
     {
       "title": "Who sees deal amounts? Roles and permissions in CRM for Jira",

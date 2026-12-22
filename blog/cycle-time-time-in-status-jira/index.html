@@ -39,7 +39,7 @@
  "headline": "Where does work wait? Lead time, cycle time and time in status in Jira",
  "description": "How to measure lead time, cycle time and time in each status in Jira with Sumgrid: averages by work type, the age of open work, and the work items behind every figure.",
  "datePublished": "2026-12-21",
- "dateModified": "2026-12-21",
+ "dateModified": "2026-12-22",
  "mainEntityOfPage": "https://vudia.site/blog/cycle-time-time-in-status-jira/",
  "author": {
   "@type": "Organization",
@@ -51,46 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Why do some work items have no cycle time?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Cycle time starts with the first move into an In Progress kind of status. Work moved straight from To Do to Done never started in that sense, so it has none."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does Sumgrid change anything in Jira?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. It only reads work items and their history. It has no permission to create, edit or move a work item."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why does a large report take a moment to open?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Time in status values read each work item's status history. Only the values that need it read it."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How many work items can a report cover?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Up to 10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -137,7 +97,7 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">Sumgrid</span><span>December 21, 2026</span><span>4 min read</span></p>
+<p class="art-meta"><span class="chip">Sumgrid</span><span>December 21, 2026</span><span>7 min read</span></p>
 <h1 class="art-title">Where does work wait? Lead time, cycle time and time in status in Jira</h1>
 <div class="art-layout">
 <div class="art-main">
@@ -147,27 +107,24 @@ gtag('config', 'G-HLG2699H0J');
 <h2 id="measures">Five measures, five questions</h2>
 <p>All of them are worked out in days and start as an average.</p><table><thead><tr><th>Value</th><th>Counts</th><th>Answers</th></tr></thead><tbody><tr><td>Lead time</td><td>Created → resolved, for resolved work items</td><td>How long does a request take to be done, from the moment it was raised?</td></tr><tr><td>Cycle time</td><td>From the first move into an In Progress kind of status → resolved</td><td>How long does the work take once someone starts it?</td></tr><tr><td>Age of open work</td><td>Created → now, for unresolved work items</td><td>How old is what is still open?</td></tr><tr><td>Time in current status</td><td>Since the last status change</td><td>What has been stuck where it is?</td></tr><tr><td>Time in &lt;status&gt;</td><td>All the time spent in one status, counting every return</td><td>Where does work wait?</td></tr></tbody></table><p>A gap between lead time and cycle time is time spent waiting before anyone started. A large time in one status is a queue.</p>
 <h2 id="build">Build the report</h2>
-<ol><li>Open <strong>Apps → Sumgrid</strong> and choose <strong>New report</strong>. The <em>Time</em> group of templates has <strong>Lead time by work type</strong>, which fills the layout for you.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Period</strong>, choose <strong>Resolved</strong> in the last 90 days, so the report covers recently finished work and moves with the calendar.</li><li>Set <strong>Rows</strong> to work type, then add <strong>Cycle time</strong> next to lead time from <strong>Values → Time in status</strong>.</li></ol><p>A report can hold up to six values, so lead time, cycle time and a few single statuses fit side by side.</p>
+<ol><li>Open <strong>Apps → Sumgrid</strong> and choose <strong>New report</strong>. The <em>Time</em> group of templates has <strong>Lead time by work type</strong>, which fills the layout for you.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Period</strong>, choose <strong>Resolved</strong> in the last 90 days, so the report covers recently finished work and moves with the calendar.</li><li>Set <strong>Rows</strong> to work type, then add <strong>Cycle time</strong> next to lead time from <strong>Values → Time in status</strong>.</li></ol><p>A report can hold up to six values, so lead time, cycle time and a few single statuses fit side by side.</p><figure class="art-shot"><img src="/assets/blog/shots/sg-report.jpg" alt="Sumgrid report: average cycle time, time in In Review and lead time for each assignee, with a bar chart of cycle time" loading="lazy"><figcaption>The same layout with <strong>Rows</strong> set to assignee: cycle time, time in <em>In Review</em> and lead time side by side, with a total row.</figcaption></figure><p>A report covers up to 10,000 work items. Above that it says it covers only the first 10,000 and suggests narrowing the source.</p>
 <h2 id="wait">Find the queue</h2>
 <p>Add <strong>Time in &lt;status&gt;</strong> for the statuses where work hands over, for example <em>Time in Code Review</em> and <em>Time in QA</em>. Every return to a status counts, so work that bounced between review and development three times shows all of it.</p><p>Statuses with the same name in different spaces add up together, which keeps a report across several spaces readable.</p><p>Put the assignee or the month in <strong>Rows</strong> instead of the work type to see whether the wait belongs to one person's queue or grew over time.</p>
+<h2 id="example">A worked example</h2>
+<p>The report above covers 90 finished work items of a six-person mobile team. Read it from the <strong>Total</strong> row first:</p><div class="example"><ul><li><strong>Lead time 20.1 days, cycle time 13.4 days.</strong> On average a work item waited about 6.7 days before anyone started it. That is backlog time, not slow building.</li><li><strong>Time in In Review 10.3 days.</strong> Most of the 13.4 days of cycle time is spent waiting for review. Faster coding would barely move the total; a review rota would.</li><li><strong>Olivia Bennett, 20.5 days of cycle time</strong>, the highest in the team. Before drawing a conclusion about one person, open the figure.</li></ul></div><figure class="art-shot"><img src="/assets/blog/shots/sg-list.jpg" alt="List of the 12 work items behind Olivia Bennett's cycle time, with status, cycle time and time in current status columns" loading="lazy"><figcaption>Clicking Olivia's 20.5 days lists her 12 work items, with cycle time and time in current status added from <strong>Columns</strong>.</figcaption></figure><p>Of her ten finished work items, five took under 16 days. Three took more than 36 days, and <em>APP-79 Saved cards list</em> took 43. The average is pulled up by a few long items, so the useful question is what happened to those three, not why Olivia is slow. The two work items with a dash have not finished, so they have no cycle time yet.</p>
 <h2 id="outliers">Averages hide the worst cases</h2>
 <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Put the average and the maximum of cycle time next to each other: an average of 4 days with a maximum of 40 means a few work items took far longer than the rest.</p><p>Click any figure to list its work items under the table. From <strong>Columns</strong> you can add time in status values to that list, sort by them, and open the slowest work items one by one.</p>
 <h2 id="open">Watch open work</h2>
 <p>For work still in flight, the template <strong>Age of open work by assignee</strong> shows how old the open work items are. Add <strong>Time in current status</strong> to see what has not moved for a while.</p><p>Set a highlight rule on the value, for example <em>above 10</em>. Figures that cross it turn red in the table, the tree and the dashboard gadget; for time in status the numbers are days.</p>
 <h2 id="dashboard">Keep it in sight</h2>
 <p>Save the report and add the <strong>Sumgrid</strong> gadget to a Jira dashboard. The gadget reads fresh data every time the dashboard loads, so the team sees where work waits without opening a separate report.</p>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Why do some work items have no cycle time?</summary><p>Cycle time starts with the first move into an In Progress kind of status. Work moved straight from To Do to Done never started in that sense, so it has none.</p></details>
-<details class="qa"><summary>Does Sumgrid change anything in Jira?</summary><p>No. It only reads work items and their history. It has no permission to create, edit or move a work item.</p></details>
-<details class="qa"><summary>Why does a large report take a moment to open?</summary><p>Time in status values read each work item&#x27;s status history. Only the values that need it read it.</p></details>
-<details class="qa"><summary>How many work items can a report cover?</summary><p>Up to 10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source.</p></details>
-</div>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Expecting every work item to have a cycle time.</strong> Cycle time starts with the first move into an In Progress kind of status. Work moved straight from To Do to Done never started in that sense, so it has none, and averages of lead time and cycle time can cover different work items.</li><li><strong>Leaving the period on Created.</strong> The report then covers work created in the window, including work that is still open and has no lead time yet. For delivery speed, choose <strong>Resolved</strong>.</li><li><strong>Judging by the average alone.</strong> Put the maximum next to it, or click the figure and sort by cycle time, as in the example above.</li><li><strong>Different status names across spaces.</strong> Statuses with the same name add up together; <em>QA</em> in one space and <em>Testing</em> in another stay separate values.</li><li><strong>Too wide a source.</strong> Past 10,000 work items the report is cut. A shorter period or a single space keeps it complete.</li></ul>
 <div class="art-cta"><p>Sumgrid installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/sumgrid/">Explore Sumgrid</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#measures">Five measures, five questions</a></li><li><a href="#build">Build the report</a></li><li><a href="#wait">Find the queue</a></li><li><a href="#outliers">Averages hide the worst cases</a></li><li><a href="#open">Watch open work</a></li><li><a href="#dashboard">Keep it in sight</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#measures">Five measures, five questions</a></li><li><a href="#build">Build the report</a></li><li><a href="#wait">Find the queue</a></li><li><a href="#example">A worked example</a></li><li><a href="#outliers">Averages hide the worst cases</a></li><li><a href="#open">Watch open work</a></li><li><a href="#dashboard">Keep it in sight</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
 </aside>
 </div>
 </article>

@@ -20,12 +20,12 @@
     {
       "id": "recurring",
       "title": "Costs that repeat",
-      "html": "<p>Turn on <strong>Recurring</strong> for a cost such as a monthly hosting fee. Choose how often it repeats (every N months) and when it stops:</p><ul><li>at the project's end date,</li><li>on a specific date, or</li><li>after a number of occurrences.</li></ul><p>If it should stop at the project's end date and the project has none, the tab says it needs one.</p>"
+      "html": "<p>Turn on <strong>Recurring</strong> for a cost such as a monthly hosting fee. Choose how often it repeats (every N months) and when it stops:</p><ul><li>at the project's end date,</li><li>on a specific date, or</li><li>after a number of occurrences.</li></ul><p>If it should stop at the project's end date and the project has none, the tab says it needs one.</p><figure class=\"art-shot narrow\"><img src=\"/assets/blog/shots/ct-add.jpg\" alt=\"Edit expense dialog: Device lab rental, 1,200, category Equipment, recurring every 1 month until the project's end date\" loading=\"lazy\"><figcaption>A recurring expense: the device lab rental repeats every month until the project's end date.</figcaption></figure>"
     },
     {
       "id": "read",
       "title": "Read the Expenses tab",
-      "html": "<table><thead><tr><th>Figure</th><th>Meaning</th></tr></thead><tbody><tr><td>Actual expenses</td><td>Recorded so far</td></tr><tr><td>Remaining expenses</td><td>Recurring expenses still to come, until they end</td></tr><tr><td>Projected expenses</td><td>Actual plus remaining</td></tr></tbody></table><p>Example: a website redesign has a design-tool licence of 200, paid once, and hosting at 50 per month. After the first month's hosting, actual expenses are 250. With a labor cost of 1,120 from worklogs, the project's actual cost is 1,370.</p>"
+      "html": "<table><thead><tr><th>Figure</th><th>Meaning</th></tr></thead><tbody><tr><td>Actual expenses</td><td>Recorded so far</td></tr><tr><td>Remaining expenses</td><td>Recurring expenses still to come, until they end</td></tr><tr><td>Projected expenses</td><td>Actual plus remaining</td></tr></tbody></table><p>A simple case: a website redesign has a design-tool licence of 200, paid once, and hosting at 50 per month. After the first month's hosting, actual expenses are 250. With a labor cost of 1,120 from worklogs, the project's actual cost is 1,370.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/ct-expenses.jpg\" alt=\"Expenses tab of the Northwind mobile app MVP project: actual 1,324, remaining 3,600, projected 4,924, with two expenses in the list\" loading=\"lazy\"><figcaption>The Expenses tab of a project with one one-off cost and one recurring cost.</figcaption></figure><div class=\"example\"><p><strong>Reading the screenshot.</strong> The project runs from October 23 to March 22 and has two costs:</p><ul><li>an app store developer account, <strong>$124</strong>, paid once (category Software);</li><li>a device lab rental, <strong>$1,200 a month</strong>, recurring until the project's end date (category Equipment).</li></ul><p><strong>Actual expenses $1,324</strong> are the account fee plus the first rental payment. <strong>Remaining $3,600</strong> are the three rental payments still to come before the end date. <strong>Projected $4,924</strong> is the sum of both: the figure to hold against the budget, together with labor.</p></div>"
     },
     {
       "id": "overview",
@@ -36,24 +36,11 @@
       "id": "maintain",
       "title": "Keep the list tidy",
       "html": "<p>Editors and the project owner can edit an expense; deleting asks for confirmation. Expenses booked to a cost account that is later deleted are shown as <em>No account</em>. <strong>Export to XLSX</strong> downloads the list, for example for the finance team at month end.</p>"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Do expenses count on a time-based project?",
-      "a": "No. A time-based project counts cost in hours, so expenses are not part of it."
     },
     {
-      "q": "Can an expense repeat without an end?",
-      "a": "It must stop somewhere: at the project's end date, on a date you choose or after a number of occurrences."
-    },
-    {
-      "q": "Can I split expenses into CAPEX and OPEX?",
-      "a": "Yes. Book each expense to a cost account; the Accounts card splits cost by account category."
-    },
-    {
-      "q": "How do I get the list out?",
-      "a": "Use Export to XLSX on the Expenses tab."
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Entering a monthly fee as twelve separate expenses.</strong> Only the ones already entered count, so the forecast misses the rest. Add it once and turn on <strong>Recurring</strong>.</li><li><strong>Ending a recurring cost at the project's end date when the project has none.</strong> The tab says the project needs an end date; set one in the project's settings, or end the cost on a date or after a number of occurrences.</li><li><strong>Adding expenses to a time-based project.</strong> Such a project counts cost in hours, so expenses are not part of it.</li><li><strong>Skipping the account.</strong> Without one, the <strong>Accounts</strong> card cannot split cost into categories such as CAPEX and OPEX.</li><li><strong>Reading the forecast as a prediction.</strong> It adds only the recurring expenses you entered; it does not extrapolate from worklogs.</li></ul>"
     }
   ]
 }
