@@ -506,8 +506,8 @@
           "a": "CRM is a Jira Cloud app by Vudia that adds leads, deals, contacts, companies, products and tasks to Jira. Every record can be linked to the Jira work items that deliver it, so sales and delivery are in one place."
         },
         {
-          "q": "Do I need a separate login?",
-          "a": "No. You use your Jira account and open the app from the Apps menu in the Jira sidebar."
+          "q": "How do I open the app?",
+          "a": "From the Apps menu in the Jira sidebar, with your usual Jira account."
         },
         {
           "q": "Does the app change anything in Jira?",
@@ -580,12 +580,6 @@
         "solutionIntro": "One pipeline and a handful of record types, each linked to the others, so you can move from a deal to its contact, its company and its tasks without searching.",
         "gallery": [
           {
-            "image": "/assets/screens/crm-app/pipeline.jpg",
-            "title": "See every deal and what is running late",
-            "text": "Your own stages with a total for each, and late or quiet deals flagged.",
-            "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
-          },
-          {
             "image": "/assets/screens/crm-app/work-items.jpg",
             "title": "Customers next to the work",
             "text": "Each Jira work item shows its companies, contacts, leads and deals.",
@@ -638,6 +632,12 @@
             "title": "Bring your customers with you",
             "text": "Upload a CSV or Excel file and match its columns and values to the CRM's fields.",
             "alt": "The import wizard matching file columns to deal fields"
+          },
+          {
+            "image": "/assets/screens/crm-app/pipeline.jpg",
+            "title": "See every deal and what is running late",
+            "text": "Your own stages with a total for each, and late or quiet deals flagged.",
+            "alt": "CRM for Jira pipeline board with overdue and stale deals highlighted"
           }
         ],
         "ctaTitle": "Put your customers next to your Jira work",

@@ -511,3 +511,33 @@ footer.site .button.light:hover { color: var(--ink); text-decoration: none; }
 .foot-copy { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .875rem; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* ---- App landing review fixes (2026-12-22) ---- */
+/* Hero: the big name first, the line under it */
+.app-hero h1.giant { margin-bottom: 14px; }
+.app-hero .hero-sub { font-size: 1.25rem; margin: 0 auto; }
+/* FAQ on landings: dark, normal-size questions in two columns */
+.band .qas { grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+.band details.qa summary { font-size: 1.0625rem; font-weight: 600; color: var(--ink); padding: 18px 52px 18px 22px; }
+.band details.qa summary::after { right: 20px; font-size: 1.5rem; color: var(--violet); }
+.band details.qa p { font-size: .9375rem; padding: 0 22px 20px; }
+@media (max-width: 860px) { .band .qas { grid-template-columns: 1fr; } }
+/* Use cases: one heading size, quieter numbers; only 01 keeps the colour */
+.use .n { font-size: 2rem; margin-bottom: 14px; }
+.use h3, .use.u1 h3, .use.u4 h3 { font-size: 1.25rem; line-height: 1.3; }
+.use.u1 .n { font-size: 2rem; }
+.use.u4 { background: var(--panel); border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .use.u7 { background: var(--panel); border: 1px solid var(--line); }
+}
+/* Guide cards: an incomplete last row sits in the middle */
+.rel-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.rel-grid > .rel-card { flex: 0 0 calc((100% - 40px) / 3); }
+@media (max-width: 860px) { .rel-grid > .rel-card { flex-basis: 100%; } }
+/* Closing line under the call to action */
+.landing-foot { margin: 40px 0 0; text-align: center; color: var(--muted); font-size: .9375rem; }
+/* Phone: show the left part of the hero screenshot large enough to read */
+@media (max-width: 760px) {
+  .hero-shot { overflow: hidden; }
+  .hero-shot img { width: 190%; max-width: none; }
+}

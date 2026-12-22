@@ -78,7 +78,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
 <link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=47">
+<link rel="stylesheet" href="/assets/style.css?v=48">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -262,8 +262,8 @@ def app_landing(a):
     hero = f"""<section class="hero app-hero">
 <div class="wrap">
 <p class="eyebrow">App for {e(platform)} Cloud &middot; by {e(SITE['name'])}</p>
-<p class="hero-sub">{e(L['heroTitle'])}</p>
 <h1 class="giant">{e(short)}</h1>
+<p class="hero-sub">{e(L['heroTitle'])}</p>
 </div>
 <figure class="hero-shot"><img src="{e(L['heroImage'])}" alt="{e(L['heroAlt'])}" width="864" height="339"></figure>
 </section>"""
@@ -279,8 +279,6 @@ def app_landing(a):
         for i, u in enumerate(a.get("useCases", []))
     )
     faq = "\n".join(f'<details class="qa"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in a.get("faq", []))
-    aka = f"<li>Also called: {e(', '.join(a['alsoKnownAs']))}</li>\n" if a["alsoKnownAs"] else ""
-    facts = "\n".join(f"<li>{e(f)}</li>" for f in a["facts"])
     body = f"""<div class="lead-block">
 <p class="lead-big">{e(L['intro'])}</p>
 <p class="lead-actions"><a class="button" href="{e(a['listing'])}">Start free trial</a><a class="button secondary" href="{e(a['docsHome'])}">Documentation</a></p>
@@ -318,11 +316,7 @@ def app_landing(a):
 <p>{e(L['ctaText'])}</p>
 <p><a class="button light" href="{e(a['listing'])}">Start free trial</a><a class="button glass" href="{e(a['docsHome'])}">Documentation</a></p>
 </section>
-<h2>Documentation</h2>
-<p>The user guide, reference and troubleshooting live on the {e(short)} documentation site.</p>
-<p><a class="button secondary" href="{e(a['docsHome'])}">Open the documentation</a></p>
-<h2>Questions</h2>
-<p>Write to <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. To report a security issue: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>
+<p class="landing-foot">User guide and troubleshooting on the <a href="{e(a['docsHome'])}">{e(short)} documentation site</a>. Questions: <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a>. Security issues: <a href="mailto:{e(SITE['securityEmail'])}">{e(SITE['securityEmail'])}</a>.</p>
 <script>
 (function () {{
   var c = document.getElementById("carousel"); if (!c) return;
@@ -556,7 +550,7 @@ def app_guides(a):
     if not picks:
         return ""
     short = a.get("shortName", a["name"].split(":")[0])
-    return f'<section class="discover inline"><div class="discover-in"><h2>Guides for {e(short)}</h2><div class="rel-grid">{rel_cards(picks)}</div><p class="more-link"><a href="/blog/">All articles on the blog</a></p></div></section>\n'
+    return f'<section class="discover inline"><div class="discover-in"><div class="section-head"><h2>Guides for {e(short)}</h2><a class="mini" href="/blog/">All articles <span aria-hidden="true">&rarr;</span></a></div><div class="rel-grid">{rel_cards(picks)}</div></div></section>\n'
 
 
 def articles():
