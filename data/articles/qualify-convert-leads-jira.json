@@ -1,0 +1,41 @@
+{
+  "title": "From lead to deal: qualifying and converting leads in Jira",
+  "description": "How to work leads in CRM for Jira: statuses, rating and source, the leads board, stale leads, converting a qualified lead into a deal with its contact, company and products, and recording why leads are lost.",
+  "intro": [
+    "Most people who show interest never buy. If every enquiry goes straight into the pipeline as a deal, the forecast fills with names that were never real opportunities, and the sales team stops trusting it.",
+    "<a href=\"/apps/crm-for-jira/\">CRM for Jira</a> keeps leads and deals apart on purpose. This guide shows how to work a lead from the first contact to a qualified opportunity, and what happens when you convert it."
+  ],
+  "short": "Add a lead with a rating, source and assignee, move it through New, Contacted and Qualified on the board or in the table, and press Convert to deal when it is a real opportunity. The app creates the deal in the first pipeline stage with the lead's products, links or creates the contact and company, and marks the lead Converted.",
+  "sections": [
+    {
+      "id": "add",
+      "title": "Capture a lead",
+      "html": "<p>Open <strong>Leads</strong> and press <strong>Create lead</strong>. Only the name is required; the rest helps you decide whom to call first:</p><table><thead><tr><th>Field</th><th>What it is for</th></tr></thead><tbody><tr><td>Status</td><td>New, Contacted, Qualified, Converted or Lost by default; your administrator can add more</td></tr><tr><td>Rating</td><td>Hot, Warm or Cold: how likely the lead is to buy</td></tr><tr><td>Source</td><td>Web, Referral, Advertisement, Trade show, Cold call, Partner or Other; reports show which sources convert</td></tr><tr><td>Assignee</td><td>Who is responsible; leads with none are found with the Unassigned figure</td></tr><tr><td>Contact and company</td><td>Link existing records, or just type the names</td></tr><tr><td>Products</td><td>What the prospect asked about; they carry over when you convert</td></tr></tbody></table><p>Email and phone are checked for a sensible format, and two leads can't share one email address.</p>"
+    },
+    {
+      "id": "board",
+      "title": "Work the board",
+      "html": "<figure class=\"art-shot\"><img src=\"/assets/blog/shots/crl-kanban.jpg\" alt=\"CRM leads board: figures for my leads 5, unassigned 3, stale 3, new leads 7 and converted 1; columns New, Contacted and Qualified with lead cards showing rating, source, company, contact and stale flags\" loading=\"lazy\"><figcaption>The leads board: one column per status, with rating, source and a stale flag on each card.</figcaption></figure><p>Switch to the board with <strong>Kanban view</strong>. Drag a card to another column to change its status. A card shows <em>Stale · 16d</em> once the lead has gone that many days without a status change; a lead counts as stale after 14 days.</p><p>The figures at the top count <strong>My leads</strong>, <strong>Unassigned</strong> and <strong>Stale</strong>, each with <em>Show these</em> to narrow the list, and the leads <strong>New</strong> and <strong>Converted</strong> in the last 30 days against the 30 days before.</p>"
+    },
+    {
+      "id": "convert",
+      "title": "Convert a qualified lead",
+      "html": "<figure class=\"art-shot\"><img src=\"/assets/blog/shots/crl-lead.jpg\" alt=\"Lead card Fleet visibility for regional depots: Hot, Ashford Freight, Grace Turner, source Web, status Qualified, one product Platform License Standard at 12,000 dollars, with Mark as lost and Convert to deal buttons\" loading=\"lazy\"><figcaption>A qualified lead with one product attached, ready to convert.</figcaption></figure><p>Open the lead and press <strong>Convert to deal</strong>, or choose Converted in its row of statuses. After you confirm, the app:</p><ul><li>creates a deal in the first stage of your pipeline, <em>New</em> unless your administrator changed it, with an amount equal to the lead's products;</li><li>uses the lead's contact and company if they are linked, or finds a company with the same name and a contact with the same email, or creates them from the names on the lead;</li><li>carries over the lead's products, marks the lead Converted and links the two records both ways.</li></ul><figure class=\"art-shot narrow\"><img src=\"/assets/blog/shots/crl-convert.jpg\" alt=\"Confirmation dialog: Convert Fleet visibility for regional depots? This creates a Deal linking Company Ashford Freight and Contact Grace Turner, reusing either one if it already exists, and marks the lead as converted\" loading=\"lazy\"><figcaption>The confirmation names the company and contact the new deal will link to.</figcaption></figure>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<div class=\"example\"><p>The board above holds three New, three Contacted and two Qualified leads, and one lead has already been converted.</p><ul><li>All three <strong>Contacted</strong> leads carry a stale flag: 16, 18 and 30 days without a status change. Someone talked to them and nobody followed up. That is the first job of the week, before any new lead.</li><li><strong>Fleet visibility for regional depots</strong> is Hot, came from the website, and the prospect asked about a <em>Platform License — Standard</em> at $12,000. It is Qualified, so it is ready to convert.</li><li>Converting it creates a deal of <strong>$12,000</strong> in the New stage, linked to Ashford Freight and Grace Turner. At the New stage's default 10% probability it adds <strong>$1,200</strong> to the weighted pipeline, not $12,000, which is exactly why it should not have been a deal on day one.</li></ul></div>"
+    },
+    {
+      "id": "lost",
+      "title": "Lose a lead properly",
+      "html": "<p>Set the status to <strong>Lost</strong>, or drag the card to that column, and choose a reason: Unqualified, No Response, Not Interested, Duplicate, Wrong Contact or Other. Lost leads keep their reason, and reports use the source to show which sources convert.</p><p>What happens after conversion, from stages to the weighted forecast, is covered in <a href=\"/blog/sales-forecast-pipeline/\">a sales forecast you can trust</a>.</p>"
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Creating deals instead of leads.</strong> An enquiry is not an opportunity. Deals in the pipeline should be ones you are actively working.</li><li><strong>Converting before adding products.</strong> The new deal's amount is the lead's products. Without them it starts at zero and stays out of the forecast until someone fills it in.</li><li><strong>Typing names that already exist differently.</strong> Conversion matches a company by name and a contact by email. <em>Ashford Freight Ltd</em> on the lead creates a second company next to <em>Ashford Freight</em>; link the existing records instead.</li><li><strong>Leaving leads unassigned.</strong> Nobody follows up a lead that belongs to nobody. Check the Unassigned figure weekly.</li><li><strong>Losing everything as Other.</strong> A vague reason is a missed chance to learn which sources bring unqualified leads.</li></ul>"
+    }
+  ]
+}

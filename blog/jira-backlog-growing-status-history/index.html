@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your Jira backlog growing? Status history week by week – Vudia</title>
+<meta name="description" content="How to see how much work was to do, in progress and done at the end of each week or month in Jira, with the change since the period before, using Sumgrid&#x27;s History view.">
+<link rel="canonical" href="https://vudia.site/blog/jira-backlog-growing-status-history/">
+<meta property="og:title" content="Is your Jira backlog growing? Status history week by week – Vudia">
+<meta property="og:description" content="How to see how much work was to do, in progress and done at the end of each week or month in Jira, with the change since the period before, using Sumgrid&#x27;s History view.">
+<meta property="og:url" content="https://vudia.site/blog/jira-backlog-growing-status-history/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Is your Jira backlog growing? Status history week by week",
+ "description": "How to see how much work was to do, in progress and done at the end of each week or month in Jira, with the change since the period before, using Sumgrid's History view.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/jira-backlog-growing-status-history/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Is your Jira backlog growing? Status history week by week",
+   "item": "https://vudia.site/blog/jira-backlog-growing-status-history/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Sumgrid</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">Is your Jira backlog growing? Status history week by week</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A Jira board shows where work stands today. It can't tell you whether that is better or worse than a month ago: whether the backlog is shrinking, whether work in progress keeps piling up, or whether the team finishes as fast as it starts.</p>
+<p><a href="/apps/sumgrid/">Sumgrid</a> has a History view that rebuilds the status of every work item on past dates from its status history. This guide shows how to read it and what a growing line usually means.</p>
+<p class="in-short"><strong>In short:</strong> In a Sumgrid report, set View to History and pick the dates. Each row shows how many work items were to do, in progress and done at the end of that day, week or month, worked out from their status history. Turn on Change vs previous to see how each figure moved, and click a figure to list the work items behind it on that date.</p>
+<h2 id="build">Build the report</h2>
+<ol><li>Choose <strong>New report</strong> and the <strong>Work by status, week by week</strong> template in the <em>Trends</em> group. It is a history of the last 90 days.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Dates</strong>, keep the last 90 days or choose this or last month, quarter or year, the last 12 months, or your own dates.</li></ol><p>The step follows the length you choose: days up to a month, weeks up to half a year, then months. At most 60 dates are shown.</p><figure class="art-shot"><img src="/assets/blog/shots/sgh-chart.jpg" alt="Sumgrid History report, Work by status week by week: line chart of To Do, In Progress and Done work items from late August to mid October" loading="lazy"><figcaption>Work by status at the end of each week: to do in blue, in progress in orange, done in green.</figcaption></figure>
+<h2 id="how">How the past is worked out</h2>
+<p>Each work item's status on a date is worked out from its status history, so the lines show what Jira showed then, not what it shows now. By default the dates run down the side and the status category at the time across the top. <strong>Status at the time</strong> splits by the exact status instead, such as In Review or QA.</p><p>Other fields, such as assignee or work type, can be added as a column or a second row level, but they are read as they are now. Sums such as story points also use today's values.</p><p>The source is narrowed to work created by the last date and not already resolved before the first, so long-finished work does not weigh on the report.</p>
+<h2 id="example">A worked example</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/sgh-table.jpg" alt="Table of the same History report with weekly counts and changes: in progress grows from 0 to 29 while done reaches 14 by the week of October 19" loading="lazy"><figcaption>The same report as a table, with <strong>Change vs previous</strong> on: each figure shows how it moved since the week before.</figcaption></figure><div class="example"><p>Read the last eight weeks of this mobile team from top to bottom:</p><ul><li><strong>To do</strong> rose from 9 to 21 by mid-September, then fell back to 13–15. The backlog itself is under control.</li><li><strong>In progress</strong> grew almost every week: 0, 1, 5, 14, 21, 24, 21 and finally 29, up 8 in the last week alone.</li><li><strong>Done</strong> stayed at zero until October and reached only 14.</li></ul><p>The team is not short of work to do; it is starting more than it finishes. The fix is a limit on work in progress, not faster backlog grooming.</p></div><p>Click the 29 to list the work items that were in progress at the end of that week, then add <strong>Status at the time</strong> to see whether they sit in development or wait in review.</p>
+<h2 id="change">Change since the previous period</h2>
+<p>When time runs down the side or across the top, <strong>Show as → Change vs previous</strong> adds ▲ +5 in green when a figure grew, ▼ −8 in red when it fell and = 0 when it stayed the same. <strong>Difference</strong> shows the change in the value's own unit; <strong>Percent</strong> shows it as a share of the previous figure.</p><p>The switch is off while values are shown as shares or a running total, and while the table is sorted by a figure, since the periods are then out of order. Exports hold the figures themselves, without the change.</p>
+<h2 id="other">Created vs resolved, the other view of the trend</h2>
+<p>History answers <em>how much was open</em>. To see <em>how much came in and went out</em>, start from the <strong>Created vs resolved by month</strong> template in the same Trends group. When the created line stays above the resolved line for several months, the backlog grows, whatever the board looks like today.</p><p>Both fit on one report as tabs: up to eight views over the same work items, each with its own layout. A dashboard gadget shows one tab of your choice.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Reading other fields as history.</strong> Only the status is rebuilt for each date. Assignee, work type and story points are today's values, so a row per assignee shows who holds the work now, not who held it then.</li><li><strong>Choosing a range too long for the step.</strong> Past half a year the steps become months and a short spike disappears. Look at the last 90 days in weeks first.</li><li><strong>Expecting checks here.</strong> Checks read the work as it is now, so the History view does not offer them.</li><li><strong>Waiting for a large source.</strong> History reads every work item's status changes, which takes longer than a plain table. Narrow the source to one board or space.</li><li><strong>Sorting by a figure and losing the change.</strong> Sorting puts the periods out of order, so the change arrows switch off. Sort by the date column instead.</li></ul><p>To see where the time inside <em>in progress</em> goes, see <a href="/blog/cycle-time-time-in-status-jira/">lead time, cycle time and time in status</a>.</p>
+<div class="art-cta"><p>Sumgrid installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/sumgrid/">Explore Sumgrid</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#build">Build the report</a></li><li><a href="#how">How the past is worked out</a></li><li><a href="#example">A worked example</a></li><li><a href="#change">Change since the previous period</a></li><li><a href="#other">Created vs resolved, the other view of the trend</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/jira-sprint-health-checks/">
+<span class="rel-cover"><img src="/assets/blog/cover-25.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Find the work items that will hurt your sprint: 13 ready-made checks in Jira</span><span class="rel-text">Ready-made checks in Sumgrid flag over-estimate work, carried-over items, stalled work, overdue items and broken parent-subtask states in any Jira report, with the work items behind each one.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/cycle-time-time-in-status-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-21.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Where does work wait? Lead time, cycle time and time in status in Jira</span><span class="rel-text">How to measure lead time, cycle time and time in each status in Jira with Sumgrid: averages by work type, the age of open work, and the work items behind every figure.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/jira-timesheet-hours-by-person/">
+<span class="rel-cover"><img src="/assets/blog/cover-15.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">A timesheet inside Jira: hours by person and day, without a separate tool</span><span class="rel-text">How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

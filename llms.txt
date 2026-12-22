@@ -35,6 +35,14 @@ Support: info@vudia.site
 
 ## Blog
 
+- [Find the work items that will hurt your sprint: 13 ready-made checks in Jira](https://vudia.site/blog/jira-sprint-health-checks/): guide on vudia.site.
+- [Is your Jira backlog growing? Status history week by week](https://vudia.site/blog/jira-backlog-growing-status-history/): guide on vudia.site.
+- [CAPEX, OPEX or a client: splitting Jira project cost with cost accounts](https://vudia.site/blog/capex-opex-cost-accounts-jira/): guide on vudia.site.
+- [One view of several Jira projects: cost, budget and profit in a portfolio](https://vudia.site/blog/jira-project-portfolio-cost/): guide on vudia.site.
+- [When the votes split: running a planning poker round that converges](https://vudia.site/blog/planning-poker-split-votes/): guide on vudia.site.
+- [After the planning session: game reports, CSV export and reusing a setup](https://vudia.site/blog/planning-poker-reports-csv/): guide on vudia.site.
+- [From lead to deal: qualifying and converting leads in Jira](https://vudia.site/blog/qualify-convert-leads-jira/): guide on vudia.site.
+- [A product catalogue in your Jira CRM: prices, costs, margin and line items](https://vudia.site/blog/crm-product-catalog-jira/): guide on vudia.site.
 - [Where does work wait? Lead time, cycle time and time in status in Jira](https://vudia.site/blog/cycle-time-time-in-status-jira/): guide on vudia.site.
 - [Licences, travel, hosting: adding non-labor costs to a Jira project](https://vudia.site/blog/project-expenses-jira/): guide on vudia.site.
 - [Planning poker estimate won't save to Jira? Fixing the Story Points field](https://vudia.site/blog/save-story-points-to-jira/): guide on vudia.site.

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One view of several Jira projects: cost, budget and profit in a portfolio – Vudia</title>
+<meta name="description" content="How to group several cost projects in Cost Tracker into a portfolio and read their combined cost, budget, revenue, profit, scope and team, including time-based projects and mixed currencies.">
+<link rel="canonical" href="https://vudia.site/blog/jira-project-portfolio-cost/">
+<meta property="og:title" content="One view of several Jira projects: cost, budget and profit in a portfolio – Vudia">
+<meta property="og:description" content="How to group several cost projects in Cost Tracker into a portfolio and read their combined cost, budget, revenue, profit, scope and team, including time-based projects and mixed currencies.">
+<meta property="og:url" content="https://vudia.site/blog/jira-project-portfolio-cost/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "One view of several Jira projects: cost, budget and profit in a portfolio",
+ "description": "How to group several cost projects in Cost Tracker into a portfolio and read their combined cost, budget, revenue, profit, scope and team, including time-based projects and mixed currencies.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/jira-project-portfolio-cost/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "One view of several Jira projects: cost, budget and profit in a portfolio",
+   "item": "https://vudia.site/blog/jira-project-portfolio-cost/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">One view of several Jira projects: cost, budget and profit in a portfolio</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A client rarely buys a single project. There is the web store, then the mobile app, then a support desk to keep both running. Each project has its own budget in Jira, but the account manager's question is about all of them together: how much have we spent for this client, and are we still making money?</p>
+<p><a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> answers it with portfolios. This guide shows how to build one and how to read its totals, including the case where not every project is measured in money.</p>
+<p class="in-short"><strong>In short:</strong> Open Portfolios, create a portfolio and add cost projects to it on the Summary tab. The Summary shows total budget, cost, revenue, profit, scope and team for all of them, the member projects in a table, and Export to XLSX. Money adds up only across monetary projects in one currency; hours always add up.</p>
+<h2 id="create">Create a portfolio</h2>
+<ol><li>Open <strong>Portfolios</strong> in the sidebar and choose <strong>Create portfolio</strong>. Name it and, optionally, describe it.</li><li>Open it, go to the <strong>Summary</strong> tab and use <strong>Add projects</strong>. A searchable table with checkboxes lets you add or remove several at once.</li></ol><p>Only projects you can see can be added. A portfolio is private to its owner by default; the owner can share it with named people as read-only viewers.</p>
+<h2 id="read">Read the Summary</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/ctf-summary.jpg" alt="Portfolio Summary of Northwind Retail: total budget 145,000 dollars, total cost 71,110, total revenue 152,937.50, profit 81,827.50 at 53.5 percent margin, scope 31 of 50, team 7 people with 1,250.5 hours of effort" loading="lazy"><figcaption>The Summary tab of a portfolio with three projects for one client.</figcaption></figure><p>The tiles add up the member projects: budget, cost, revenue, profit and margin, scope (work items completed out of all) and the team with its hours. Below them, the member projects are listed with their own status, dates, budget, actual cost and revenue.</p><p>Each member's figures arrive separately, so a slow project never blocks the page; the totals appear once every member has been calculated.</p>
+<h2 id="example">A worked example</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/ctf-projects.jpg" alt="Projects table of the portfolio: Northwind mobile app MVP budget 60,000, actual 22,610, revenue 66,500; Northwind support desk budget 400.0h, actual 238.0h; Northwind web store redesign budget 85,000, actual 48,500, revenue 86,437.50" loading="lazy"><figcaption>The three member projects. The support desk is measured in hours, the other two in dollars.</figcaption></figure><div class="example"><p>The Northwind Retail portfolio holds three projects. Check the totals against the table:</p><ul><li><strong>Total budget $145,000</strong> = $60,000 for the mobile app + $85,000 for the web store. The support desk's 400 hours are not in it: it is a time-based project, and money adds up only across monetary projects.</li><li><strong>Total cost $71,110</strong> = $22,610 + $48,500, the same two projects.</li><li><strong>Revenue $152,937.50</strong> minus cost gives <strong>profit $81,827.50</strong>, a <strong>53.5% margin</strong>.</li><li><strong>Scope 31/50</strong> counts all three: 4 of 12, 12 of 14 and 15 of 24 work items done.</li><li><strong>Team: 7 people, 1,250.5 hours.</strong> Hours always add up, the support desk's included.</li></ul><p>The account manager now sees one number per question. The mobile app has used 38% of its budget with a third of its scope done; the support desk has used 238 of its 400 hours. Both are the next conversation with the client.</p></div>
+<h2 id="mixed">Mixed currencies and time-based projects</h2>
+<p>Hours always add up. Money adds up only across monetary projects that share one currency. With mixed currencies, or only time-based members, the money totals are left out and the page says so, rather than adding unlike units. Amounts are never converted between currencies.</p>
+<h2 id="export">Export and report</h2>
+<p><strong>Export to XLSX</strong> on the Summary downloads the member projects with their figures, ready for a client review or a finance spreadsheet.</p><p>To see how one project spends against its plan over time, see <a href="/blog/budget-milestones-jira/">budget milestones in Jira</a>.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Reading the total budget as the client's whole budget.</strong> Time-based members are not in the money totals. Check the projects table for budgets in hours.</li><li><strong>Mixing currencies and expecting a total.</strong> Projects in different currencies don't add up; the page leaves the money totals out. Keep one portfolio per currency.</li><li><strong>Trusting a total with a capped member.</strong> A project that hit the 500-work-item limit is named in a warning, so you know which total is incomplete. Narrow that project's scope.</li><li><strong>Sharing for editing.</strong> Viewers are read-only; only the owner can add or remove projects, edit the description or delete the portfolio.</li><li><strong>Forgetting deleted projects.</strong> If a member project is deleted, the portfolio still loads and notes that the member was left out of the totals.</li></ul>
+<div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#create">Create a portfolio</a></li><li><a href="#read">Read the Summary</a></li><li><a href="#example">A worked example</a></li><li><a href="#mixed">Mixed currencies and time-based projects</a></li><li><a href="#export">Export and report</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/capex-opex-cost-accounts-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-27.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">CAPEX, OPEX or a client: splitting Jira project cost with cost accounts</span><span class="rel-text">How to split the cost of Jira work into capitalized and operating spend, clients or cost centres with Cost Tracker&#x27;s cost accounts, defined by JQL, with their own rates.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/project-expenses-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-22.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Licences, travel, hosting: adding non-labor costs to a Jira project</span><span class="rel-text">How to add expenses to a Jira project&#x27;s cost with Cost Tracker: one-off and recurring expenses, categories and accounts, and how they feed actual cost and the forecast.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/hourly-rates-history-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-19.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history</span><span class="rel-text">How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the votes split: running a planning poker round that converges – Vudia</title>
+<meta name="description" content="What to do when planning poker estimates disagree in Jira: hidden votes with notes, the round timer, Suggest estimate, reading the reveal, re-voting and saving the final estimate with Planning poker+.">
+<link rel="canonical" href="https://vudia.site/blog/planning-poker-split-votes/">
+<meta property="og:title" content="When the votes split: running a planning poker round that converges – Vudia">
+<meta property="og:description" content="What to do when planning poker estimates disagree in Jira: hidden votes with notes, the round timer, Suggest estimate, reading the reveal, re-voting and saving the final estimate with Planning poker+.">
+<meta property="og:url" content="https://vudia.site/blog/planning-poker-split-votes/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "When the votes split: running a planning poker round that converges",
+ "description": "What to do when planning poker estimates disagree in Jira: hidden votes with notes, the round timer, Suggest estimate, reading the reveal, re-voting and saving the final estimate with Planning poker+.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/planning-poker-split-votes/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "When the votes split: running a planning poker round that converges",
+   "item": "https://vudia.site/blog/planning-poker-split-votes/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Planning poker+</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">When the votes split: running a planning poker round that converges</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>The point of planning poker is the moment the cards disagree. A 3 and a 13 on the same story mean two people imagine two different pieces of work, and the five minutes that follow are worth more than the number you finally write down.</p>
+<p>That moment is also where rounds go wrong: the loudest person wins, the team averages the cards, or everybody votes again without saying a word. This guide shows how <a href="/apps/poker-for-jira/">Planning poker+</a> supports a round that converges, and how to run it.</p>
+<p class="in-short"><strong>In short:</strong> Vote in secret with an optional note, reveal all cards at once, and read the result. When two cards tie for the lead the room says the votes are split; discuss the notes, press Re-vote for a fresh hidden round, then the facilitator picks the final estimate and saves it to Jira.</p>
+<h2 id="vote">Vote in secret, with a reason</h2>
+<p>Each estimator picks a card. It is highlighted for them but stays hidden from everybody else until the reveal, so nobody anchors on the first number said aloud.</p><p>Under the deck is an optional note of up to 200 characters, for example <em>assumes the API is already there</em>. Notes stay hidden exactly like the cards and appear for everyone after the reveal. They turn a bare 13 into an assumption the team can check.</p><figure class="art-shot"><img src="/assets/blog/shots/pkv-vote.jpg" alt="Planning poker room: WEB-1 Design new homepage layout, hours deck with 8h selected, a note, Suggest estimate, timer buttons, and voting status with one estimator voted and one waiting" loading="lazy"><figcaption>The room before the reveal: the deck, a note, Suggest estimate, the timer and the voting status.</figcaption></figure><p><strong>Voting status</strong> lists everyone expected to vote as <em>voted</em> or <em>waiting</em>. When the last person has voted, the facilitator sees a banner saying the results can be revealed.</p>
+<h2 id="help">Two helpers: the timer and Suggest estimate</h2>
+<ul><li><strong>Timer.</strong> The facilitator can run a round timer of 30 seconds, 60 seconds or 2 minutes. When it runs out the votes are revealed automatically, so treat it as a soft deadline that stops one work item from eating the meeting.</li><li><strong>💡 Suggest estimate.</strong> It searches your own Jira for work items whose summary shares keywords with the current one and already have a story point value, takes the median and snaps it to the nearest card: <em>Looks like 5 – based on 12 similar work items</em>. It is a JQL search run with your permissions; no AI or outside service is involved. On a site with nothing similar estimated yet it says so, as in the screenshot above.</li></ul>
+<h2 id="reveal">Read the reveal</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/pkv-reveal.jpg" alt="Results after the reveal: one vote of 8h, voted 1 of 2, distribution 1x 8h, with Re-vote, Final estimate 8h and Save & next" loading="lazy"><figcaption>After the reveal: the cards, Voted 1/2, the distribution, and the facilitator's Re-vote, Final estimate and Save &amp; next.</figcaption></figure><table><thead><tr><th>Element</th><th>What it tells you</th></tr></thead><tbody><tr><td><strong>Most Votes</strong></td><td>From 3 votes onwards, when a single card leads</td></tr><tr><td><em>The votes are split: 5 and 13 (2 votes each). Discuss and revote.</em></td><td>Two or more cards tie for the lead: there is no single answer yet</td></tr><tr><td><strong>Voted N/M</strong></td><td>How many of the game's estimators cast a card</td></tr><tr><td>Distribution</td><td>One row per card, such as <code>3x 5</code>, most frequent first</td></tr><tr><td><strong>Notes</strong></td><td>Each note with its author</td></tr></tbody></table><p>With one or two votes the Most Votes block is hidden, because a single vote is not a majority, as in the screenshot where one of two estimators has voted.</p>
+<h2 id="example">A worked example</h2>
+<div class="example"><p>Four developers estimate <em>Implement responsive navigation menu</em> in story points. The reveal shows <code>2x 3</code> and <code>2x 8</code>, and the room says <em>The votes are split: 3 and 8 (2 votes each). Discuss and revote.</em></p><p>The notes explain it. The two 3s say <em>reuse the existing header component</em>; one 8 says <em>the header has no mobile breakpoint, needs a rewrite</em>. That is a question of fact, not of opinion: someone opens the component, confirms the rewrite, and the team presses <strong>Re-vote</strong>.</p><p>The second round comes back <code>3x 8</code> and <code>1x 5</code>. Most Votes shows 8, the facilitator keeps 8 in <strong>Final estimate</strong> and presses <strong>Save &amp; next</strong>. Without the notes the team would likely have settled on 5, a number nobody voted for in the first round.</p></div>
+<h2 id="save">Save the final estimate</h2>
+<p>After the reveal the facilitator gets a <strong>Final estimate</strong> selector, prefilled with the leading card. The button reads <strong>Save &amp; next</strong> while other work items are unestimated and opens the next one; on the last one it reads <strong>Save &amp; finish</strong> and asks to confirm.</p><p>The value is written to the Jira field chosen for the game and the room confirms with <strong>✓ Estimate saved</strong>. If Jira refuses, the room shows why; see <a href="/blog/save-story-points-to-jira/">when the estimate won't save</a>. An estimator can still change their card after the reveal; the results update live for everyone.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Averaging a split.</strong> A 3 and an 8 averaged to 5 hides the disagreement. Discuss, then re-vote.</li><li><strong>Re-voting without talking.</strong> Re-vote clears the cards for a fresh hidden round. Without a discussion in between, people just guess what the others will play.</li><li><strong>Revealing too early.</strong> Wait for the voting status to show everyone, or set the timer so the reveal comes on its own.</li><li><strong>Ignoring ☕ and ∞.</strong> They take part like any other card. Several of them mean the team is tired or the work item is too vague to estimate; take a break or split the story.</li><li><strong>No call to talk on.</strong> The app has no chat, audio or video. Agree on a call or a channel before the game starts.</li></ul><p>When the team can't meet at the same time, the same discussion happens in an <a href="/blog/async-planning-poker/">async game</a>.</p>
+<div class="art-cta"><p>Planning poker+ installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/poker-for-jira/">Explore Planning poker+</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#vote">Vote in secret, with a reason</a></li><li><a href="#help">Two helpers: the timer and Suggest estimate</a></li><li><a href="#reveal">Read the reveal</a></li><li><a href="#example">A worked example</a></li><li><a href="#save">Save the final estimate</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/planning-poker-reports-csv/">
+<span class="rel-cover"><img src="/assets/blog/cover-30.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">After the planning session: game reports, CSV export and reusing a setup</span><span class="rel-text">How to review a planning poker game in Jira after the session: the game report, the CSV export with every vote and note, cloning a game&#x27;s configuration for the next sprint, and what deleting a game does.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/save-story-points-to-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-23.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Planning poker estimate won&#x27;t save to Jira? Fixing the Story Points field</span><span class="rel-text">Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/planning-poker-decks-and-fields/">
+<span class="rel-cover"><img src="/assets/blog/cover-16.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Story points or hours? Choosing a deck and an estimation field for planning poker in Jira</span><span class="rel-text">How to choose a card deck and an estimation field in Planning poker+: Fibonacci, T-shirt or time cards, where each estimate is written in Jira, and how to fix write errors.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

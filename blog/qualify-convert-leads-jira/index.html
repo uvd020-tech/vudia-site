@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From lead to deal: qualifying and converting leads in Jira – Vudia</title>
+<meta name="description" content="How to work leads in CRM for Jira: statuses, rating and source, the leads board, stale leads, converting a qualified lead into a deal with its contact, company and products, and recording why leads are lost.">
+<link rel="canonical" href="https://vudia.site/blog/qualify-convert-leads-jira/">
+<meta property="og:title" content="From lead to deal: qualifying and converting leads in Jira – Vudia">
+<meta property="og:description" content="How to work leads in CRM for Jira: statuses, rating and source, the leads board, stale leads, converting a qualified lead into a deal with its contact, company and products, and recording why leads are lost.">
+<meta property="og:url" content="https://vudia.site/blog/qualify-convert-leads-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "From lead to deal: qualifying and converting leads in Jira",
+ "description": "How to work leads in CRM for Jira: statuses, rating and source, the leads board, stale leads, converting a qualified lead into a deal with its contact, company and products, and recording why leads are lost.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/qualify-convert-leads-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "From lead to deal: qualifying and converting leads in Jira",
+   "item": "https://vudia.site/blog/qualify-convert-leads-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">From lead to deal: qualifying and converting leads in Jira</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>Most people who show interest never buy. If every enquiry goes straight into the pipeline as a deal, the forecast fills with names that were never real opportunities, and the sales team stops trusting it.</p>
+<p><a href="/apps/crm-for-jira/">CRM for Jira</a> keeps leads and deals apart on purpose. This guide shows how to work a lead from the first contact to a qualified opportunity, and what happens when you convert it.</p>
+<p class="in-short"><strong>In short:</strong> Add a lead with a rating, source and assignee, move it through New, Contacted and Qualified on the board or in the table, and press Convert to deal when it is a real opportunity. The app creates the deal in the first pipeline stage with the lead's products, links or creates the contact and company, and marks the lead Converted.</p>
+<h2 id="add">Capture a lead</h2>
+<p>Open <strong>Leads</strong> and press <strong>Create lead</strong>. Only the name is required; the rest helps you decide whom to call first:</p><table><thead><tr><th>Field</th><th>What it is for</th></tr></thead><tbody><tr><td>Status</td><td>New, Contacted, Qualified, Converted or Lost by default; your administrator can add more</td></tr><tr><td>Rating</td><td>Hot, Warm or Cold: how likely the lead is to buy</td></tr><tr><td>Source</td><td>Web, Referral, Advertisement, Trade show, Cold call, Partner or Other; reports show which sources convert</td></tr><tr><td>Assignee</td><td>Who is responsible; leads with none are found with the Unassigned figure</td></tr><tr><td>Contact and company</td><td>Link existing records, or just type the names</td></tr><tr><td>Products</td><td>What the prospect asked about; they carry over when you convert</td></tr></tbody></table><p>Email and phone are checked for a sensible format, and two leads can't share one email address.</p>
+<h2 id="board">Work the board</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/crl-kanban.jpg" alt="CRM leads board: figures for my leads 5, unassigned 3, stale 3, new leads 7 and converted 1; columns New, Contacted and Qualified with lead cards showing rating, source, company, contact and stale flags" loading="lazy"><figcaption>The leads board: one column per status, with rating, source and a stale flag on each card.</figcaption></figure><p>Switch to the board with <strong>Kanban view</strong>. Drag a card to another column to change its status. A card shows <em>Stale · 16d</em> once the lead has gone that many days without a status change; a lead counts as stale after 14 days.</p><p>The figures at the top count <strong>My leads</strong>, <strong>Unassigned</strong> and <strong>Stale</strong>, each with <em>Show these</em> to narrow the list, and the leads <strong>New</strong> and <strong>Converted</strong> in the last 30 days against the 30 days before.</p>
+<h2 id="convert">Convert a qualified lead</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/crl-lead.jpg" alt="Lead card Fleet visibility for regional depots: Hot, Ashford Freight, Grace Turner, source Web, status Qualified, one product Platform License Standard at 12,000 dollars, with Mark as lost and Convert to deal buttons" loading="lazy"><figcaption>A qualified lead with one product attached, ready to convert.</figcaption></figure><p>Open the lead and press <strong>Convert to deal</strong>, or choose Converted in its row of statuses. After you confirm, the app:</p><ul><li>creates a deal in the first stage of your pipeline, <em>New</em> unless your administrator changed it, with an amount equal to the lead's products;</li><li>uses the lead's contact and company if they are linked, or finds a company with the same name and a contact with the same email, or creates them from the names on the lead;</li><li>carries over the lead's products, marks the lead Converted and links the two records both ways.</li></ul><figure class="art-shot narrow"><img src="/assets/blog/shots/crl-convert.jpg" alt="Confirmation dialog: Convert Fleet visibility for regional depots? This creates a Deal linking Company Ashford Freight and Contact Grace Turner, reusing either one if it already exists, and marks the lead as converted" loading="lazy"><figcaption>The confirmation names the company and contact the new deal will link to.</figcaption></figure>
+<h2 id="example">A worked example</h2>
+<div class="example"><p>The board above holds three New, three Contacted and two Qualified leads, and one lead has already been converted.</p><ul><li>All three <strong>Contacted</strong> leads carry a stale flag: 16, 18 and 30 days without a status change. Someone talked to them and nobody followed up. That is the first job of the week, before any new lead.</li><li><strong>Fleet visibility for regional depots</strong> is Hot, came from the website, and the prospect asked about a <em>Platform License — Standard</em> at $12,000. It is Qualified, so it is ready to convert.</li><li>Converting it creates a deal of <strong>$12,000</strong> in the New stage, linked to Ashford Freight and Grace Turner. At the New stage's default 10% probability it adds <strong>$1,200</strong> to the weighted pipeline, not $12,000, which is exactly why it should not have been a deal on day one.</li></ul></div>
+<h2 id="lost">Lose a lead properly</h2>
+<p>Set the status to <strong>Lost</strong>, or drag the card to that column, and choose a reason: Unqualified, No Response, Not Interested, Duplicate, Wrong Contact or Other. Lost leads keep their reason, and reports use the source to show which sources convert.</p><p>What happens after conversion, from stages to the weighted forecast, is covered in <a href="/blog/sales-forecast-pipeline/">a sales forecast you can trust</a>.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Creating deals instead of leads.</strong> An enquiry is not an opportunity. Deals in the pipeline should be ones you are actively working.</li><li><strong>Converting before adding products.</strong> The new deal's amount is the lead's products. Without them it starts at zero and stays out of the forecast until someone fills it in.</li><li><strong>Typing names that already exist differently.</strong> Conversion matches a company by name and a contact by email. <em>Ashford Freight Ltd</em> on the lead creates a second company next to <em>Ashford Freight</em>; link the existing records instead.</li><li><strong>Leaving leads unassigned.</strong> Nobody follows up a lead that belongs to nobody. Check the Unassigned figure weekly.</li><li><strong>Losing everything as Other.</strong> A vague reason is a missed chance to learn which sources bring unqualified leads.</li></ul>
+<div class="art-cta"><p>CRM for Jira installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM for Jira</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#add">Capture a lead</a></li><li><a href="#board">Work the board</a></li><li><a href="#convert">Convert a qualified lead</a></li><li><a href="#example">A worked example</a></li><li><a href="#lost">Lose a lead properly</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/crm-product-catalog-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-32.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">A product catalogue in your Jira CRM: prices, costs, margin and line items</span><span class="rel-text">How to keep a product catalogue in CRM for Jira with price, cost and margin, attach products to leads and deals as line items with discounts, and see which deals use each product and what it earned.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/crm-jira-automation-jql/">
+<span class="rel-cover"><img src="/assets/blog/cover-24.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">When the work is done, the deal moves: Jira Automation and JQL with CRM data</span><span class="rel-text">How to connect sales and delivery in Jira with CRM for Jira: link deals to work items, move deals from Jira Automation rules, and find work by deal stage or owner with JQL.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/crm-roles-permissions-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-20.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Who sees deal amounts? Roles and permissions in CRM for Jira</span><span class="rel-text">How roles work in CRM for Jira: Administrator, User and Viewer, custom roles per section, what each permission covers, and how CRM fields on work items affect visibility.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

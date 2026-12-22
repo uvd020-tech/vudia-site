@@ -800,6 +800,158 @@
   ],
   "blog": [
     {
+      "title": "Find the work items that will hurt your sprint: 13 ready-made checks in Jira",
+      "path": "/blog/jira-sprint-health-checks/",
+      "article": "data/articles/jira-sprint-health-checks.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-25.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "Is your Jira backlog growing? Status history week by week",
+      "path": "/blog/jira-backlog-growing-status-history/",
+      "article": "data/articles/jira-backlog-growing-status-history.json",
+      "app": "Sumgrid: Pivot Tables & Sums for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-26.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Sumgrid"
+      ],
+      "ctas": [
+        [
+          "Explore Sumgrid",
+          "/apps/sumgrid/"
+        ]
+      ],
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "CAPEX, OPEX or a client: splitting Jira project cost with cost accounts",
+      "path": "/blog/capex-opex-cost-accounts-jira/",
+      "article": "data/articles/capex-opex-cost-accounts-jira.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-27.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "One view of several Jira projects: cost, budget and profit in a portfolio",
+      "path": "/blog/jira-project-portfolio-cost/",
+      "article": "data/articles/jira-project-portfolio-cost.json",
+      "app": "Cost Tracker ++ for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-28.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Cost Tracker ++"
+      ],
+      "ctas": [
+        [
+          "Explore Cost Tracker",
+          "/apps/cost-tracker-for-jira/"
+        ]
+      ],
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "When the votes split: running a planning poker round that converges",
+      "path": "/blog/planning-poker-split-votes/",
+      "article": "data/articles/planning-poker-split-votes.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-29.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "After the planning session: game reports, CSV export and reusing a setup",
+      "path": "/blog/planning-poker-reports-csv/",
+      "article": "data/articles/planning-poker-reports-csv.json",
+      "app": "Planning poker+ for Jira",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-30.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "Planning poker+"
+      ],
+      "ctas": [
+        [
+          "Explore Planning poker+",
+          "/apps/poker-for-jira/"
+        ]
+      ],
+      "ctaText": "Planning poker+ installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "From lead to deal: qualifying and converting leads in Jira",
+      "path": "/blog/qualify-convert-leads-jira/",
+      "article": "data/articles/qualify-convert-leads-jira.json",
+      "app": "CRM",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-31.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM for Jira",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+    },
+    {
+      "title": "A product catalogue in your Jira CRM: prices, costs, margin and line items",
+      "path": "/blog/crm-product-catalog-jira/",
+      "article": "data/articles/crm-product-catalog-jira.json",
+      "app": "CRM",
+      "date": "2026-12-23",
+      "cover": "/assets/blog/cover-32.jpg",
+      "readMinutes": 4,
+      "chips": [
+        "CRM"
+      ],
+      "ctas": [
+        [
+          "Explore CRM for Jira",
+          "/apps/crm-for-jira/"
+        ]
+      ],
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+    },
+    {
       "title": "Where does work wait? Lead time, cycle time and time in status in Jira",
       "path": "/blog/cycle-time-time-in-status-jira/",
       "article": "data/articles/cycle-time-time-in-status-jira.json",

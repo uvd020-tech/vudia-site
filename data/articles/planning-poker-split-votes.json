@@ -1,0 +1,41 @@
+{
+  "title": "When the votes split: running a planning poker round that converges",
+  "description": "What to do when planning poker estimates disagree in Jira: hidden votes with notes, the round timer, Suggest estimate, reading the reveal, re-voting and saving the final estimate with Planning poker+.",
+  "intro": [
+    "The point of planning poker is the moment the cards disagree. A 3 and a 13 on the same story mean two people imagine two different pieces of work, and the five minutes that follow are worth more than the number you finally write down.",
+    "That moment is also where rounds go wrong: the loudest person wins, the team averages the cards, or everybody votes again without saying a word. This guide shows how <a href=\"/apps/poker-for-jira/\">Planning poker+</a> supports a round that converges, and how to run it."
+  ],
+  "short": "Vote in secret with an optional note, reveal all cards at once, and read the result. When two cards tie for the lead the room says the votes are split; discuss the notes, press Re-vote for a fresh hidden round, then the facilitator picks the final estimate and saves it to Jira.",
+  "sections": [
+    {
+      "id": "vote",
+      "title": "Vote in secret, with a reason",
+      "html": "<p>Each estimator picks a card. It is highlighted for them but stays hidden from everybody else until the reveal, so nobody anchors on the first number said aloud.</p><p>Under the deck is an optional note of up to 200 characters, for example <em>assumes the API is already there</em>. Notes stay hidden exactly like the cards and appear for everyone after the reveal. They turn a bare 13 into an assumption the team can check.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/pkv-vote.jpg\" alt=\"Planning poker room: WEB-1 Design new homepage layout, hours deck with 8h selected, a note, Suggest estimate, timer buttons, and voting status with one estimator voted and one waiting\" loading=\"lazy\"><figcaption>The room before the reveal: the deck, a note, Suggest estimate, the timer and the voting status.</figcaption></figure><p><strong>Voting status</strong> lists everyone expected to vote as <em>voted</em> or <em>waiting</em>. When the last person has voted, the facilitator sees a banner saying the results can be revealed.</p>"
+    },
+    {
+      "id": "help",
+      "title": "Two helpers: the timer and Suggest estimate",
+      "html": "<ul><li><strong>Timer.</strong> The facilitator can run a round timer of 30 seconds, 60 seconds or 2 minutes. When it runs out the votes are revealed automatically, so treat it as a soft deadline that stops one work item from eating the meeting.</li><li><strong>💡 Suggest estimate.</strong> It searches your own Jira for work items whose summary shares keywords with the current one and already have a story point value, takes the median and snaps it to the nearest card: <em>Looks like 5 – based on 12 similar work items</em>. It is a JQL search run with your permissions; no AI or outside service is involved. On a site with nothing similar estimated yet it says so, as in the screenshot above.</li></ul>"
+    },
+    {
+      "id": "reveal",
+      "title": "Read the reveal",
+      "html": "<figure class=\"art-shot\"><img src=\"/assets/blog/shots/pkv-reveal.jpg\" alt=\"Results after the reveal: one vote of 8h, voted 1 of 2, distribution 1x 8h, with Re-vote, Final estimate 8h and Save & next\" loading=\"lazy\"><figcaption>After the reveal: the cards, Voted 1/2, the distribution, and the facilitator's Re-vote, Final estimate and Save &amp; next.</figcaption></figure><table><thead><tr><th>Element</th><th>What it tells you</th></tr></thead><tbody><tr><td><strong>Most Votes</strong></td><td>From 3 votes onwards, when a single card leads</td></tr><tr><td><em>The votes are split: 5 and 13 (2 votes each). Discuss and revote.</em></td><td>Two or more cards tie for the lead: there is no single answer yet</td></tr><tr><td><strong>Voted N/M</strong></td><td>How many of the game's estimators cast a card</td></tr><tr><td>Distribution</td><td>One row per card, such as <code>3x 5</code>, most frequent first</td></tr><tr><td><strong>Notes</strong></td><td>Each note with its author</td></tr></tbody></table><p>With one or two votes the Most Votes block is hidden, because a single vote is not a majority, as in the screenshot where one of two estimators has voted.</p>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<div class=\"example\"><p>Four developers estimate <em>Implement responsive navigation menu</em> in story points. The reveal shows <code>2x 3</code> and <code>2x 8</code>, and the room says <em>The votes are split: 3 and 8 (2 votes each). Discuss and revote.</em></p><p>The notes explain it. The two 3s say <em>reuse the existing header component</em>; one 8 says <em>the header has no mobile breakpoint, needs a rewrite</em>. That is a question of fact, not of opinion: someone opens the component, confirms the rewrite, and the team presses <strong>Re-vote</strong>.</p><p>The second round comes back <code>3x 8</code> and <code>1x 5</code>. Most Votes shows 8, the facilitator keeps 8 in <strong>Final estimate</strong> and presses <strong>Save &amp; next</strong>. Without the notes the team would likely have settled on 5, a number nobody voted for in the first round.</p></div>"
+    },
+    {
+      "id": "save",
+      "title": "Save the final estimate",
+      "html": "<p>After the reveal the facilitator gets a <strong>Final estimate</strong> selector, prefilled with the leading card. The button reads <strong>Save &amp; next</strong> while other work items are unestimated and opens the next one; on the last one it reads <strong>Save &amp; finish</strong> and asks to confirm.</p><p>The value is written to the Jira field chosen for the game and the room confirms with <strong>✓ Estimate saved</strong>. If Jira refuses, the room shows why; see <a href=\"/blog/save-story-points-to-jira/\">when the estimate won't save</a>. An estimator can still change their card after the reveal; the results update live for everyone.</p>"
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Averaging a split.</strong> A 3 and an 8 averaged to 5 hides the disagreement. Discuss, then re-vote.</li><li><strong>Re-voting without talking.</strong> Re-vote clears the cards for a fresh hidden round. Without a discussion in between, people just guess what the others will play.</li><li><strong>Revealing too early.</strong> Wait for the voting status to show everyone, or set the timer so the reveal comes on its own.</li><li><strong>Ignoring ☕ and ∞.</strong> They take part like any other card. Several of them mean the team is tired or the work item is too vague to estimate; take a break or split the story.</li><li><strong>No call to talk on.</strong> The app has no chat, audio or video. Agree on a call or a channel before the game starts.</li></ul><p>When the team can't meet at the same time, the same discussion happens in an <a href=\"/blog/async-planning-poker/\">async game</a>.</p>"
+    }
+  ]
+}

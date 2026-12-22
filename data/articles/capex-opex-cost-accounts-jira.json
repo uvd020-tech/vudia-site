@@ -1,0 +1,41 @@
+{
+  "title": "CAPEX, OPEX or a client: splitting Jira project cost with cost accounts",
+  "description": "How to split the cost of Jira work into capitalized and operating spend, clients or cost centres with Cost Tracker's cost accounts, defined by JQL, with their own rates.",
+  "intro": [
+    "Finance asks a question Jira can't answer on its own: how much of last quarter's development was capitalizable work on the new product, and how much was maintenance? The same question comes in other forms: how much did we spend for this client, or for this cost centre?",
+    "<a href=\"/apps/cost-tracker-for-jira/\">Cost Tracker</a> answers it with cost accounts: named buckets of work, defined by a Jira search, that every worklog is sorted into. No custom field has to be added to your work items."
+  ],
+  "short": "A Jira site administrator creates cost accounts under Setup → Accounts, each with a category (Billable, CAPEX, OPEX or Other) and the work items that belong to it, picked by space, saved filter or JQL. Cost Tracker then splits every project's cost by account on the Overview's Accounts card and in the by-account report.",
+  "sections": [
+    {
+      "id": "what",
+      "title": "What a cost account is",
+      "html": "<p>An account groups work for cost purposes: capitalised versus operating spend, a client, a cost centre. Unlike a Jira custom field, it is defined by a search, so no field has to be filled in on every work item.</p><table><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody><tr><td>Name and Key</td><td>Both unique across the site</td></tr><tr><td>Category</td><td>Billable, Capitalized (CAPEX), Operating (OPEX) or Other</td></tr><tr><td>Issues</td><td>Jira spaces picked from a list, a saved Jira filter, or JQL</td></tr><tr><td>Cost rate, Billing rate</td><td>Optional hourly rates for work on the account's work items, from a date if you like</td></tr><tr><td>Lead, Customer, Contact</td><td>Optional descriptive fields</td></tr><tr><td>Prepaid hours</td><td>Optional package of hours the customer paid for</td></tr><tr><td>Status</td><td>Open or Closed; it filters the list but does not switch the account off</td></tr></tbody></table>"
+    },
+    {
+      "id": "create",
+      "title": "Create an account",
+      "html": "<ol><li>Open <strong>Setup → Accounts</strong> and choose <strong>Create account</strong>. Only Jira site administrators can create, edit or delete accounts; everyone can see them.</li><li>Give it a name and a key, for example <em>Internal R&amp;D</em> and <em>RND</em>, and pick the category <strong>Capitalized (CAPEX)</strong>.</li><li>Under <strong>Cost allocation → Issues</strong>, choose how to find its work items. JQL is the most flexible: a label, a component, an epic or a whole space.</li></ol><figure class=\"art-shot\"><img src=\"/assets/blog/shots/cta-alloc.jpg\" alt=\"Cost allocation section of an account: Jira Filter (JQL) with labels = ct-demo-account-rnd, validated with about 10 issues matching across the site\" loading=\"lazy\"><figcaption>The app checks the JQL as you type and says roughly how many work items match across the site.</figcaption></figure><p>You can create up to 20 accounts, because each one costs an extra Jira search every time a project is calculated.</p>"
+    },
+    {
+      "id": "apply",
+      "title": "How accounts are applied",
+      "html": "<ul><li>For each cost project, the account's search is combined with the project's own scope, so an account never pulls in work from outside the project.</li><li>An account's rate applies to work on its work items. It beats a role's rate and the project default, but not a person's own rate.</li><li>A work item that matches more than one account goes to the account created first, so every worklog has exactly one rate.</li><li>Expenses can be booked to an account too, so licences and contractor invoices land in the right bucket.</li></ul>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<figure class=\"art-shot narrow\"><img src=\"/assets/blog/shots/cta-card.jpg\" alt=\"Accounts card on a project's Overview: Billable 44,760 dollars, 92 percent; No account 3,740 dollars, 8 percent; top account DEMO-NORTHWIND Northwind Retail\" loading=\"lazy\"><figcaption>The Accounts card on the Overview of a web store redesign.</figcaption></figure><div class=\"example\"><p>The web store redesign for Northwind Retail has an actual cost of $48,500. The client's work is defined by one billable account, <strong>Northwind Retail</strong>, with a billing rate of 125 per hour. The Accounts card splits the cost:</p><ul><li><strong>Billable: $44,760 (92%)</strong>, the work the client pays for;</li><li><strong>No account: $3,740 (8%)</strong>, work in the project's scope that matches no account.</li></ul><p>The 8% is the useful part. It is internal time inside a client project: either legitimate overhead, or work someone forgot to label and so can't bill. Click through to the by-account report to see which work items it is.</p></div>"
+    },
+    {
+      "id": "report",
+      "title": "Report by account",
+      "html": "<p>Open <strong>Reports</strong> and break the project's cost down <strong>by account</strong> to see the same split work item by work item.</p><p>For clients who pay for a block of hours in advance, the same account carries the package: see <a href=\"/blog/prepaid-hours-retainer/\">retainers and prepaid hours</a>.</p>"
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Overlapping accounts.</strong> A work item that matches two accounts goes to the one created first, silently. Make the searches exclusive, for example with <code>AND labels != capex</code> on the OPEX account.</li><li><strong>Expecting an account rate to beat a person's rate.</strong> A person's own rate wins. Account rates beat only roles and the project default.</li><li><strong>Closing an account to stop it counting.</strong> Closed is a label for the list; the account still applies. Change or remove its search instead.</li><li><strong>A saved filter only some people can see.</strong> For a person who can't see the filter the account is skipped, and their copy of the report is not kept, so others still get the full figures. JQL avoids the problem.</li><li><strong>Mixing currencies.</strong> Account rates are plain numbers applied in each project's own currency; nothing is converted.</li></ul>"
+    }
+  ]
+}

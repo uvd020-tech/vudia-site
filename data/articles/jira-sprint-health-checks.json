@@ -1,0 +1,41 @@
+{
+  "title": "Find the work items that will hurt your sprint: 13 ready-made checks in Jira",
+  "description": "Ready-made checks in Sumgrid flag over-estimate work, carried-over items, stalled work, overdue items and broken parent-subtask states in any Jira report, with the work items behind each one.",
+  "intro": [
+    "Every sprint planning meeting has the same blind spots: a story that has quietly been in progress for three weeks, work dragged over from the last sprint twice, an epic marked done while two of its subtasks are still open. None of them shows up in a burndown chart, and nobody has time to hunt for them by hand.",
+    "<a href=\"/apps/sumgrid/\">Sumgrid</a> runs a set of ready-made checks on every report and points at the work items that need a look. This guide shows what each check catches, which ones to switch on, and how to turn the list into a short agenda for planning."
+  ],
+  "short": "In a Sumgrid report, tick the checks in the layout. A chip above the table counts the work items that fail any of them; open it to list them all or by check. Put Failed check on the rows to count failures per check, and open the list to fix them one by one before planning.",
+  "sections": [
+    {
+      "id": "what",
+      "title": "Thirteen checks in four groups",
+      "html": "<table><thead><tr><th>Group</th><th>Checks</th></tr></thead><tbody><tr><td>Time tracking</td><td>More time spent than estimated · in progress with no estimate · open with no time remaining · time logged with no estimate · done with no time logged</td></tr><tr><td>Status</td><td>Done, with open subtasks · open, with every subtask done · open and carried over from a closed sprint · in progress, not updated for 14 days</td></tr><tr><td>Dates</td><td>Open and past its due date · open with no due date</td></tr><tr><td>People</td><td>In progress with no assignee</td></tr><tr><td>Service management</td><td>SLA breached in the current or last cycle, on sites with Jira Service Management</td></tr></tbody></table><p>A new report starts with the checks that rarely flag healthy work: over estimate, the two subtask checks, carried over, not updated, overdue and SLA breached. The others suit teams that track time or set due dates on everything; tick them when they fit how your team works.</p>"
+    },
+    {
+      "id": "run",
+      "title": "Run the checks on a report",
+      "html": "<ol><li>Open any report, or start one from the <strong>Work items by type and status</strong> template, and point it at the sprint, board or space you plan.</li><li>Open <strong>Edit layout</strong> and tick the checks under <strong>Checks</strong>.</li><li>A chip above the table counts the work items that fail at least one check, such as <em>58 need a look</em>. Open it to list all of them, or only those failing one check.</li></ol><figure class=\"art-shot\"><img src=\"/assets/blog/shots/sgc-menu.jpg\" alt=\"Sumgrid report with the checks chip open: 58 need a look, split into more time spent than estimated 35, carried over from a closed sprint 10, not updated for 14 days 17, past due date 8\" loading=\"lazy\"><figcaption>The checks chip on a report of 90 work items: 58 fail at least one check, broken down by check.</figcaption></figure><p>In every list, a warning sign follows the work item's key, and its tooltip names the checks it fails.</p>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<p>The report above covers 90 work items of a mobile team. The chip says 58 need a look:</p><div class=\"example\"><ul><li><strong>35</strong> have more time spent than estimated;</li><li><strong>17</strong> are in progress but not updated for 14 days;</li><li><strong>10</strong> are open and were carried over from a closed sprint;</li><li><strong>8</strong> are open and past their due date.</li></ul><p>The four numbers add up to 70, more than 58, because one work item can fail several checks. It is listed once in the total and under every check it fails.</p></div><p>Start with the smallest, most actionable group. Clicking <em>carried over from a closed sprint</em> lists its ten work items:</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/sgc-list.jpg\" alt=\"List of the ten work items carried over from a closed sprint: eight are In Review, one To Do and one In Progress\" loading=\"lazy\"><figcaption>The ten carried-over work items. Eight of them are waiting in review.</figcaption></figure><p>Eight of the ten are <strong>In Review</strong>. The sprint did not slip because the work was too big; it slipped because finished work waited for a reviewer. That is one conversation in planning (who reviews, and when), not ten separate ones.</p>"
+    },
+    {
+      "id": "count",
+      "title": "Count failures per check",
+      "html": "<p><strong>Failed check</strong> is also a field. Put it on the rows to count the work items failing each check, with the rest under <em>Passes every check</em>. Add it as a quick filter to narrow the table, the chart or the tree to one problem, or as a list column next to the work items.</p><p>Clicking any figure lists the work items by key. <strong>Open in Jira search</strong> opens the same work items in Jira, where you can bulk-change them, for example to move all overdue items to the next sprint at once.</p>"
+    },
+    {
+      "id": "everywhere",
+      "title": "See it without opening the report",
+      "html": "<ul><li><strong>Dashboard.</strong> Save the report and add the Sumgrid gadget to the team's dashboard. It reads fresh data every time the dashboard loads.</li><li><strong>On the work item.</strong> Every work item has a <strong>Progress</strong> section in its side panel. On an epic it shows how many work items below it fail the default checks, by check, so the epic owner sees the problems without a report.</li></ul>"
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Ticking every check at once.</strong> Due date checks on a team that never sets due dates flag almost everything, and the real problems drown. Start with the defaults and add a check only when your team works that way.</li><li><strong>Adding up the check counts.</strong> One work item can fail several checks, so the counts overlap. The chip's total counts each work item once.</li><li><strong>Expecting checks in the History view.</strong> Checks read the work as it is now, so the History view does not offer them.</li><li><strong>Fixing items one by one in the report.</strong> Use <strong>Open in Jira search</strong> and bulk-change them in Jira instead.</li><li><strong>Checking a source that is too wide.</strong> A report covers up to 10,000 work items. A whole site's worth of old work buries this sprint's problems; point the report at the board or sprint you plan.</li></ul><p>For the time side of the same picture, see <a href=\"/blog/time-vs-estimate-by-epic/\">time spent vs estimate by epic</a>.</p>"
+    }
+  ]
+}

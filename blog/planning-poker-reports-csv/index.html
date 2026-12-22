@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the planning session: game reports, CSV export and reusing a setup – Vudia</title>
+<meta name="description" content="How to review a planning poker game in Jira after the session: the game report, the CSV export with every vote and note, cloning a game&#x27;s configuration for the next sprint, and what deleting a game does.">
+<link rel="canonical" href="https://vudia.site/blog/planning-poker-reports-csv/">
+<meta property="og:title" content="After the planning session: game reports, CSV export and reusing a setup – Vudia">
+<meta property="og:description" content="How to review a planning poker game in Jira after the session: the game report, the CSV export with every vote and note, cloning a game&#x27;s configuration for the next sprint, and what deleting a game does.">
+<meta property="og:url" content="https://vudia.site/blog/planning-poker-reports-csv/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "After the planning session: game reports, CSV export and reusing a setup",
+ "description": "How to review a planning poker game in Jira after the session: the game report, the CSV export with every vote and note, cloning a game's configuration for the next sprint, and what deleting a game does.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/planning-poker-reports-csv/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "After the planning session: game reports, CSV export and reusing a setup",
+   "item": "https://vudia.site/blog/planning-poker-reports-csv/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">Planning poker+</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">After the planning session: game reports, CSV export and reusing a setup</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>When planning ends, the estimates are already in Jira. What is not in Jira is how the team got there: who voted what, which work items needed three rounds, what people wrote in their notes. That is the material for a retrospective and for the next planning session.</p>
+<p><a href="/apps/poker-for-jira/">Planning poker+</a> keeps it in each game's report and its CSV export. This guide shows where to find them and how to set up the next game in a minute.</p>
+<p class="in-short"><strong>In short:</strong> On the Games screen, the ⋯ menu of each game has Open report, Export results (CSV), Clone game configuration, Copy game URL, Edit game and Delete game. The report counts work items, estimated work items and the sum of numeric estimates; the CSV adds who voted what, with their notes.</p>
+<h2 id="games">The Games screen</h2>
+<p>The Games screen lists every game you are allowed to see, the 500 most recent. Filter by name, <strong>Facilitator</strong>, <strong>Status</strong> (Active or Finished) or <strong>Access</strong> (Private or Public), and sort by <strong>Created</strong> or <strong>Updated</strong>.</p><figure class="art-shot"><img src="/assets/blog/shots/pkm-list.jpg" alt="Games screen filtered by Sprint, with the actions menu of Sprint 24 planning open: Edit game, Clone game configuration, Copy game URL, Export results (CSV), Open report, Delete game" loading="lazy"><figcaption>The ⋯ menu of a game. Everything after the session starts here.</figcaption></figure><p>A game counts as Finished when the facilitator closed it with <strong>Save &amp; finish</strong>, or when every work item in it has a saved estimate. Private games appear only for their facilitator, estimators and spectators.</p>
+<h2 id="report">The game report</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/pkm-report.jpg" alt="Report of Sprint 24 planning: 9 work items, 3 estimated, SP total 13; WEB-1 estimate 8, WEB-2 estimate 5, WEB-3 coffee card, the rest without votes" loading="lazy"><figcaption><strong>Open report</strong>: three counters, then every work item with its votes and final estimate.</figcaption></figure><p>The report shows how many work items the game holds, how many are estimated, and <strong>SP total</strong>, the sum of the numeric final estimates saved in the game. Below is a table of <strong>Work</strong>, <strong>Votes</strong> (how many cards were cast) and <strong>Estimate</strong>. Keys and summaries open Jira in a new tab.</p>
+<h2 id="example">A worked example</h2>
+<div class="example"><p>The report above is from a planning session that stopped after three of nine work items. It reads:</p><ul><li><strong>3 estimated</strong>: WEB-1 at 8, WEB-2 at 5 and WEB-3 at ☕.</li><li><strong>SP total 13</strong> = 8 + 5. The ☕ is shown in the table but adds nothing, because it is not a number.</li><li><strong>Six work items with 0 votes.</strong> They were never reached, which is the first item for the next session.</li></ul><p>Two things are worth a closer look. WEB-3 ended on ☕: <em>Migrate content to the new CMS</em> was too vague to estimate, so it needs splitting before the next game. And this game used an hours deck, so the 13 is hours, not story points: the counter adds numbers, whatever the cards mean.</p></div>
+<h2 id="csv">The CSV export</h2>
+<p>The CSV button in the report and <strong>Export results (CSV)</strong> in the ⋯ menu download the same data:</p><table><thead><tr><th>Column</th><th>Contents</th></tr></thead><tbody><tr><td>Key, Work item</td><td>The work item's key and summary</td></tr><tr><td>Votes</td><td>Number of cards cast</td></tr><tr><td>Final estimate</td><td>The saved value, if any</td></tr><tr><td>Votes cast</td><td>Who voted what, with notes in brackets, for example <code>Emma Collins: 5; Liam Carter: 8 (needs a spike)</code>. A skipped vote shows as <em>skipped</em>; votes not yet revealed show <em>Hidden until the votes are revealed</em></td></tr></tbody></table><p>The file is made in your browser from the data on screen. In a retrospective, read <em>Votes cast</em> for the work items where the cards differed most: their estimates are the most likely to be wrong, and the notes say why.</p>
+<h2 id="clone">Set up the next game in a minute</h2>
+<p><strong>Clone game configuration</strong> reuses a game's settings. <strong>Only general configuration</strong> prefills the wizard and lets you pick fresh work items, which suits the next sprint; <strong>Complete game (full duplicate)</strong> copies the backlog too, for example to estimate the same items with another team. Votes and estimates are never copied.</p><p><strong>Copy game URL</strong> puts a direct link to the room on the clipboard, ready for the meeting invite.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Reading SP total as story points in an hours game.</strong> It is the sum of the numeric final estimates, whatever the deck. In an hours game it is hours.</li><li><strong>Expecting ∞, ☕ or T-shirt sizes in the total.</strong> They appear in the table but don't add up; if nothing numeric was saved, the counter shows –.</li><li><strong>Deleting a game to undo estimates.</strong> Deleting removes the game, its backlog and every vote, after a confirmation, and cannot be undone. Estimates already written to Jira stay where they are.</li><li><strong>Looking for an old game that is gone.</strong> The screen lists the 500 most recent games; export the CSV of games you want to keep.</li><li><strong>Exporting before the reveal.</strong> Votes that haven't been revealed show as hidden in the CSV.</li></ul><p>Which deck and field to use for the next game is covered in <a href="/blog/planning-poker-decks-and-fields/">story points or hours</a>.</p>
+<div class="art-cta"><p>Planning poker+ installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/poker-for-jira/">Explore Planning poker+</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#games">The Games screen</a></li><li><a href="#report">The game report</a></li><li><a href="#example">A worked example</a></li><li><a href="#csv">The CSV export</a></li><li><a href="#clone">Set up the next game in a minute</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/planning-poker-split-votes/">
+<span class="rel-cover"><img src="/assets/blog/cover-29.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">When the votes split: running a planning poker round that converges</span><span class="rel-text">What to do when planning poker estimates disagree in Jira: hidden votes with notes, the round timer, Suggest estimate, reading the reveal, re-voting and saving the final estimate with Planning poker+.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/save-story-points-to-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-23.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Planning poker estimate won&#x27;t save to Jira? Fixing the Story Points field</span><span class="rel-text">Why a planning poker estimate fails to save to Jira and how to fix it: the Story Points field on the edit screen, team-managed estimation, board estimation and the Edit issues permission.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/planning-poker-decks-and-fields/">
+<span class="rel-cover"><img src="/assets/blog/cover-16.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Story points or hours? Choosing a deck and an estimation field for planning poker in Jira</span><span class="rel-text">How to choose a card deck and an estimation field in Planning poker+: Fibonacci, T-shirt or time cards, where each estimate is written in Jira, and how to fix write errors.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

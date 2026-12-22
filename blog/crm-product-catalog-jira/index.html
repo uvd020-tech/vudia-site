@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A product catalogue in your Jira CRM: prices, costs, margin and line items – Vudia</title>
+<meta name="description" content="How to keep a product catalogue in CRM for Jira with price, cost and margin, attach products to leads and deals as line items with discounts, and see which deals use each product and what it earned.">
+<link rel="canonical" href="https://vudia.site/blog/crm-product-catalog-jira/">
+<meta property="og:title" content="A product catalogue in your Jira CRM: prices, costs, margin and line items – Vudia">
+<meta property="og:description" content="How to keep a product catalogue in CRM for Jira with price, cost and margin, attach products to leads and deals as line items with discounts, and see which deals use each product and what it earned.">
+<meta property="og:url" content="https://vudia.site/blog/crm-product-catalog-jira/">
+<meta property="og:site_name" content="Vudia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vudia.site/assets/og/vudia.png">
+<meta property="og:image:alt" content="Vudia – apps for Jira and Confluence">
+<meta name="twitter:image" content="https://vudia.site/assets/og/vudia.png">
+<meta name="twitter:image:alt" content="Vudia – apps for Jira and Confluence">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" sizes="any">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=48">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Vudia",
+ "url": "https://vudia.site/",
+ "email": "info@vudia.site",
+ "description": "Vudia is a software studio building focused apps for teams that work in Jira and Confluence."
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A product catalogue in your Jira CRM: prices, costs, margin and line items",
+ "description": "How to keep a product catalogue in CRM for Jira with price, cost and margin, attach products to leads and deals as line items with discounts, and see which deals use each product and what it earned.",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "mainEntityOfPage": "https://vudia.site/blog/crm-product-catalog-jira/",
+ "author": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Vudia",
+  "url": "https://vudia.site/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Vudia",
+   "item": "https://vudia.site/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://vudia.site/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "A product catalogue in your Jira CRM: prices, costs, margin and line items",
+   "item": "https://vudia.site/blog/crm-product-catalog-jira/"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<nav class="main" aria-label="Main"><a href="/#apps">Apps</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a class="cta" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></nav>
+</div></header>
+<main id="content">
+<div class="wrap">
+<article class="article">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<p class="art-meta"><span class="chip">CRM</span><span>December 23, 2026</span><span>4 min read</span></p>
+<h1 class="art-title">A product catalogue in your Jira CRM: prices, costs, margin and line items</h1>
+<div class="art-layout">
+<div class="art-main">
+<p>A deal amount typed by hand tells you how big a sale is. It doesn't tell you what was sold, at what discount, or whether the product that brings the most revenue also brings the most profit.</p>
+<p><a href="/apps/crm-for-jira/">CRM for Jira</a> has a product catalogue for that. Products carry a price and a cost; leads and deals carry them as line items; and each product's card shows the deals it is on. This guide shows how to set it up and what to read from it.</p>
+<p class="in-short"><strong>In short:</strong> Create each thing you sell under Products with a price, a cost, a category and a unit. Attach products to leads and deals as line items; a deal's amount follows its line items, and each line item keeps the price it had when added. A product's card shows its margin, the deals that use it and the revenue they bring.</p>
+<h2 id="catalogue">Build the catalogue</h2>
+<p>Open <strong>Products</strong> and create a product for each thing you sell:</p><table><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody><tr><td>Name</td><td>Required</td></tr><tr><td>SKU</td><td>Your own code; two products can't share one</td></tr><tr><td>Price</td><td>What you charge, zero or more</td></tr><tr><td>Cost</td><td>What it costs you; margin is worked out from price and cost</td></tr><tr><td>Category</td><td>Free text, used to group products in reports</td></tr><tr><td>Unit</td><td>License, Service, Project, Subscription or One-time</td></tr><tr><td>Description</td><td>Free text</td></tr></tbody></table><figure class="art-shot"><img src="/assets/blog/shots/crp-list.jpg" alt="Products list: 7 products, all on deals, none unused, average margin 69 percent; table of Analytics Add-on, Data Migration, Onboarding Package, Platform License Enterprise and Standard, Premium Support and Training Workshop with SKU, price, category and unit" loading="lazy"><figcaption>A catalogue of seven products. The figures on top count products on deals, unused ones and the average margin.</figcaption></figure><p><strong>Average margin</strong> is price minus cost as a share of the price, averaged over the products that have a cost. <strong>Unused</strong> counts products on no deal yet, which is handy for tidying the catalogue.</p>
+<h2 id="lines">Attach products as line items</h2>
+<p>Open a lead or a deal and use <strong>Add product</strong>. Each line item has a quantity and can carry a discount, for example 10% off a $36,000 licence, which gives $32,400.</p><ul><li>A deal's amount is kept in step with its line items, so you don't add them up by hand.</li><li>A line item keeps the price it had when you added it. Changing the catalogue price later does not rewrite existing deals.</li><li>Products on a lead carry over to the deal when you convert it, and set its amount.</li></ul>
+<h2 id="example">A worked example</h2>
+<figure class="art-shot"><img src="/assets/blog/shots/crp-card.jpg" alt="Product card Platform License Enterprise: price 36,000 dollars, cost 4,000, margin 89 percent, used in 4 deals with total revenue 135,000; two deals at full price, one with 10 percent off and one with 15 percent off" loading="lazy"><figcaption>A product's card: price, cost and margin on the right, every deal it is on and the revenue they bring on the left.</figcaption></figure><div class="example"><p><strong>Platform License — Enterprise</strong> lists at $36,000 and costs $4,000 to deliver, an 89% margin. It is on four deals:</p><ul><li>two at full price, $36,000 each;</li><li>Northwind fleet tracking rollout at 10% off, $32,400;</li><li>Calder compliance platform at 15% off, $30,600.</li></ul><p>Total revenue is <strong>$135,000</strong>, not 4 × $36,000 = $144,000: the discounts cost $9,000. Even at 15% off the margin on that deal is still ($30,600 − $4,000) ÷ $30,600 ≈ 87%. Discounting this product is cheap; the question for the sales team is whether the same holds for services such as onboarding, where cost is a much larger share of the price.</p></div>
+<h2 id="reports">Where products show up</h2>
+<ul><li>On each deal and lead, as line items with the total.</li><li>On each product's card: the deals that use it and the revenue they bring.</li><li>In reports, grouped by the product's category.</li></ul><p>For the other half of margin, the cost of the delivery work logged in Jira, see <a href="/blog/deal-to-margin/">from deal to margin</a>.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Leaving the cost empty.</strong> A product without a cost has no margin and is left out of the average margin, which then looks better than it is.</li><li><strong>Changing a price and expecting open deals to follow.</strong> Line items keep the price they had when added. Re-add the product on deals that should use the new price.</li><li><strong>Typing categories inconsistently.</strong> Category is free text; <em>Software</em> and <em>software</em> group separately in reports.</li><li><strong>Typing deal amounts by hand once products are attached.</strong> The amount follows the line items; adjust the quantity or discount instead.</li><li><strong>Keeping dead products.</strong> Use the Unused figure to find products on no deal and delete them in bulk.</li></ul>
+<div class="art-cta"><p>CRM for Jira installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM for Jira</a></p></div>
+</div>
+<aside class="art-side">
+<div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#catalogue">Build the catalogue</a></li><li><a href="#lines">Attach products as line items</a></li><li><a href="#example">A worked example</a></li><li><a href="#reports">Where products show up</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
+</aside>
+</div>
+</article>
+<section class="discover"><div class="discover-in"><h2>Discover more</h2><div class="rel-grid"><a class="rel-card" href="/blog/qualify-convert-leads-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-31.jpg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">From lead to deal: qualifying and converting leads in Jira</span><span class="rel-text">How to work leads in CRM for Jira: statuses, rating and source, the leads board, stale leads, converting a qualified lead into a deal with its contact, company and products, and recording why leads are lost.</span><span class="rel-date">December 23, 2026</span></span></a><a class="rel-card" href="/blog/crm-jira-automation-jql/">
+<span class="rel-cover"><img src="/assets/blog/cover-24.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">When the work is done, the deal moves: Jira Automation and JQL with CRM data</span><span class="rel-text">How to connect sales and delivery in Jira with CRM for Jira: link deals to work items, move deals from Jira Automation rules, and find work by deal stage or owner with JQL.</span><span class="rel-date">December 21, 2026</span></span></a><a class="rel-card" href="/blog/crm-roles-permissions-jira/">
+<span class="rel-cover"><img src="/assets/blog/cover-20.svg" alt="" width="800" height="450" loading="lazy"></span>
+<span class="rel-body"><span class="rel-title">Who sees deal amounts? Roles and permissions in CRM for Jira</span><span class="rel-text">How roles work in CRM for Jira: Administrator, User and Viewer, custom roles per section, what each permission covers, and how CRM fields on work items affect visibility.</span><span class="rel-date">December 19, 2026</span></span></a></div></div></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
+<p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
+<p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
+</div>
+<p class="foot-copy">&copy; 2026 Vudia</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "title": "Is your Jira backlog growing? Status history week by week",
+  "description": "How to see how much work was to do, in progress and done at the end of each week or month in Jira, with the change since the period before, using Sumgrid's History view.",
+  "intro": [
+    "A Jira board shows where work stands today. It can't tell you whether that is better or worse than a month ago: whether the backlog is shrinking, whether work in progress keeps piling up, or whether the team finishes as fast as it starts.",
+    "<a href=\"/apps/sumgrid/\">Sumgrid</a> has a History view that rebuilds the status of every work item on past dates from its status history. This guide shows how to read it and what a growing line usually means."
+  ],
+  "short": "In a Sumgrid report, set View to History and pick the dates. Each row shows how many work items were to do, in progress and done at the end of that day, week or month, worked out from their status history. Turn on Change vs previous to see how each figure moved, and click a figure to list the work items behind it on that date.",
+  "sections": [
+    {
+      "id": "build",
+      "title": "Build the report",
+      "html": "<ol><li>Choose <strong>New report</strong> and the <strong>Work by status, week by week</strong> template in the <em>Trends</em> group. It is a history of the last 90 days.</li><li>Pick the source: a space, a saved filter, a board or a JQL query.</li><li>Under <strong>Dates</strong>, keep the last 90 days or choose this or last month, quarter or year, the last 12 months, or your own dates.</li></ol><p>The step follows the length you choose: days up to a month, weeks up to half a year, then months. At most 60 dates are shown.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/sgh-chart.jpg\" alt=\"Sumgrid History report, Work by status week by week: line chart of To Do, In Progress and Done work items from late August to mid October\" loading=\"lazy\"><figcaption>Work by status at the end of each week: to do in blue, in progress in orange, done in green.</figcaption></figure>"
+    },
+    {
+      "id": "how",
+      "title": "How the past is worked out",
+      "html": "<p>Each work item's status on a date is worked out from its status history, so the lines show what Jira showed then, not what it shows now. By default the dates run down the side and the status category at the time across the top. <strong>Status at the time</strong> splits by the exact status instead, such as In Review or QA.</p><p>Other fields, such as assignee or work type, can be added as a column or a second row level, but they are read as they are now. Sums such as story points also use today's values.</p><p>The source is narrowed to work created by the last date and not already resolved before the first, so long-finished work does not weigh on the report.</p>"
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "html": "<figure class=\"art-shot\"><img src=\"/assets/blog/shots/sgh-table.jpg\" alt=\"Table of the same History report with weekly counts and changes: in progress grows from 0 to 29 while done reaches 14 by the week of October 19\" loading=\"lazy\"><figcaption>The same report as a table, with <strong>Change vs previous</strong> on: each figure shows how it moved since the week before.</figcaption></figure><div class=\"example\"><p>Read the last eight weeks of this mobile team from top to bottom:</p><ul><li><strong>To do</strong> rose from 9 to 21 by mid-September, then fell back to 13–15. The backlog itself is under control.</li><li><strong>In progress</strong> grew almost every week: 0, 1, 5, 14, 21, 24, 21 and finally 29, up 8 in the last week alone.</li><li><strong>Done</strong> stayed at zero until October and reached only 14.</li></ul><p>The team is not short of work to do; it is starting more than it finishes. The fix is a limit on work in progress, not faster backlog grooming.</p></div><p>Click the 29 to list the work items that were in progress at the end of that week, then add <strong>Status at the time</strong> to see whether they sit in development or wait in review.</p>"
+    },
+    {
+      "id": "change",
+      "title": "Change since the previous period",
+      "html": "<p>When time runs down the side or across the top, <strong>Show as → Change vs previous</strong> adds ▲ +5 in green when a figure grew, ▼ −8 in red when it fell and = 0 when it stayed the same. <strong>Difference</strong> shows the change in the value's own unit; <strong>Percent</strong> shows it as a share of the previous figure.</p><p>The switch is off while values are shown as shares or a running total, and while the table is sorted by a figure, since the periods are then out of order. Exports hold the figures themselves, without the change.</p>"
+    },
+    {
+      "id": "other",
+      "title": "Created vs resolved, the other view of the trend",
+      "html": "<p>History answers <em>how much was open</em>. To see <em>how much came in and went out</em>, start from the <strong>Created vs resolved by month</strong> template in the same Trends group. When the created line stays above the resolved line for several months, the backlog grows, whatever the board looks like today.</p><p>Both fit on one report as tabs: up to eight views over the same work items, each with its own layout. A dashboard gadget shows one tab of your choice.</p>"
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes",
+      "html": "<ul><li><strong>Reading other fields as history.</strong> Only the status is rebuilt for each date. Assignee, work type and story points are today's values, so a row per assignee shows who holds the work now, not who held it then.</li><li><strong>Choosing a range too long for the step.</strong> Past half a year the steps become months and a short spike disappears. Look at the last 90 days in weeks first.</li><li><strong>Expecting checks here.</strong> Checks read the work as it is now, so the History view does not offer them.</li><li><strong>Waiting for a large source.</strong> History reads every work item's status changes, which takes longer than a plain table. Narrow the source to one board or space.</li><li><strong>Sorting by a figure and losing the change.</strong> Sorting puts the periods out of order, so the change arrows switch off. Sort by the date column instead.</li></ul><p>To see where the time inside <em>in progress</em> goes, see <a href=\"/blog/cycle-time-time-in-status-jira/\">lead time, cycle time and time in status</a>.</p>"
+    }
+  ]
+}
