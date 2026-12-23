@@ -9,8 +9,8 @@ Support: info@vudia.site
 ## Apps
 
 - [Planning poker+ for Jira](https://vudia.site/apps/poker-for-jira/): Real-time Planning Poker inside Jira: secret votes, story points or time estimates, round timers, saved straight to Jira. Also called: Poker ++ for Jira, Planning Poker for Jira.
-- [Smart Defaults](https://vudia.site/apps/smart-defaults/): Pre-fill the Jira Create dialog with default values for each project and issue type.
-- [Cost Tracker ++ for Jira](https://vudia.site/apps/cost-tracker-for-jira/): Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue. Also called: Cost Tracker by Vudia.
+- [Smart Defaults: Prefill Default Values for Jira](https://vudia.site/apps/smart-defaults/): Pre-fill the Jira Create dialog with default values for each project and issue type. Also called: Smart Defaults.
+- [Cost Tracker](https://vudia.site/apps/cost-tracker-for-jira/): Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue. Also called: Cost Tracker ++ for Jira, Cost Tracker by Vudia.
 - [CRM](https://vudia.site/apps/crm-for-jira/): A CRM inside Jira: leads, deals, contacts, companies, products and tasks, linked to the Jira work items that deliver them. Also called: CRM for Jira.
 - [Sumgrid: Pivot Tables & Sums for Jira](https://vudia.site/apps/sumgrid/): Pivot tables for Jira work items: group by assignee, sprint, epic or any field and add up story points, estimates or time spent. Also called: Time in Status + Gadget, Time in Status Gadget for Jira.
 - [Spaceprint: Space Templates with Variables](https://vudia.site/apps/spaceprint/): Create Confluence spaces from reusable templates with the project name, owner and date filled in.
@@ -18,8 +18,8 @@ Support: info@vudia.site
 ## Atlassian Marketplace listings
 
 - [Planning poker+ for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/36487747/poker-for-jira): Backlog estimation as a fast, secret-vote round. Cards stay hidden until the facilitator reveals them all at once, so the team sees where they disagree – and the agreed number goes straight into Jira.
-- [Smart Defaults on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2494740556/smart-defaults): Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.
-- [Cost Tracker ++ for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira): Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.
+- [Smart Defaults: Prefill Default Values for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2494740556/smart-defaults): Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.
+- [Cost Tracker on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/2743016176/cost-tracker-for-jira): Cost Tracker takes the time your team already logs in Jira and multiplies it by hourly rates to get project cost. Add expenses and revenue, compare with the budget, and see profit for each project and across portfolios.
 - [CRM on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/3433374711/crm): Keep leads, deals, contacts, companies, products and tasks in one place, linked to the Jira work items that deliver them, so you always know what is closing next and where sales stand. Pipeline board, dashboard, reports, CSV import, roles, custom fields and Jira Automation.
 - [Sumgrid: Pivot Tables & Sums for Jira on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/3362333248/sumgrid-pivot-tables-sums-for-jira): Build pivot tables from Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards. Export to Excel or CSV.
 - [Spaceprint: Space Templates with Variables on the Atlassian Marketplace](https://marketplace.atlassian.com/apps/1642044230/spaceprint-space-templates-with-variables): Save an existing Confluence space as a template for new projects, clients or teams. Spaceprint copies the page tree and folders, fills in variables in titles and page text, and shows a report when the copy is complete.
@@ -27,8 +27,8 @@ Support: info@vudia.site
 ## Documentation
 
 - [Planning poker+ for Jira documentation](https://planning-poker.vudia.site/): User guide for Planning poker+ for Jira.
-- [Smart Defaults documentation](https://smart-defaults.vudia.site/): User guide for Smart Defaults.
-- [Cost Tracker ++ for Jira documentation](https://cost.vudia.site/): User guide for Cost Tracker ++ for Jira.
+- [Smart Defaults: Prefill Default Values for Jira documentation](https://smart-defaults.vudia.site/): User guide for Smart Defaults: Prefill Default Values for Jira.
+- [Cost Tracker documentation](https://cost.vudia.site/): User guide for Cost Tracker.
 - [CRM documentation](https://crm.vudia.site/): User guide for CRM.
 - [Sumgrid: Pivot Tables & Sums for Jira documentation](https://aging.vudia.site/): User guide for Sumgrid: Pivot Tables & Sums for Jira.
 - [Spaceprint: Space Templates with Variables documentation](https://spaceprint.vudia.site/): User guide for Spaceprint: Space Templates with Variables.
@@ -60,13 +60,13 @@ Support: info@vudia.site
 - [Retainers in Jira: how to know when a client's prepaid hours run out](https://vudia.site/blog/prepaid-hours-retainer/): guide on vudia.site.
 - [A sales forecast you can trust: stages, win probability and stale deals in Jira](https://vudia.site/blog/sales-forecast-pipeline/): guide on vudia.site.
 - [From deal to margin: what a client really earns you, inside Jira](https://vudia.site/blog/deal-to-margin/): guide on vudia.site.
-- [How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations](https://community.atlassian.com/forums/discussion/3322396): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations](https://community.atlassian.com/forums/discussion/3322396): Cost Tracker, article on the Atlassian Community.
 - [Story points by person and sprint: getting the numbers Jira's reports don't show](https://community.atlassian.com/forums/discussion/3322331): Sumgrid: Pivot Tables & Sums for Jira, article on the Atlassian Community.
 - [Customers in one tool, the work for them in another: how to connect the two in Jira](https://community.atlassian.com/forums/discussion/3322030): CRM, article on the Atlassian Community.
-- [CAPEX and OPEX in Jira: splitting project cost without a custom field](https://community.atlassian.com/forums/discussion/3322031): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [CAPEX and OPEX in Jira: splitting project cost without a custom field](https://community.atlassian.com/forums/discussion/3322031): Cost Tracker, article on the Atlassian Community.
 - [Five questions a planning poker session can answer before the sprint starts](https://community.atlassian.com/forums/discussion/3317356): Planning poker+ for Jira, article on the Atlassian Community.
-- [Agencies: how to see margin per client while the work is still running](https://community.atlassian.com/forums/discussion/3317277): Cost Tracker ++ for Jira, article on the Atlassian Community.
-- [How to work out what a Jira project costs from the worklogs you already have](https://community.atlassian.com/forums/discussion/3317013): Cost Tracker ++ for Jira, article on the Atlassian Community.
+- [Agencies: how to see margin per client while the work is still running](https://community.atlassian.com/forums/discussion/3317277): Cost Tracker, article on the Atlassian Community.
+- [How to work out what a Jira project costs from the worklogs you already have](https://community.atlassian.com/forums/discussion/3317013): Cost Tracker, article on the Atlassian Community.
 
 ## Company
 
@@ -76,10 +76,10 @@ Support: info@vudia.site
 
 - [Planning poker+ for Jira privacy policy](https://planning-poker.vudia.site/privacy.html): What Planning poker+ for Jira reads from Jira and what it stores.
 - [Planning poker+ for Jira security policy](https://planning-poker.vudia.site/security.html): How Planning poker+ for Jira is built and how to report a security issue.
-- [Smart Defaults privacy policy](https://smart-defaults.vudia.site/privacy.html): What Smart Defaults reads from Jira and what it stores.
-- [Smart Defaults security policy](https://smart-defaults.vudia.site/security.html): How Smart Defaults is built and how to report a security issue.
-- [Cost Tracker ++ for Jira privacy policy](https://cost.vudia.site/privacy.html): What Cost Tracker ++ for Jira reads from Jira and what it stores.
-- [Cost Tracker ++ for Jira security policy](https://cost.vudia.site/security.html): How Cost Tracker ++ for Jira is built and how to report a security issue.
+- [Smart Defaults: Prefill Default Values for Jira privacy policy](https://smart-defaults.vudia.site/privacy.html): What Smart Defaults: Prefill Default Values for Jira reads from Jira and what it stores.
+- [Smart Defaults: Prefill Default Values for Jira security policy](https://smart-defaults.vudia.site/security.html): How Smart Defaults: Prefill Default Values for Jira is built and how to report a security issue.
+- [Cost Tracker privacy policy](https://cost.vudia.site/privacy.html): What Cost Tracker reads from Jira and what it stores.
+- [Cost Tracker security policy](https://cost.vudia.site/security.html): How Cost Tracker is built and how to report a security issue.
 - [CRM privacy policy](https://crm.vudia.site/privacy.html): What CRM reads from Jira and what it stores.
 - [CRM security policy](https://crm.vudia.site/security.html): How CRM is built and how to report a security issue.
 - [Sumgrid: Pivot Tables & Sums for Jira privacy policy](https://aging.vudia.site/privacy): What Sumgrid: Pivot Tables & Sums for Jira reads from Jira and what it stores.

@@ -3,7 +3,7 @@
  "description": "How to track a prepaid block of hours or a monthly retainer in Jira with Cost Tracker: set up the package, watch what is used and left, and send the customer a statement.",
  "intro": [
   "A client pays for 40 hours a month. The team works on their requests all month. Somewhere around the third week somebody asks: <strong>how many hours are left?</strong> And the honest answer is usually 'let me check', followed by a spreadsheet.",
-  "If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href=\"/apps/cost-tracker-for-jira/\">Cost Tracker ++ for Jira</a>, including a warning before the package runs out."
+  "If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href=\"/apps/cost-tracker-for-jira/\">Cost Tracker</a>, including a warning before the package runs out."
  ],
  "short": "Create a cost account whose JQL finds the client's work items, add a prepaid hours package to it, and set the share at which it counts as running low. Cost Tracker draws the package down with the time logged on those items and shows hours left, a status and the expected run-out date.",
  "sections": [

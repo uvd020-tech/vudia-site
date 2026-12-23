@@ -137,12 +137,12 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">Cost Tracker ++</span><span>December 18, 2026</span><span>6 min read</span></p>
+<p class="art-meta"><span class="chip">Cost Tracker</span><span>December 18, 2026</span><span>6 min read</span></p>
 <h1 class="art-title">Retainers in Jira: how to know when a client&#x27;s prepaid hours run out</h1>
 <div class="art-layout">
 <div class="art-main">
 <p>A client pays for 40 hours a month. The team works on their requests all month. Somewhere around the third week somebody asks: <strong>how many hours are left?</strong> And the honest answer is usually 'let me check', followed by a spreadsheet.</p>
-<p>If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a>, including a warning before the package runs out.</p>
+<p>If the team logs time in Jira, the data to answer that question already exists. This guide shows how to turn it into a live balance with <a href="/apps/cost-tracker-for-jira/">Cost Tracker</a>, including a warning before the package runs out.</p>
 <p class="in-short"><strong>In short:</strong> Create a cost account whose JQL finds the client's work items, add a prepaid hours package to it, and set the share at which it counts as running low. Cost Tracker draws the package down with the time logged on those items and shows hours left, a status and the expected run-out date.</p>
 <h2 id="problem">Why a retainer is hard to watch</h2>
 <p>A retainer, or a block of hours, is time a customer has paid for in advance. It looks simple, but three things make it awkward to follow by hand:</p><ul><li>The work is spread over many issues, often in several projects.</li><li>The period resets every month, and sometimes unused hours roll over.</li><li>The customer expects to hear about it <em>before</em> the hours are gone, not after.</li></ul><p>Cost Tracker attaches the package to a cost account and draws it down with the time already logged on that account's issues, so nobody logs hours a second time.</p>
@@ -186,7 +186,7 @@ gtag('config', 'G-HLG2699H0J');
 <div class="foot-brand"><a class="brand" href="/"><img class="mark" src="/assets/favicon.svg?v=3" alt="" width="26" height="26">Vudia</a>
 <p>Vudia is a software studio building focused apps for teams that work in Jira and Confluence.</p>
 <p><a class="button light small" href="https://marketplace.atlassian.com/vendors/948520489/vudia">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p></div>
-<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker ++ for Jira</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
+<nav aria-label="Apps"><h2>Apps</h2><ul><li><a href="/apps/poker-for-jira/">Planning poker+ for Jira</a></li><li><a href="/apps/smart-defaults/">Smart Defaults: Prefill Default Values for Jira</a></li><li><a href="/apps/cost-tracker-for-jira/">Cost Tracker</a></li><li><a href="/apps/crm-for-jira/">CRM</a></li><li><a href="/apps/sumgrid/">Sumgrid: Pivot Tables &amp; Sums for Jira</a></li><li><a href="/apps/spaceprint/">Spaceprint: Space Templates with Variables</a></li></ul></nav>
 <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://marketplace.atlassian.com/vendors/948520489/vudia">Vudia on the Atlassian Marketplace</a></li></ul></nav>
 <nav aria-label="Support"><h2>Support</h2><ul><li><a href="mailto:info@vudia.site">info@vudia.site</a></li><li><a href="/about/#policies">Privacy and security policies</a></li><li><a href="mailto:security@vudia.site">Report a security issue</a></li></ul></nav>
 </div>

@@ -87,8 +87,11 @@
     },
     {
       "slug": "smart-defaults",
-      "name": "Smart Defaults",
-      "alsoKnownAs": [],
+      "name": "Smart Defaults: Prefill Default Values for Jira",
+      "shortName": "Smart Defaults",
+      "alsoKnownAs": [
+        "Smart Defaults"
+      ],
       "tagline": "Pre-fill the Jira Create dialog with default values for each project and issue type",
       "description": "Set default values for the Jira Create dialog per project and issue type: priority, assignee, labels, components, versions, dates, description templates and custom fields, with dynamic values like {today+7} and {currentUser}.",
       "listing": "https://marketplace.atlassian.com/apps/2494740556/smart-defaults",
@@ -145,8 +148,9 @@
     },
     {
       "slug": "cost-tracker-for-jira",
-      "name": "Cost Tracker ++ for Jira",
+      "name": "Cost Tracker",
       "alsoKnownAs": [
+        "Cost Tracker ++ for Jira",
         "Cost Tracker by Vudia"
       ],
       "tagline": "Calculate Jira project cost from logged time and hourly rates, and track it against budget and revenue",
@@ -841,12 +845,12 @@
       "title": "CAPEX, OPEX or a client: splitting Jira project cost with cost accounts",
       "path": "/blog/capex-opex-cost-accounts-jira/",
       "article": "data/articles/capex-opex-cost-accounts-jira.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-23",
       "cover": "/assets/blog/cover-27.jpg",
       "readMinutes": 4,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -860,12 +864,12 @@
       "title": "One view of several Jira projects: cost, budget and profit in a portfolio",
       "path": "/blog/jira-project-portfolio-cost/",
       "article": "data/articles/jira-project-portfolio-cost.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-23",
       "cover": "/assets/blog/cover-28.jpg",
       "readMinutes": 4,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -975,12 +979,12 @@
       "title": "Licences, travel, hosting: adding non-labor costs to a Jira project",
       "path": "/blog/project-expenses-jira/",
       "article": "data/articles/project-expenses-jira.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-21",
       "cover": "/assets/blog/cover-22.svg",
       "readMinutes": 7,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -1054,12 +1058,12 @@
       "title": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
       "path": "/blog/hourly-rates-history-jira/",
       "article": "data/articles/hourly-rates-history-jira.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-19.svg",
       "readMinutes": 5,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -1092,12 +1096,12 @@
       "title": "See an overspend before the end date: budget milestones in Jira",
       "path": "/blog/budget-milestones-jira/",
       "article": "data/articles/budget-milestones-jira.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-17.svg",
       "readMinutes": 5,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -1225,12 +1229,12 @@
       "title": "Retainers in Jira: how to know when a client's prepaid hours run out",
       "path": "/blog/prepaid-hours-retainer/",
       "article": "data/articles/prepaid-hours-retainer.json",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-9.svg",
       "readMinutes": 6,
       "chips": [
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -1269,7 +1273,7 @@
       "readMinutes": 6,
       "chips": [
         "CRM",
-        "Cost Tracker ++"
+        "Cost Tracker"
       ],
       "ctas": [
         [
@@ -1286,7 +1290,7 @@
     {
       "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
       "url": "https://community.atlassian.com/forums/discussion/3322396",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-1.svg"
     },
@@ -1307,7 +1311,7 @@
     {
       "title": "CAPEX and OPEX in Jira: splitting project cost without a custom field",
       "url": "https://community.atlassian.com/forums/discussion/3322031",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-12-16",
       "cover": "/assets/blog/cover-4.svg"
     },
@@ -1321,14 +1325,14 @@
     {
       "title": "Agencies: how to see margin per client while the work is still running",
       "url": "https://community.atlassian.com/forums/discussion/3317277",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-11-11",
       "cover": "/assets/blog/cover-6.svg"
     },
     {
       "title": "How to work out what a Jira project costs from the worklogs you already have",
       "url": "https://community.atlassian.com/forums/discussion/3317013",
-      "app": "Cost Tracker ++ for Jira",
+      "app": "Cost Tracker",
       "date": "2026-11-06",
       "cover": "/assets/blog/cover-7.svg"
     }
