@@ -809,7 +809,7 @@
       "article": "data/articles/jira-sprint-health-checks.json",
       "app": "Sumgrid: Pivot Tables & Sums for Jira",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-25.jpg",
+      "cover": "/assets/blog/cover-25.svg",
       "readMinutes": 4,
       "chips": [
         "Sumgrid"
@@ -828,7 +828,7 @@
       "article": "data/articles/jira-backlog-growing-status-history.json",
       "app": "Sumgrid: Pivot Tables & Sums for Jira",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-26.jpg",
+      "cover": "/assets/blog/cover-26.svg",
       "readMinutes": 4,
       "chips": [
         "Sumgrid"
@@ -847,7 +847,7 @@
       "article": "data/articles/capex-opex-cost-accounts-jira.json",
       "app": "Cost Tracker",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-27.jpg",
+      "cover": "/assets/blog/cover-27.svg",
       "readMinutes": 4,
       "chips": [
         "Cost Tracker"
@@ -866,7 +866,7 @@
       "article": "data/articles/jira-project-portfolio-cost.json",
       "app": "Cost Tracker",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-28.jpg",
+      "cover": "/assets/blog/cover-28.svg",
       "readMinutes": 4,
       "chips": [
         "Cost Tracker"
@@ -885,7 +885,7 @@
       "article": "data/articles/planning-poker-split-votes.json",
       "app": "Planning poker+ for Jira",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-29.jpg",
+      "cover": "/assets/blog/cover-29.svg",
       "readMinutes": 4,
       "chips": [
         "Planning poker+"
@@ -904,7 +904,7 @@
       "article": "data/articles/planning-poker-reports-csv.json",
       "app": "Planning poker+ for Jira",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-30.jpg",
+      "cover": "/assets/blog/cover-30.svg",
       "readMinutes": 4,
       "chips": [
         "Planning poker+"
@@ -923,7 +923,7 @@
       "article": "data/articles/qualify-convert-leads-jira.json",
       "app": "CRM",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-31.jpg",
+      "cover": "/assets/blog/cover-31.svg",
       "readMinutes": 4,
       "chips": [
         "CRM"
@@ -942,7 +942,7 @@
       "article": "data/articles/crm-product-catalog-jira.json",
       "app": "CRM",
       "date": "2026-12-23",
-      "cover": "/assets/blog/cover-32.jpg",
+      "cover": "/assets/blog/cover-32.svg",
       "readMinutes": 4,
       "chips": [
         "CRM"
