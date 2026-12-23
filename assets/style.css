@@ -464,10 +464,6 @@ header.site .wrap { background: rgba(255, 255, 255, .92); }
 .hero h1 { font-weight: 500; letter-spacing: -.03em; max-width: 12em; text-shadow: 0 2px 24px rgba(40, 20, 120, .35); }
 .hero h1 em { color: #ffe08a; }
 .hero .lead { max-width: 34em; font-size: 1.25rem; }
-.hero-actions { margin: 30px 0 0; }
-.hero-actions .button { margin: 0 6px 10px; }
-.hero-actions .button.glass { background: rgba(30, 14, 110, .28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
-.hero-actions .button.glass:hover { background: rgba(30, 14, 110, .42); }
 body:has(.hero:not(.app-hero))::before {
   height: 640px;
   background:
@@ -541,3 +537,24 @@ footer.site .button.light:hover { color: var(--ink); text-decoration: none; }
   .hero-shot { overflow: hidden; }
   .hero-shot img { width: 190%; max-width: none; }
 }
+
+/* Header turns into clear glass once the page scrolls (2026-12-23) */
+header.site .wrap { transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease; }
+header.site.scrolled .wrap {
+  background: rgba(255, 255, 255, .45); border-color: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 6px 24px rgba(40, 20, 120, .08);
+}
+@media (prefers-reduced-motion: reduce) { header.site .wrap { transition: none; } }
+
+/* Home hero: links straight to each app instead of two buttons that repeated the menu (2026-12-23) */
+.hero-apps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 920px; margin: 30px auto 0; }
+.hero-apps a {
+  display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px;
+  background: rgba(30, 14, 110, .3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+  color: #fff; font-size: .9375rem; font-weight: 500; text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.hero-apps a:hover, .hero-apps a:focus-visible { background: rgba(30, 14, 110, .48); color: #fff; text-decoration: none; transform: translateY(-1px); }
+.hero-apps img { width: 24px; height: 24px; border-radius: 7px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .hero-apps a { transition: none; } .hero-apps a:hover { transform: none; } }

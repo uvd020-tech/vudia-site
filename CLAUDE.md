@@ -165,3 +165,8 @@ marketplace-apps-status.md`).
 - Источник — `marketplace.atlassian.com/rest/2/addons/vendor/948520489` (поле `name`). Cost Tracker ++ for Jira → «Cost Tracker»,
   Smart Defaults → «Smart Defaults: Prefill Default Values for Jira» (`shortName` «Smart Defaults»). Старые названия — в `alsoKnownAs`.
   Сменилось название листинга — сверить заново тем же адресом.
+
+## Шапка и главный экран (23.12.2026, по просьбе Дианы)
+- При прокрутке меню становится прозрачным стеклом (класс `scrolled` у `header.site`, скрипт в `layout()`).
+- Кнопки «See our apps» и «Atlassian Marketplace» на главном экране убраны: дублировали меню и блок «Our apps» сразу под ними.
+  Вместо них ряд ссылок на страницы приложений с логотипами (`.hero-apps`, строится из `site.json`).

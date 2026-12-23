@@ -99,6 +99,13 @@ gtag('config', '{GA_ID}');
 {body}
 </div></main>
 {footer()}
+<script>
+(function () {{
+  var h = document.querySelector("header.site");
+  function f() {{ h.classList.toggle("scrolled", window.scrollY > 8); }}
+  window.addEventListener("scroll", f, {{ passive: true }}); f();
+}})();
+</script>
 </body>
 </html>
 """
@@ -187,11 +194,15 @@ def home():
   show(tabs[0].dataset.tab);
 })();
 </script>"""
+    hero_apps = "".join(
+        f'<a href="/apps/{e(a["slug"])}/"><img src="/assets/logos/{e(a["slug"])}.png" alt="" width="24" height="24">'
+        f'{e(a.get("shortName") or a["name"].split(":")[0].replace(" for Jira", ""))}</a>'
+        for a in SITE["apps"])
     body = f"""<section class="hero">
 <p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>
 <p class="lead">Planning poker, project cost, CRM, pivot tables and more – focused apps that do one job well and are easy to set up.</p>
-<p class="hero-actions"><a class="button light" href="#apps">See our apps</a><a class="button glass" href="{e(SITE['marketplaceVendor'])}">Atlassian Marketplace <span aria-hidden="true">&#8599;</span></a></p>
+<nav class="hero-apps" aria-label="Our apps">{hero_apps}</nav>
 </section>
 <div id="apps">
 {app_sections}

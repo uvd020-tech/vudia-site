@@ -271,5 +271,12 @@ gtag('config', 'G-HLG2699H0J');
 </div>
 <p class="foot-copy">&copy; 2026 Vudia</p>
 </div></footer>
+<script>
+(function () {
+  var h = document.querySelector("header.site");
+  function f() { h.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
+</script>
 </body>
 </html>
