@@ -194,15 +194,10 @@ def home():
   show(tabs[0].dataset.tab);
 })();
 </script>"""
-    hero_apps = "".join(
-        f'<a href="/apps/{e(a["slug"])}/"><img src="/assets/logos/{e(a["slug"])}.png" alt="" width="24" height="24">'
-        f'{e(a.get("shortName") or a["name"].split(":")[0].replace(" for Jira", ""))}</a>'
-        for a in SITE["apps"])
     body = f"""<section class="hero">
 <p class="eyebrow">Apps for Jira and Confluence Cloud</p>
 <h1>{hero_title(SITE['tagline'])}</h1>
 <p class="lead">Planning poker, project cost, CRM, pivot tables and more – focused apps that do one job well and are easy to set up.</p>
-<nav class="hero-apps" aria-label="Our apps">{hero_apps}</nav>
 </section>
 <div id="apps">
 {app_sections}
