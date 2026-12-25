@@ -21,6 +21,15 @@ DEFAULT_OG = "/assets/og/vudia.png"
 DEFAULT_OG_ALT = "Vudia – apps for Jira and Confluence"
 TODAY = datetime.date.today().isoformat()
 
+# "Ask a question" form on the Vudia Support portal (request type 2). Its field
+# "Which app is it about?" (customfield_10181) is prefilled from the URL with the
+# option id below (added 2026-12-26; new app = new option in that field first).
+ASK_URL = "https://vudia.atlassian.net/servicedesk/customer/portal/1/create/2"
+ASK_APP_OPTION = {
+    "poker-for-jira": "10022", "smart-defaults": "10024", "cost-tracker-for-jira": "10020",
+    "crm-for-jira": "10021", "sumgrid": "10025", "spaceprint": "10027",
+}
+
 # Same bots as planning-poker.vudia.site/robots.txt (checked 2026-11-22).
 BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
@@ -78,7 +87,7 @@ def layout(title, description, path, body, blocks, og_type="website", image=None
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="{BRAND_MARK}" sizes="any">
 <link rel="preload" href="/assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=48">
+<link rel="stylesheet" href="/assets/style.css?v=49">
 {scripts}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -130,6 +139,13 @@ def write(rel, text):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8", newline="\n")
+
+
+def ask_button(a):
+    opt = ASK_APP_OPTION.get(a["slug"])
+    if not opt:
+        return ""
+    return f'<p class="qa-ask"><a class="button" href="{ASK_URL}?customfield_10181={opt}">Ask a question</a></p>\n'
 
 
 def app_url(a):
@@ -316,7 +332,7 @@ def app_landing(a):
 <div class="qas">
 {faq}
 </div>
-</section>
+{ask_button(a)}</section>
 <section class="cta-block">
 <h2>{e(L['ctaTitle'])}</h2>
 <p>{e(L['ctaText'])}</p>
@@ -358,7 +374,7 @@ def app_page(a):
     faq = ""
     if a.get("faq"):
         items = "\n".join(f"<div><dt>{e(f['q'])}</dt><dd>{e(f['a'])}</dd></div>" for f in a["faq"])
-        faq = f"<h2>Questions and answers</h2>\n<dl class=\"faq\">\n{items}\n</dl>\n"
+        faq = f"<h2>Questions and answers</h2>\n<dl class=\"faq\">\n{items}\n</dl>\n{ask_button(a)}"
     body = f"""<p class="crumbs"><a href="/">{e(SITE['name'])}</a> / <a href="/#apps">Apps</a> / {e(a['name'])}</p>
 <div class="app-head">{logo(a, "logo lg")}<div><p class="eyebrow">App for {e(platform)} Cloud</p><h1>{e(a['name'])}</h1></div></div>
 <p class="lead">{e(a['tagline'])}.</p>

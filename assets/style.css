@@ -246,6 +246,7 @@ details.qa summary::-webkit-details-marker { display: none; }
 details.qa summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 300; color: var(--violet); }
 details.qa[open] summary::after { content: "\2212"; }
 details.qa p { margin: 0; padding: 0 40px 22px 4px; color: var(--muted); }
+.qa-ask { margin: 28px 0 0; }
 
 .cta-block { margin-top: 110px; padding: 64px 40px; border-radius: 32px; text-align: center; color: #fff;
   background: radial-gradient(520px 320px at 8% 100%, rgba(45, 212, 191, .75), transparent 70%), radial-gradient(520px 320px at 96% 100%, rgba(245, 184, 61, .85), transparent 70%), linear-gradient(135deg, #5b3df5, #8b6cff); }
