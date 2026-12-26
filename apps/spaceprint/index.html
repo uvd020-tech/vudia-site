@@ -53,6 +53,70 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the app change the source space?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The app writes only to the new space."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a template keep its own copy of the pages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A template stores the source space key and the settings. Each new space is copied from the source space as it is at that moment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is not copied?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Blog posts, the space logo and the look of the space; whiteboards, databases and embeds; and pages that the person who started the copy cannot see."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are some pages missing from the copy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The copy runs with the permissions of the person who started it. Pages closed to that person do not reach the copy. Ask someone who can see those pages to start the copy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A variable stayed in the text. Why?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually the value was empty, the spelling or case differs ({{project}} is not {{Project}}), or part of the variable has its own formatting. Variables are replaced in page titles, folder titles and page text."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who appears as the creator of the new pages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The person who started the copy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I uninstall the app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Templates and copy jobs are removed. Spaces created by the app are ordinary Confluence spaces and stay."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
   {
@@ -104,6 +168,17 @@ gtag('config', 'G-HLG2699H0J');
 <li>Attachments, page labels, restrictions, space roles and the space description can be included in the template</li>
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
+<h2>Questions and answers</h2>
+<dl class="faq">
+<div><dt>Does the app change the source space?</dt><dd>No. The app writes only to the new space.</dd></div>
+<div><dt>Does a template keep its own copy of the pages?</dt><dd>No. A template stores the source space key and the settings. Each new space is copied from the source space as it is at that moment.</dd></div>
+<div><dt>What is not copied?</dt><dd>Blog posts, the space logo and the look of the space; whiteboards, databases and embeds; and pages that the person who started the copy cannot see.</dd></div>
+<div><dt>Why are some pages missing from the copy?</dt><dd>The copy runs with the permissions of the person who started it. Pages closed to that person do not reach the copy. Ask someone who can see those pages to start the copy.</dd></div>
+<div><dt>A variable stayed in the text. Why?</dt><dd>Usually the value was empty, the spelling or case differs ({{project}} is not {{Project}}), or part of the variable has its own formatting. Variables are replaced in page titles, folder titles and page text.</dd></div>
+<div><dt>Who appears as the creator of the new pages?</dt><dd>The person who started the copy.</dd></div>
+<div><dt>What happens if I uninstall the app?</dt><dd>Templates and copy jobs are removed. Spaces created by the app are ordinary Confluence spaces and stay.</dd></div>
+</dl>
+<p class="qa-ask"><a class="button" href="https://vudia.atlassian.net/servicedesk/customer/portal/1/create/2?customfield_10181=10027">Ask a question</a></p>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://spaceprint.vudia.site/#quick-start">Quick start</a></dt><dd>Save a template, then use it to create a new Confluence space.</dd></div>

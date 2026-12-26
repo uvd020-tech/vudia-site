@@ -83,6 +83,40 @@
         "#12112c",
         "#4a3fd8",
         "#35aee0"
+      ],
+      "faq": [
+        {
+          "q": "Where do I find the app after installing it?",
+          "a": "In two places, both opening the same Games screen: Apps → Planning poker+ in the Jira top navigation, and the Planning poker+ tab inside a project."
+        },
+        {
+          "q": "Is there anything to configure before the first game?",
+          "a": "No. The app has no admin or project settings screen. You only need a Jira project with work items and an estimation field the app is allowed to write to."
+        },
+        {
+          "q": "How do I invite my team?",
+          "a": "Open the ⋯ menu of the game on the Games screen, choose Copy game URL and share the link. Anyone who may see the game can also find it on the Games screen."
+        },
+        {
+          "q": "Why can't I vote?",
+          "a": "Only the facilitator and the people added as Estimators get the card deck; everyone else joins as a spectator. The facilitator can add you through Edit game."
+        },
+        {
+          "q": "Can we estimate without meeting?",
+          "a": "Yes, with an async game (paid plan). Estimators vote on every work item in their own time before a deadline; votes stay hidden until the review, when they are all revealed at once."
+        },
+        {
+          "q": "Where exactly is the estimate written?",
+          "a": "Into the field chosen when the game was created: the Story Points field or the original estimate of the work item's time tracking. Nothing else in Jira is modified."
+        },
+        {
+          "q": "Does deleting a game remove the estimates from Jira?",
+          "a": "No. Deleting a game removes the game, its backlog and its votes. Estimates already written to work items stay in Jira."
+        },
+        {
+          "q": "Does \"Suggest estimate\" use AI?",
+          "a": "No. It searches your own Jira for similar, already estimated work items, takes the median and snaps it to the nearest card in the deck."
+        }
       ]
     },
     {
@@ -144,6 +178,32 @@
         "#2a7fb8",
         "#5a5cf0",
         "#1fb58a"
+      ],
+      "faq": [
+        {
+          "q": "Does it change existing issues?",
+          "a": "No. Smart Defaults fills the Create dialog, and the person can change or clear any value before clicking Create. Issues created before a rule was saved are never changed."
+        },
+        {
+          "q": "Does it work in team-managed and company-managed projects?",
+          "a": "Yes, defaults are filled in both kinds of projects."
+        },
+        {
+          "q": "A default was not applied. Why?",
+          "a": "Check that there is a rule for this exact project and issue type, that the field is on the create screen, that the field was empty (unless the rule replaces filled values) and that the value still exists in Jira."
+        },
+        {
+          "q": "What about sub-tasks?",
+          "a": "You can create a rule for a sub-task type. Sub-tasks get defaults when Jira opens the Create dialog for them, or right after creation when the rule also fills issues created outside the Create dialog."
+        },
+        {
+          "q": "Other apps also change the Create dialog. What happens?",
+          "a": "Up to five apps can change the same dialog at the same time; if two of them change the same field, the one that finishes last wins."
+        },
+        {
+          "q": "What happens if I uninstall the app?",
+          "a": "The rules saved by the app are removed with its data. Note down the values of the rules you need before uninstalling."
+        }
       ]
     },
     {
@@ -799,6 +859,36 @@
         "#3f6df0",
         "#7a52ff",
         "#f08a3c"
+      ],
+      "faq": [
+        {
+          "q": "Does the app change the source space?",
+          "a": "No. The app writes only to the new space."
+        },
+        {
+          "q": "Does a template keep its own copy of the pages?",
+          "a": "No. A template stores the source space key and the settings. Each new space is copied from the source space as it is at that moment."
+        },
+        {
+          "q": "What is not copied?",
+          "a": "Blog posts, the space logo and the look of the space; whiteboards, databases and embeds; and pages that the person who started the copy cannot see."
+        },
+        {
+          "q": "Why are some pages missing from the copy?",
+          "a": "The copy runs with the permissions of the person who started it. Pages closed to that person do not reach the copy. Ask someone who can see those pages to start the copy."
+        },
+        {
+          "q": "A variable stayed in the text. Why?",
+          "a": "Usually the value was empty, the spelling or case differs ({{project}} is not {{Project}}), or part of the variable has its own formatting. Variables are replaced in page titles, folder titles and page text."
+        },
+        {
+          "q": "Who appears as the creator of the new pages?",
+          "a": "The person who started the copy."
+        },
+        {
+          "q": "What happens if I uninstall the app?",
+          "a": "Templates and copy jobs are removed. Spaces created by the app are ordinary Confluence spaces and stay."
+        }
       ]
     }
   ],

@@ -63,6 +63,78 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Where do I find the app after installing it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In two places, both opening the same Games screen: Apps → Planning poker+ in the Jira top navigation, and the Planning poker+ tab inside a project."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there anything to configure before the first game?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The app has no admin or project settings screen. You only need a Jira project with work items and an estimation field the app is allowed to write to."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I invite my team?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the ⋯ menu of the game on the Games screen, choose Copy game URL and share the link. Anyone who may see the game can also find it on the Games screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't I vote?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only the facilitator and the people added as Estimators get the card deck; everyone else joins as a spectator. The facilitator can add you through Edit game."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can we estimate without meeting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with an async game (paid plan). Estimators vote on every work item in their own time before a deadline; votes stay hidden until the review, when they are all revealed at once."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where exactly is the estimate written?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Into the field chosen when the game was created: the Story Points field or the original estimate of the work item's time tracking. Nothing else in Jira is modified."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does deleting a game remove the estimates from Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Deleting a game removes the game, its backlog and its votes. Estimates already written to work items stay in Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does \"Suggest estimate\" use AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It searches your own Jira for similar, already estimated work items, takes the median and snaps it to the nearest card in the deck."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
   {
@@ -129,6 +201,18 @@ gtag('config', 'G-HLG2699H0J');
 <li>Free for up to 10 users</li>
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
+<h2>Questions and answers</h2>
+<dl class="faq">
+<div><dt>Where do I find the app after installing it?</dt><dd>In two places, both opening the same Games screen: Apps → Planning poker+ in the Jira top navigation, and the Planning poker+ tab inside a project.</dd></div>
+<div><dt>Is there anything to configure before the first game?</dt><dd>No. The app has no admin or project settings screen. You only need a Jira project with work items and an estimation field the app is allowed to write to.</dd></div>
+<div><dt>How do I invite my team?</dt><dd>Open the ⋯ menu of the game on the Games screen, choose Copy game URL and share the link. Anyone who may see the game can also find it on the Games screen.</dd></div>
+<div><dt>Why can&#x27;t I vote?</dt><dd>Only the facilitator and the people added as Estimators get the card deck; everyone else joins as a spectator. The facilitator can add you through Edit game.</dd></div>
+<div><dt>Can we estimate without meeting?</dt><dd>Yes, with an async game (paid plan). Estimators vote on every work item in their own time before a deadline; votes stay hidden until the review, when they are all revealed at once.</dd></div>
+<div><dt>Where exactly is the estimate written?</dt><dd>Into the field chosen when the game was created: the Story Points field or the original estimate of the work item&#x27;s time tracking. Nothing else in Jira is modified.</dd></div>
+<div><dt>Does deleting a game remove the estimates from Jira?</dt><dd>No. Deleting a game removes the game, its backlog and its votes. Estimates already written to work items stay in Jira.</dd></div>
+<div><dt>Does &quot;Suggest estimate&quot; use AI?</dt><dd>No. It searches your own Jira for similar, already estimated work items, takes the median and snaps it to the nearest card in the deck.</dd></div>
+</dl>
+<p class="qa-ask"><a class="button" href="https://vudia.atlassian.net/servicedesk/customer/portal/1/create/2?customfield_10181=10022">Ask a question</a></p>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://planning-poker.vudia.site/">Overview</a></dt><dd>Planning poker+ for Jira Cloud: the team votes on work items in secret, all cards are revealed at once, and the agreed estimate is saved to the Story Points field or the original time estimate.</dd></div>

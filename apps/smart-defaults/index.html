@@ -56,6 +56,62 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does it change existing issues?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Smart Defaults fills the Create dialog, and the person can change or clear any value before clicking Create. Issues created before a rule was saved are never changed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work in team-managed and company-managed projects?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, defaults are filled in both kinds of projects."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A default was not applied. Why?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check that there is a rule for this exact project and issue type, that the field is on the create screen, that the field was empty (unless the rule replaces filled values) and that the value still exists in Jira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What about sub-tasks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can create a rule for a sub-task type. Sub-tasks get defaults when Jira opens the Create dialog for them, or right after creation when the rule also fills issues created outside the Create dialog."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Other apps also change the Create dialog. What happens?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Up to five apps can change the same dialog at the same time; if two of them change the same field, the one that finishes last wins."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I uninstall the app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The rules saved by the app are removed with its data. Note down the values of the rules you need before uninstalling."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
  "@type": "BreadcrumbList",
  "itemListElement": [
   {
@@ -108,6 +164,16 @@ gtag('config', 'G-HLG2699H0J');
 <li>Free for up to 10 users</li>
 </ul>
 <p class="muted">Pricing for larger teams is shown on the Marketplace listing.</p>
+<h2>Questions and answers</h2>
+<dl class="faq">
+<div><dt>Does it change existing issues?</dt><dd>No. Smart Defaults fills the Create dialog, and the person can change or clear any value before clicking Create. Issues created before a rule was saved are never changed.</dd></div>
+<div><dt>Does it work in team-managed and company-managed projects?</dt><dd>Yes, defaults are filled in both kinds of projects.</dd></div>
+<div><dt>A default was not applied. Why?</dt><dd>Check that there is a rule for this exact project and issue type, that the field is on the create screen, that the field was empty (unless the rule replaces filled values) and that the value still exists in Jira.</dd></div>
+<div><dt>What about sub-tasks?</dt><dd>You can create a rule for a sub-task type. Sub-tasks get defaults when Jira opens the Create dialog for them, or right after creation when the rule also fills issues created outside the Create dialog.</dd></div>
+<div><dt>Other apps also change the Create dialog. What happens?</dt><dd>Up to five apps can change the same dialog at the same time; if two of them change the same field, the one that finishes last wins.</dd></div>
+<div><dt>What happens if I uninstall the app?</dt><dd>The rules saved by the app are removed with its data. Note down the values of the rules you need before uninstalling.</dd></div>
+</dl>
+<p class="qa-ask"><a class="button" href="https://vudia.atlassian.net/servicedesk/customer/portal/1/create/2?customfield_10181=10024">Ask a question</a></p>
 <h2>Documentation</h2>
 <dl class="docs">
 <div><dt><a href="https://smart-defaults.vudia.site/rules.html">Rules and fields</a></dt><dd>Supported fields, values, {currentUser} and {today}, description formatting, limits</dd></div>
