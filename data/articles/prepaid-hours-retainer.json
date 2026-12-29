@@ -25,40 +25,27 @@
   {
    "id": "balance",
    "title": "Step 3: read the balance",
-   "html": "<p>The <strong>Prepaid hours</strong> tab lists every account with a package: the customer, the package, a bar for the current period, the hours left, a status and the date the hours are expected to run out at the current pace. A note at the top lists the packages that need attention.</p><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>On track</td><td>Less than the warning share is used</td></tr><tr><td>Running low</td><td>The warning share is reached</td></tr><tr><td>Over</td><td>More hours were logged than the period had</td></tr><tr><td>Not started, Ended</td><td>Today is before the start date or after the end date</td></tr></tbody></table><p>Click an account to open its package. You see Included, Used, Left and the run-out date for the current period, a month-by-month table with carry-over and balance, and the issues worked on in each month, largest first.</p>"
+   "html": "<p>The <strong>Prepaid hours</strong> tab lists every account with a package: the customer, the package, a bar for the current period, the hours left, a status and the date the hours are expected to run out at the current pace. A note at the top lists the packages that need attention.</p><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>On track</td><td>Less than the warning share is used</td></tr><tr><td>Running low</td><td>The warning share is reached</td></tr><tr><td>Over</td><td>More hours were logged than the period had</td></tr><tr><td>Not started, Ended</td><td>Today is before the start date or after the end date</td></tr></tbody></table><p>Click an account to open its package. You see Included, Used, Left and the run-out date for the current period, a month-by-month table with carry-over and balance, and the issues worked on in each month, largest first.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/ctp-month.jpg\" alt=\"By month table of the Northwind support plan: 60 hours included every month from August to December 2026, nothing carried in; used 44.5, 52.5, 61, 54 and 26 hours; October shows -1.0h left in red\" loading=\"lazy\"><figcaption>The package page, month by month: included, carried in, used and left.</figcaption></figure>"
   },
   {
    "id": "statement",
    "title": "Send the customer a statement",
-   "html": "<p>From the package page, <strong>Export to XLSX</strong> saves the chosen month as a file: the package, the balance and the list of issues with their hours. It is a ready attachment for the monthly email to the customer, and it removes the end-of-month hunt through worklogs.</p>"
+   "html": "<figure class=\"art-shot\"><img src=\"/assets/blog/shots/ctp-issues.jpg\" alt=\"Issues in Dec 2026: 26 hours logged so far on three issues, Store locator shows wrong hours on holidays 15 hours, New staff accounts for the Leeds store 9 hours, Monthly security patching follow-up 2 hours\" loading=\"lazy\"><figcaption>Pick a month to see the issues behind its hours, largest first.</figcaption></figure><p>From the package page, <strong>Export to XLSX</strong> saves the chosen month as a file: the package, the balance and the list of issues with their hours. It is a ready attachment for the monthly email to the customer, and it removes the end-of-month hunt through worklogs.</p>"
   },
   {
    "id": "example",
    "title": "A worked example",
-   "html": "<p>The numbers below are made up to show how the package behaves.</p><table><thead><tr><th></th><th>Hours</th></tr></thead><tbody><tr><td>Monthly package</td><td>40</td></tr><tr><td>Hours carried in from last month</td><td>3</td></tr><tr><td>Included this month</td><td>43</td></tr><tr><td>Used by day 18</td><td>36</td></tr><tr><td>Left</td><td>7</td></tr></tbody></table><p>At a warning level of 80%, the package turns to <em>Running low</em> once 34.4 of the 43 hours are used, so on day 18 it already shows it. With the run-out date on the page, you can write to the customer while there is still time to agree on extra hours.</p>"
+   "html": "<p>The screenshots show a support plan of <strong>60 hours a month</strong> for a retail client, running since August, without carry-over.</p><div class=\"example\"><ul><li><strong>Use is creeping up:</strong> 44.5 hours in August, 52.5 in September, 61 in October and 54 in November.</li><li><strong>October went 1 hour over</strong>, shown as −1.0h in red. With carry-over turned on, that hour would have been taken from November.</li><li><strong>November used 54 of 60 hours, 90%.</strong> At the default warning level of 80%, the package turned to <em>Running low</em> once 48 hours were used: the moment to write to the client, before the month ran out.</li><li><strong>December so far: 26 hours, 43%, 34 left,</strong> and the page says the hours will not run out this period at the current pace. One issue, the store locator bug, took 15 of the 26 hours.</li></ul></div><p>Three months out of four near or over the limit is a conversation about a bigger package, and the month-by-month table is the evidence for it.</p>"
   },
   {
    "id": "counting",
    "title": "How hours are counted",
    "html": "<ul><li>Every worklog on an issue that matches the account's JQL counts, anywhere on the site. Unlike cost, a package is not limited to one cost project's scope.</li><li>A worklog counts in the period of the day it was logged for.</li><li>An issue counts against every package whose JQL it matches. The rule that sends an issue to the first account applies to rates, not to packages.</li><li>Up to 500 issues are read per package. If more match, the page says the figures are incomplete: narrow the account's JQL.</li><li>Results are kept for about 15 minutes. Refresh recounts at once.</li><li>The figures come from the worklogs you can see, so a person without access to some issues sees a smaller use.</li></ul>"
-  }
- ],
- "faq": [
-  {
-   "q": "Do I need to log time somewhere new?",
-   "a": "No. Cost Tracker reads the worklogs your team already logs in Jira."
   },
   {
-   "q": "Can the package roll over to the next month?",
-   "a": "Yes, for monthly packages. Tick the carry-over option and unused hours are added to the next month. An overrun is taken from it."
-  },
-  {
-   "q": "Who can set up a package?",
-   "a": "Only Jira site administrators, as with any cost account. Everyone can see the Prepaid hours tab and export a month."
-  },
-  {
-   "q": "Can I give the customer the numbers?",
-   "a": "Yes. Export a month to XLSX from the package page: it contains the package, the balance and the list of issues."
+   "id": "mistakes",
+   "title": "Common mistakes",
+   "html": "<ul><li><strong>Asking people to log time somewhere new.</strong> The package is drawn down by the worklogs your team already logs in Jira; nothing is entered twice.</li><li><strong>A JQL that is too broad.</strong> Every worklog on a matching issue counts, anywhere on the site, and an issue counts against every package whose JQL it matches. Up to 500 issues are read per package; if more match, the page says the figures are incomplete.</li><li><strong>Expecting unused hours to roll over by default.</strong> Carry-over is an option on monthly packages. Without it, each month starts again at the full package.</li><li><strong>Waiting for the end of the month to tell the client.</strong> The warning share exists so you hear first. Set it to what your contract needs, not only the default 80%.</li></ul><p>Only Jira site administrators can create accounts and packages, but everyone can see the Prepaid hours tab and export a month to XLSX for the client.</p>"
   }
  ]
 }

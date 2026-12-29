@@ -1151,7 +1151,7 @@
       "app": "Cost Tracker",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-19.svg",
-      "readMinutes": 5,
+      "readMinutes": 6,
       "chips": [
         "Cost Tracker"
       ],
@@ -1161,7 +1161,8 @@
           "/apps/cost-tracker-for-jira/"
         ]
       ],
-      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Move your customers into Jira: importing contacts, companies and deals from a spreadsheet",
@@ -1189,7 +1190,7 @@
       "app": "Cost Tracker",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-17.svg",
-      "readMinutes": 5,
+      "readMinutes": 6,
       "chips": [
         "Cost Tracker"
       ],
@@ -1199,7 +1200,8 @@
           "/apps/cost-tracker-for-jira/"
         ]
       ],
-      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Story points or hours? Choosing a deck and an estimation field for planning poker in Jira",
@@ -1325,7 +1327,7 @@
       "app": "Cost Tracker",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-9.svg",
-      "readMinutes": 6,
+      "readMinutes": 7,
       "chips": [
         "Cost Tracker"
       ],
@@ -1335,7 +1337,8 @@
           "/apps/cost-tracker-for-jira/"
         ]
       ],
-      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace."
+      "ctaText": "Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "A sales forecast you can trust: stages, win probability and stale deals in Jira",

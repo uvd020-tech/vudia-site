@@ -39,7 +39,7 @@
  "headline": "See an overspend before the end date: budget milestones in Jira",
  "description": "How to plan spend over time in Jira with Cost Tracker: set a budget, add milestones, read plan to date and the forecast by the end date, and catch overruns early.",
  "datePublished": "2026-12-19",
- "dateModified": "2026-12-19",
+ "dateModified": "2026-12-30",
  "mainEntityOfPage": "https://vudia.site/blog/budget-milestones-jira/",
  "author": {
   "@type": "Organization",
@@ -51,46 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Can a time-based project have milestones?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. On a time-based project the budget and the milestones are hours."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why do I see a dash instead of remaining budget?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No budget is set. The app shows a dash rather than a misleading figure."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is the budget also the revenue?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "On a fixed-price project, yes: the budget is also the project's revenue."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Do I need milestones to use a budget?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Milestones are optional and add the plan to date line."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -137,39 +97,36 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">Cost Tracker</span><span>December 19, 2026</span><span>5 min read</span></p>
+<p class="art-meta"><span class="chip">Cost Tracker</span><span>December 19, 2026</span><span>6 min read</span></p>
 <h1 class="art-title">See an overspend before the end date: budget milestones in Jira</h1>
 <div class="art-layout">
 <div class="art-main">
 <p>A project that goes over budget rarely does it on the last day. It drifts, month by month, while the only number anyone watches is the total at the end.</p>
 <p><a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> compares the cost calculated from your worklogs with a plan you set. This guide shows how to build that plan with milestones and how to read the signals.</p>
-<p class="in-short"><strong>In short:</strong> Set a budget, then add milestones: dates with the cumulative amount that should have been spent by then. The Overview shows plan to date, and with recurring expenses a forecast by the end date, so you see an overrun while there is still time to act.</p>
+<p class="in-short"><strong>In short:</strong> Set a budget, then add milestones: dates with the cumulative amount that should have been spent by then. The Overview shows plan to date against what was spent, and a Forecast card works out the cost at completion and the day the budget runs out at the current pace, so you see an overrun while there is still time to act.</p>
 <h2 id="budget">Set the budget</h2>
-<p>A budget is optional. Set it in <strong>Settings → General → Schedule and budget</strong>. On a monetary project the budget is an amount in the project's currency; on a time-based project it is a number of hours. With no budget, remaining budget and progress show a dash instead of a misleading figure.</p>
+<p>A budget is optional. Set it in <strong>Settings → General → Schedule and budget</strong>. On a monetary project the budget is an amount in the project's currency; on a time-based project it is a number of hours, and so are the milestones. With no budget, remaining budget and progress show a dash instead of a misleading figure.</p><p>On a fixed-price project the budget is also the project's revenue.</p>
 <h2 id="milestones">Plan spend with milestones</h2>
 <p>Under the budget, choose <strong>Set budget milestones</strong>. Each milestone is a date and a cumulative amount, so every amount is a running total. The rules:</p><ul><li>amounts may not fall as dates advance;</li><li>no amount may exceed the budget;</li><li>two milestones cannot share a date;</li><li>at most 24 milestones.</li></ul><p>Example: a website redesign with a budget of 6,000 and milestones of 1,000 on 1 June, 3,000 on 1 July and 5,000 on 1 August.</p>
 <h2 id="read">Read the Overview</h2>
 <p>The Overview shows three progress bars side by side:</p><table><thead><tr><th>Bar</th><th>Measures</th></tr></thead><tbody><tr><td>Schedule</td><td>How far through the project's timeframe today is</td></tr><tr><td>Scope</td><td>Issues in a done status category out of all issues scanned</td></tr><tr><td>Cost (or Hours)</td><td>Actual cost against the budget, with the amount remaining or over</td></tr></tbody></table><p>An overrun appears against the same timeline that causes it, not only as one red number.</p>
 <h2 id="plan">Plan to date</h2>
-<p>When milestones exist, a line under the bars states what the plan says should have been spent by now, what was spent and the difference. In the example, if actual cost on 1 July is 3,400, it reads <em>Plan to date: 3,000, spent 3,400 — 400 ahead of plan</em>, in red. "Ahead of plan" means more was spent than planned.</p>
-<h2 id="forecast">Forecast by the end date</h2>
-<p>When recurring expenses exist, a second line shows the actual cost plus the recurring expenses still to come, and by how much that would exceed the budget. It is a projection from the data you entered, not a prediction from worklog trends.</p>
+<p>When milestones exist, a line under the bars states what the plan says should have been spent by now, what was spent and the difference: <em>ahead of plan</em> (more was spent than planned, in red), <em>under plan</em> or <em>exactly on plan</em>. In the example above, if actual cost on 1 July is 3,400, it reads <em>Plan to date: 3,000, spent 3,400 — 400 ahead of plan</em>.</p><p>Milestones are optional: a budget works without them, they only add this line.</p><figure class="art-shot narrow"><img src="/assets/blog/shots/ctb-progress.jpg" alt="Progress card of the Northwind web store redesign: schedule 71% elapsed with 53 days left, scope 15 of 24 completed, cost $48,500 of $85,000, and the line Plan to date: $56,500, spent $48,500, $8,000 under plan" loading="lazy"><figcaption>The Progress card: schedule, scope and cost side by side, with the plan-to-date line under them.</figcaption></figure>
+<h2 id="forecast">Forecast: where it ends and when the money runs out</h2>
+<p>The <strong>Forecast</strong> card reads Jira's remaining estimate on every issue that is not done yet and answers two questions.</p><table><thead><tr><th>Figure</th><th>How it is worked out</th></tr></thead><tbody><tr><td>Cost to finish</td><td>Each open issue's remaining estimate, priced at what an hour of its assignee costs today</td></tr><tr><td>At completion</td><td>Actual cost, plus cost to finish, plus recurring expenses still to come before the end date; with the amount over or under budget</td></tr><tr><td>Spent per week</td><td>Labor cost logged over the last 4 weeks, divided by 4</td></tr><tr><td>Budget runs out</td><td>The day the remaining budget is used up at that weekly pace</td></tr></tbody></table><p>A line under the figures says how many open issues have a remaining estimate. Issues without one add nothing to the forecast.</p><figure class="art-shot"><img src="/assets/blog/shots/ctb-forecast.jpg" alt="Forecast card: cost to finish $8,424, at completion $57,464 which is $27,536 under budget, spent per week $1,649.75, budget runs out Jun 1, 2027" loading="lazy"><figcaption>The Forecast card of the same project.</figcaption></figure>
+<h2 id="example">A worked example</h2>
+<p>The two cards above belong to a web store redesign with a budget of $85,000, running from August 24 to February 20.</p><div class="example"><ul><li><strong>Plan to date $56,500, spent $48,500: $8,000 under plan.</strong> 71% of the timeframe has passed and 57% of the budget is spent. On its own, that looks comfortable.</li><li><strong>Scope is behind the calendar:</strong> 15 of 24 issues are done, about 63%, against 71% of the time. Spending less than planned may simply mean less work got done.</li><li><strong>Cost to finish is $8,424, from 130 hours on 6 open issues, and 3 more open issues have no estimate.</strong> At completion comes to $57,464: actual cost, cost to finish and $540 of recurring expenses still to come.</li><li><strong>The pace tells a different story.</strong> At $1,649.75 a week, the 53 days left cost about $12,500, half as much again as the estimates say. The project still finishes well inside the budget, but the remaining estimates are likely too low, and the three unestimated issues are the first place to look.</li></ul></div><p>The budget running out on June 1 is after the end date, so money is not the problem here. Time and scope are.</p>
 <h2 id="chart">Where the money goes</h2>
-<p>The monthly cost chart shows labor and expenses per month, and the Accounts card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 500-issue limit, the Overview says so under the figures.</p>
+<p>The monthly cost chart shows labor and expenses per month, and the Accounts card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 2,000-issue limit, the Overview says so under the figures.</p>
 <h2 id="habit">A monthly check</h2>
 <ol><li>Open the project's Overview on the first working day of the month.</li><li>Compare plan to date with spent.</li><li>If it is ahead of plan, open the monthly chart and see whether labor or expenses caused it.</li><li>Update the milestones if the plan has really changed, and record the reason.</li></ol>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Can a time-based project have milestones?</summary><p>Yes. On a time-based project the budget and the milestones are hours.</p></details>
-<details class="qa"><summary>Why do I see a dash instead of remaining budget?</summary><p>No budget is set. The app shows a dash rather than a misleading figure.</p></details>
-<details class="qa"><summary>Is the budget also the revenue?</summary><p>On a fixed-price project, yes: the budget is also the project&#x27;s revenue.</p></details>
-<details class="qa"><summary>Do I need milestones to use a budget?</summary><p>No. Milestones are optional and add the plan to date line.</p></details>
-</div>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Reading “under plan” as good news.</strong> Spending less than planned can mean the work is late, not cheap. Check the scope bar next to it.</li><li><strong>Trusting cost to finish when issues have no estimate.</strong> They add nothing to it, so with many unestimated issues the real cost to finish is higher than shown. The line under the Forecast says how many there are.</li><li><strong>Milestones that are not running totals.</strong> Each amount is what should have been spent by that date in total, so amounts may not fall as dates advance and none may exceed the budget. Two milestones cannot share a date, and there can be at most 24.</li><li><strong>Changing the plan silently.</strong> Update milestones when the plan really changes, and write down why, or plan to date stops meaning anything.</li></ul>
 <div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#budget">Set the budget</a></li><li><a href="#milestones">Plan spend with milestones</a></li><li><a href="#read">Read the Overview</a></li><li><a href="#plan">Plan to date</a></li><li><a href="#forecast">Forecast by the end date</a></li><li><a href="#chart">Where the money goes</a></li><li><a href="#habit">A monthly check</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#budget">Set the budget</a></li><li><a href="#milestones">Plan spend with milestones</a></li><li><a href="#read">Read the Overview</a></li><li><a href="#plan">Plan to date</a></li><li><a href="#forecast">Forecast: where it ends and when the money runs out</a></li><li><a href="#example">A worked example</a></li><li><a href="#chart">Where the money goes</a></li><li><a href="#habit">A monthly check</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
 </aside>
 </div>
 </article>

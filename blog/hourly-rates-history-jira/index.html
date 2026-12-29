@@ -39,7 +39,7 @@
  "headline": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
  "description": "How Cost Tracker picks an hourly rate for each worklog in Jira: person, cost account, role or project default, and how to change a rate from a date without repricing past work.",
  "datePublished": "2026-12-19",
- "dateModified": "2026-12-19",
+ "dateModified": "2026-12-30",
  "mainEntityOfPage": "https://vudia.site/blog/hourly-rates-history-jira/",
  "author": {
   "@type": "Organization",
@@ -51,46 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Does a time-based project use rates?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. A time-based project has no rates: the Team tab shows hours only. Roles still work and feed the Top roles breakdown."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why does a person show a mixed rate?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "An account's rate covered only some of their worklogs. For a person with more than one rate the table shows the average, which is cost divided by hours."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Why is a person's cost 0?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Hours are counted at 0 only when no rate applies yet; a banner says how many hours."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I add people who have not logged time?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes, by searching Jira users. Only existing users of your Jira site can be found."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -137,7 +97,7 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">Cost Tracker</span><span>December 19, 2026</span><span>5 min read</span></p>
+<p class="art-meta"><span class="chip">Cost Tracker</span><span>December 19, 2026</span><span>6 min read</span></p>
 <h1 class="art-title">Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history</h1>
 <div class="art-layout">
 <div class="art-main">
@@ -145,7 +105,7 @@ gtag('config', 'G-HLG2699H0J');
 <p>This guide explains how <a href="/apps/cost-tracker-for-jira/">Cost Tracker</a> picks a rate for every worklog and how to raise a rate from a date.</p>
 <p class="in-short"><strong>In short:</strong> Every worklog is priced individually, using the first rate found in this order: the person's own rate, the cost account's rate, the role's rate, the project default. Give a rate an Effective from date and earlier hours keep their old price.</p>
 <h2 id="order">How a rate is chosen</h2>
-<p>For each worklog the app takes the first rate it finds, in this order, and stops:</p><table><thead><tr><th>Priority</th><th>Source</th><th>Where you set it</th></tr></thead><tbody><tr><td>1 (highest)</td><td>The person's own rate</td><td>Team tab, row menu</td></tr><tr><td>2</td><td>The rate of the cost account the issue belongs to</td><td>Accounts (site administrators)</td></tr><tr><td>3</td><td>The rate of the person's role</td><td>Team tab, Roles card</td></tr><tr><td>4 (fallback)</td><td>The project's default hourly rate</td><td>Settings → Rates and revenue</td></tr></tbody></table><p>A cost account's rate depends on the issue, not the person, so one person can be priced differently on different issues in the same period.</p>
+<p>For each worklog the app takes the first rate it finds, in this order, and stops:</p><table><thead><tr><th>Priority</th><th>Source</th><th>Where you set it</th></tr></thead><tbody><tr><td>1 (highest)</td><td>The person's own rate</td><td>Team tab, row menu</td></tr><tr><td>2</td><td>The rate of the cost account the issue belongs to</td><td>Accounts (site administrators)</td></tr><tr><td>3</td><td>The rate of the person's role</td><td>Team tab, Roles card</td></tr><tr><td>4 (fallback)</td><td>The project's default hourly rate</td><td>Settings → Rates and revenue</td></tr></tbody></table><p>A cost account's rate depends on the issue, not the person, so one person can be priced differently on different issues in the same period.</p><figure class="art-shot"><img src="/assets/blog/shots/ctr-team.jpg" alt="Team members table of the Northwind web store redesign: Liam Turner, Developer, 238 hours, $17,136 at his own $72 rate; Sophie Martin, Developer, 232 hours, $14,384 at the role rate of $62; three more people on their role rates; billing rates from roles" loading="lazy"><figcaption>The Team tab: a rate marked “role” comes from the person’s role; a rate without the mark is the person’s own.</figcaption></figure>
 <h2 id="example">An example</h2>
 <p>Anna's own rate is 50. Ben has no own rate and the role Developer (40). Carol has nothing. The account "Capitalised work" is 60 and the project default is 30.</p><table><thead><tr><th>Worklog</th><th>Rate used</th><th>Cost</th></tr></thead><tbody><tr><td>Anna, 10 h, any issue</td><td>50, her own rate</td><td>500</td></tr><tr><td>Ben, 5 h, issue in the account</td><td>60, the account's</td><td>300</td></tr><tr><td>Ben, 5 h, ordinary issue</td><td>40, his role</td><td>200</td></tr><tr><td>Carol, 4 h 30</td><td>30, project default</td><td>135</td></tr></tbody></table>
 <h2 id="empty">Empty is not zero</h2>
@@ -153,21 +113,18 @@ gtag('config', 'G-HLG2699H0J');
 <h2 id="roles">Roles keep it manageable</h2>
 <p>A role is a named group with a shared cost and billing rate, for example Developer or Designer. Roles belong to one cost project. A site administrator can keep a library of common roles under Setup → Roles for quick picking. Deleting a role does not remove its people; they fall to the next level.</p>
 <h2 id="dates">Change a rate from a date</h2>
-<p>Every rate can have a start date. Each worklog is priced by the rate in force on the day it was logged. To raise the Developer rate from 40 to 45 on 1 August, set 45 with <strong>Effective from = 1 Aug</strong>. July's hours stay at 40, August's cost 45. Without the date, July would be repriced too, and the window says that a rate without a date applies to all hours and replaces the history.</p><p>The same window opens from the person's row menu, the role's rate, the project default (Settings → Rates and revenue → Edit rates and history) and the cost account's form.</p>
+<p>Every rate can have a start date. Each worklog is priced by the rate in force on the day it was logged. To raise the Developer rate from 40 to 45 on 1 August, set 45 with <strong>Effective from = 1 Aug</strong>. July's hours stay at 40, August's cost 45. Without the date, July would be repriced too, and the window says that a rate without a date applies to all hours and replaces the history.</p><p>The same window opens from the person's row menu, the role's rate, the project default (Settings → Rates and revenue → Edit rates and history) and the cost account's form.</p><figure class="art-shot narrow"><img src="/assets/blog/shots/ctr-dialog.jpg" alt="Cost rate dialog for Liam Turner with 80 typed as the new rate and Effective from left at All hours; the note under it says an empty date applies the rate to all hours, past and future, and replaces the history; the history shows $72 from the start" loading="lazy"><figcaption>A new rate with no start date: the note warns that it would reprice every hour already logged.</figcaption></figure>
+<h2 id="live">Reading a real team</h2>
+<p>The screenshots come from a web store redesign with five people.</p><div class="example"><ul><li><strong>Liam Turner and Sophie Martin are both Developers, but priced differently.</strong> Sophie has no rate of her own, so she takes the role's $62 (marked <em>role</em>): 232 h cost $14,384. Liam has his own rate of $72, which wins over the role: 238 h cost $17,136.</li><li><strong>Cost and billing are resolved separately.</strong> Liam's cost rate is his own, but he has no billing rate of his own, so he bills at the Developer role's $125 like Sophie.</li><li><strong>The trap in the dialog.</strong> Raise Liam to $80 with <em>Effective from</em> left empty, and all 238 hours are repriced: $19,040 instead of $17,136, so the project's labor cost jumps by $1,904 overnight, including months that were already reported. Set a start date instead and the hours before it stay at $72.</li></ul></div>
 <h2 id="billing">Cost rate and billing rate</h2>
 <p>Each person, role and account can carry two rates: a cost rate (what the person costs the business) and a billing rate (what the client is charged). They are resolved independently with the same order. Billing rates matter only when hourly revenue is on; on a fixed-price project they are hidden.</p>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Does a time-based project use rates?</summary><p>No. A time-based project has no rates: the Team tab shows hours only. Roles still work and feed the Top roles breakdown.</p></details>
-<details class="qa"><summary>Why does a person show a mixed rate?</summary><p>An account&#x27;s rate covered only some of their worklogs. For a person with more than one rate the table shows the average, which is cost divided by hours.</p></details>
-<details class="qa"><summary>Why is a person&#x27;s cost 0?</summary><p>Hours are counted at 0 only when no rate applies yet; a banner says how many hours.</p></details>
-<details class="qa"><summary>Can I add people who have not logged time?</summary><p>Yes, by searching Jira users. Only existing users of your Jira site can be found.</p></details>
-</div>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Changing a rate without a start date.</strong> It rewrites the cost of every hour already logged. Use <em>Effective from</em> unless you really mean to correct the past.</li><li><strong>Typing 0 to mean “not set”.</strong> 0 is a real rate: free work. Leave the field empty to fall through to the next level.</li><li><strong>Being puzzled by a mixed rate.</strong> When a cost account's rate covered only some of a person's worklogs, the table shows their average: cost divided by hours.</li><li><strong>A person costing 0.</strong> Hours count at 0 only when no rate applies at any level yet; a banner says how many hours are affected. Setting a project default rate closes the gap.</li><li><strong>Looking for rates on a time-based project.</strong> A time-based project has no rates: the Team tab shows hours only. Roles still work and feed the Top roles breakdown.</li></ul><p>You can also give a role to someone who has not logged time yet: search Jira users under <strong>Add member</strong>. Only existing users of your Jira site can be found.</p>
 <div class="art-cta"><p>Cost Tracker is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#order">How a rate is chosen</a></li><li><a href="#example">An example</a></li><li><a href="#empty">Empty is not zero</a></li><li><a href="#roles">Roles keep it manageable</a></li><li><a href="#dates">Change a rate from a date</a></li><li><a href="#billing">Cost rate and billing rate</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#order">How a rate is chosen</a></li><li><a href="#example">An example</a></li><li><a href="#empty">Empty is not zero</a></li><li><a href="#roles">Roles keep it manageable</a></li><li><a href="#dates">Change a rate from a date</a></li><li><a href="#live">Reading a real team</a></li><li><a href="#billing">Cost rate and billing rate</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
 </aside>
 </div>
 </article>
