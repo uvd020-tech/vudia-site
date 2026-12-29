@@ -1237,7 +1237,8 @@
           "/apps/sumgrid/"
         ]
       ],
-      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Live or async planning poker: which one fits your team?",
@@ -1265,7 +1266,7 @@
       "app": "Sumgrid: Pivot Tables & Sums for Jira",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-13.svg",
-      "readMinutes": 5,
+      "readMinutes": 6,
       "chips": [
         "Sumgrid"
       ],
@@ -1275,7 +1276,8 @@
           "/apps/sumgrid/"
         ]
       ],
-      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Estimate a backlog without a meeting: async planning poker in Jira",
@@ -1303,7 +1305,7 @@
       "app": "Sumgrid: Pivot Tables & Sums for Jira",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-12.svg",
-      "readMinutes": 5,
+      "readMinutes": 7,
       "chips": [
         "Sumgrid"
       ],
@@ -1313,7 +1315,8 @@
           "/apps/sumgrid/"
         ]
       ],
-      "ctaText": "Sumgrid installs from the Atlassian Marketplace."
+      "ctaText": "Sumgrid installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Retainers in Jira: how to know when a client's prepaid hours run out",

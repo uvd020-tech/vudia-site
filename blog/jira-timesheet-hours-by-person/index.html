@@ -39,7 +39,7 @@
  "headline": "A timesheet inside Jira: hours by person and day, without a separate tool",
  "description": "How to build a timesheet in Jira with Sumgrid: hours by person and day from worklogs, choosing the period, grouping by epic, and checking the worklogs behind each figure.",
  "datePublished": "2026-12-19",
- "dateModified": "2026-12-19",
+ "dateModified": "2026-12-30",
  "mainEntityOfPage": "https://vudia.site/blog/jira-timesheet-hours-by-person/",
  "author": {
   "@type": "Organization",
@@ -51,38 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Why does the timesheet show fewer hours than Time spent in Jira?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does Sumgrid change any worklogs?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. It only reads Jira and cannot create, edit or delete anything."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I filter the timesheet to some people?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -139,24 +107,22 @@ gtag('config', 'G-HLG2699H0J');
 <h2 id="start">Open the timesheet</h2>
 <p>Go to <strong>Apps → Sumgrid</strong>, click <strong>New report</strong> and choose <strong>Timesheet: hours by person and day</strong>. It shows this week's logged time. Pick the source, a space, a saved filter, a board or JQL; the timesheet adds up worklogs on that source's work items.</p>
 <h2 id="period">Pick the period</h2>
-<p>Choose this week, last week, this month, last month, the last 30 days, or your own dates. Dates follow your own calendar. The table starts as hours by person and day for short periods, by week up to two months, and by month after that.</p><p>Every day or week of the period gets a column, so gaps are visible, and weekends are shaded.</p>
+<p>Choose this week, last week, this month, last month, the last 30 days, or your own dates. Dates follow your own calendar. The table starts as hours by person and day for short periods, by week up to two months, and by month after that.</p><p>Every day or week of the period gets a column, so gaps are visible, and weekends are shaded.</p><figure class="art-shot"><img src="/assets/blog/shots/sgt-table.jpg" alt="Sumgrid timesheet for 19 to 30 October 2026: six people as rows, one column per day with the weekend shaded, 383 hours in total" loading="lazy"><figcaption>Two working weeks of a six-person team: hours by person and day, with the weekend shaded.</figcaption></figure>
 <h2 id="group">Regroup it the way you need</h2>
 <p><strong>Logged by</strong>, <strong>Logged on</strong> (day, week or month) and <strong>Time logged</strong> join the usual rows, columns and values. Some useful layouts:</p><ul><li>epic → work item, with people across the top, to see who spent time where;</li><li>a space by week, to compare projects;</li><li>person by day, the default, to spot an empty day before the month closes.</li></ul>
 <h2 id="drill">Check what is behind a number</h2>
-<p>Click a figure and the worklogs behind it are listed, with the day, the person and the time. Hours count on the day the worklog was logged for, not the day it was typed in.</p>
+<p>Click a figure and the worklogs behind it are listed, with the day, the person and the time. Hours count on the day the worklog was logged for, not the day it was typed in.</p><figure class="art-shot"><img src="/assets/blog/shots/sgt-list.jpg" alt="The two worklogs behind Sophie Turner’s 29.5 hours on Tuesday 20 October: 6.5 hours on Order confirmation screen (iOS) and 23 hours on Welcome carousel (Android)" loading="lazy"><figcaption>Clicking Sophie’s 29.5h on Tuesday shows the two worklogs behind it.</figcaption></figure>
+<h2 id="example">A worked example</h2>
+<p>The timesheet above covers 19 to 30 October for a six-person mobile team: 69 worklogs, 383 hours. Three things stand out before the month is closed.</p><div class="example"><ul><li><strong>Days that hold more than a day.</strong> Sophie Turner has 29.5h on Tuesday the 20th, Emma Collins 31.5h on Monday the 26th. Nobody works that long; these are worklogs entered in one go for the same date. Clicking Sophie’s figure shows a single 23h worklog on <em>Welcome carousel (Android)</em>: several days of work booked to one day.</li><li><strong>Empty working days.</strong> Liam Carter has nothing on Monday the 19th or Wednesday the 21st, and Olivia Bennett nothing on either Friday. Either they were off, or the time is still to be logged.</li><li><strong>A thin Friday.</strong> The whole team logged 9h on Friday the 23rd against 50.5h on Monday the 19th. A team-wide dip like that is usually missing worklogs, not a quiet day.</li></ul></div><p>None of this needs a spreadsheet: each figure opens the worklogs behind it, and the person can correct the date in Jira the same day.</p>
 <h2 id="share">Save it for the team</h2>
 <p>Save the report and choose <strong>Everyone on this site can see</strong>, or add it to a Jira dashboard with the Sumgrid gadget. Sumgrid reads work items as the person looking at the report, with that person's Jira permissions, so people see only what they could already find in Jira. Export to Excel gives the table and a second sheet with one row per work item; hours are decimal hours.</p>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Why does the timesheet show fewer hours than Time spent in Jira?</summary><p>A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged.</p></details>
-<details class="qa"><summary>Does Sumgrid change any worklogs?</summary><p>No. It only reads Jira and cannot create, edit or delete anything.</p></details>
-<details class="qa"><summary>Can I filter the timesheet to some people?</summary><p>Yes. Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together.</p></details>
-</div>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Comparing the timesheet with Time spent.</strong> A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent in Jira is everything ever logged, so it is usually larger.</li><li><strong>Expecting hours on the day they were typed in.</strong> Hours count on the day the worklog was logged for. Time booked late but dated correctly lands where it belongs; time booked late with today’s date does not.</li><li><strong>Too narrow a source.</strong> Worklogs on work items outside the source are not counted. For a whole team, use the spaces or the board the team works on, not one epic.</li><li><strong>Building a report per person.</strong> Add up to four quick filter fields, such as assignee or work type, and tick the values; the table, chart and timesheet narrow together.</li></ul><p>Sumgrid only reads Jira: it never creates, edits or deletes a worklog.</p>
 <div class="art-cta"><p>Sumgrid installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/sumgrid/">Explore Sumgrid</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#start">Open the timesheet</a></li><li><a href="#period">Pick the period</a></li><li><a href="#group">Regroup it the way you need</a></li><li><a href="#drill">Check what is behind a number</a></li><li><a href="#share">Save it for the team</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#start">Open the timesheet</a></li><li><a href="#period">Pick the period</a></li><li><a href="#group">Regroup it the way you need</a></li><li><a href="#drill">Check what is behind a number</a></li><li><a href="#example">A worked example</a></li><li><a href="#share">Save it for the team</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
 </aside>
 </div>
 </article>
