@@ -10,17 +10,22 @@
   {
    "id": "builtin",
    "title": "The three built-in roles",
-   "html": "<table><thead><tr><th>Role</th><th>What it allows</th></tr></thead><tbody><tr><td>Administrator</td><td>Everything: every section, every setting, roles, sample data and Delete all data. It cannot be changed.</td></tr><tr><td>User</td><td>View, create and edit leads, deals, contacts, companies, products and tasks; delete tasks; Dashboard, Reports and the activity feed. No deleting other records and no settings.</td></tr><tr><td>Viewer</td><td>Sees every section, the Dashboard, Reports and the activity feed, and changes nothing.</td></tr></tbody></table><p>Jira administrators are always Administrators, so the site's own admins cannot be locked out. Everyone else has the default role, User unless changed, until given another.</p>"
+   "html": "<table><thead><tr><th>Role</th><th>What it allows</th></tr></thead><tbody><tr><td>Administrator</td><td>Everything: every section, every setting, roles, sample data and Delete all data. It cannot be changed.</td></tr><tr><td>User</td><td>View, create and edit leads, deals, contacts, companies, products and tasks; delete tasks; Dashboard, Reports and the activity feed. No deleting other records and no settings.</td></tr><tr><td>Viewer</td><td>Sees every section, the Dashboard, Reports and the activity feed, and changes nothing.</td></tr></tbody></table><p>Jira administrators are always Administrators, so the site's own admins cannot be locked out. Everyone else has the default role, User unless changed, until given another.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/crr-roles.jpg\" alt=\"Roles card in CRM settings: Administrator, built-in, everything including settings and roles, cannot be changed; User, built-in and default, sees every section, changes in every section, deletes tasks; Viewer, built-in, sees every section, changes nothing, deletes nothing\" loading=\"lazy\"><figcaption>Settings → Users and roles: the three built-in roles, with icons to open, edit and duplicate each.</figcaption></figure>"
   },
   {
    "id": "custom",
    "title": "Build a custom role",
-   "html": "<p>In <strong>Settings → Users and roles</strong> press <strong>Create role</strong>. For Leads, Deals, Contacts, Companies, Products and Tasks tick View, Create, Edit and Delete. Create, Edit or Delete always comes with View, and a section without View disappears from the menu. Dashboard and reports and Activity feed are on or off. Settings has four switches: General settings, Deal stages, Custom fields, and Users and roles.</p><p>Two details: the dashboard and reports gather records from every section, so a role that has them sees record names there even from sections it cannot open. And a role with Users and roles can change who can do what, its own role included.</p>"
+   "html": "<p>In <strong>Settings → Users and roles</strong> press <strong>Create role</strong>. For Leads, Deals, Contacts, Companies, Products and Tasks tick View, Create, Edit and Delete. Create, Edit or Delete always comes with View, and a section without View disappears from the menu. Dashboard and reports and Activity feed are on or off. Settings has four switches: General settings, Deal stages, Custom fields, and Users and roles.</p><p>Two details: the dashboard and reports gather records from every section, so a role that has them sees record names there even from sections it cannot open. And a role with Users and roles can change who can do what, its own role included.</p><figure class=\"art-shot narrow\"><img src=\"/assets/blog/shots/crr-form.jpg\" alt=\"New role form named Support agent: no access to Leads or Deals; View and Edit on Contacts; View on Companies and Products; View, Create, Edit and Delete on Tasks; Activity feed on; Dashboard and reports off; no settings\" loading=\"lazy\"><figcaption>A custom role for a support team, before saving.</figcaption></figure>"
   },
   {
    "id": "grants",
    "title": "What each grant covers",
    "html": "<table><thead><tr><th>Grant</th><th>Covers</th></tr></thead><tbody><tr><td>View</td><td>The section in the menu, its records everywhere they appear, the panel on work items, export to CSV</td></tr><tr><td>Create</td><td>New records, Clone, CSV import. Converting a lead needs Create on deals, and on companies and contacts when it makes new ones</td></tr><tr><td>Edit</td><td>Changing fields, stage or status, notes, products on a deal or lead, linking work items, bulk edit</td></tr><tr><td>Delete</td><td>Deleting records, one or many. Merging needs Edit and Delete</td></tr></tbody></table><p>The app checks the role on its server for every action, so what a role does not allow is refused even outside the app's screens.</p>"
+  },
+  {
+   "id": "example",
+   "title": "A worked example: a support role that does not see deals",
+   "html": "<p>The form above sets up a role for support agents who need customer details but should not see what customers pay.</p><div class=\"example\"><ul><li><strong>Leads and Deals: nothing ticked.</strong> Both sections disappear from the agent's menu, and their records cannot be opened.</li><li><strong>Contacts: View and Edit.</strong> Agents can correct a phone number or an email, but cannot create or delete contacts.</li><li><strong>Companies and Products: View only.</strong> Enough to see who the customer is and what they bought.</li><li><strong>Tasks: everything.</strong> Agents create, edit and close their own follow-ups.</li><li><strong>The catch is the Activity feed.</strong> As the note at the top of the form says, the feed and the dashboard show record names from every section, including those the role cannot open. With the feed on, an agent would still see the names of deals as they change. For a role that must not know about deals, leave both the feed and Dashboard and reports off.</li></ul></div><p>And remember the exception below: if support works on Jira work items linked to deals, the deal's amount shows on those work items to anyone who can see them.</p>"
   },
   {
    "id": "owner",
@@ -36,24 +41,11 @@
    "id": "jira",
    "title": "What the app asks of Jira",
    "html": "<p>Installing the app asks a Jira administrator to approve five permissions: the app's own storage, reading work items, writing its own read-only CRM fields on linked work items, reading user names, and reporting personal data. The app never transitions or comments on a work item. Jira lookups are made as the signed-in user, so it sees only what that person can see.</p>"
-  }
- ],
- "faq": [
-  {
-   "q": "Who can open the app at all?",
-   "a": "Jira controls that: the Apps menu entry is available to people who can use Jira on the site."
   },
   {
-   "q": "Can I give a role access to reports but not to deals?",
-   "a": "Yes, but the dashboard and reports show record names from every section, so that role would see names of records in sections it cannot open."
-  },
-  {
-   "q": "What role do Automation rules use?",
-   "a": "Automation steps run with the role of the person on the rule's connection."
-  },
-  {
-   "q": "Can I duplicate a role?",
-   "a": "Yes. Use the icons on a role's row to edit, duplicate or delete it."
+   "id": "mistakes",
+   "title": "Common mistakes",
+   "html": "<ul><li><strong>Hiding a section but leaving the dashboard on.</strong> Dashboard, reports and the activity feed show record names from every section. A role meant to be blind to deals needs them off.</li><li><strong>Expecting CRM roles to hide CRM fields in Jira.</strong> Read-only CRM fields on linked work items follow Jira's visibility, not CRM roles.</li><li><strong>Using Owner as a lock.</strong> Owner says who is responsible; the role decides who can edit.</li><li><strong>Forgetting who runs Automation.</strong> Automation steps run with the role of the person on the rule's connection, not the person who triggered the rule.</li><li><strong>Building similar roles from scratch.</strong> Duplicate an existing role with the icon on its row and change only what differs.</li></ul><p>Who can open the app at all is up to Jira: the Apps menu entry is available to people who can use Jira on the site.</p>"
   }
  ]
 }

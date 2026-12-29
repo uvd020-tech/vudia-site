@@ -1132,7 +1132,7 @@
       "app": "CRM",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-20.svg",
-      "readMinutes": 5,
+      "readMinutes": 6,
       "chips": [
         "CRM"
       ],
@@ -1142,7 +1142,8 @@
           "/apps/crm-for-jira/"
         ]
       ],
-      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "Hourly rates in Jira: person, role or project, and how to change a rate without rewriting history",
@@ -1347,7 +1348,7 @@
       "app": "CRM",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-10.svg",
-      "readMinutes": 6,
+      "readMinutes": 7,
       "chips": [
         "CRM"
       ],
@@ -1357,7 +1358,8 @@
           "/apps/crm-for-jira/"
         ]
       ],
-      "ctaText": "CRM is free for up to 10 users and installs from the Atlassian Marketplace."
+      "ctaText": "CRM is free for up to 10 users and installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "From deal to margin: what a client really earns you, inside Jira",

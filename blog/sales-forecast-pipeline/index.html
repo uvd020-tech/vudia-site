@@ -39,7 +39,7 @@
  "headline": "A sales forecast you can trust: stages, win probability and stale deals in Jira",
  "description": "How to build a realistic sales forecast in Jira with CRM: separate leads from deals, give each stage a win probability, flag stale deals and read the dashboard.",
  "datePublished": "2026-12-18",
- "dateModified": "2026-12-18",
+ "dateModified": "2026-12-30",
  "mainEntityOfPage": "https://vudia.site/blog/sales-forecast-pipeline/",
  "author": {
   "@type": "Organization",
@@ -51,46 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Can I change the stages and their probabilities?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their win probabilities. There is one pipeline per site."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can one deal have its own probability?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Set a probability on the deal and it replaces the stage default for that deal only."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I import my existing deals?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Import contacts, companies, leads, deals and products from a CSV or Excel file of up to 5,000 rows with a five-step wizard."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does a change in CRM start a Jira Automation rule?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Automation works as actions: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -137,7 +97,7 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">CRM</span><span>December 18, 2026</span><span>6 min read</span></p>
+<p class="art-meta"><span class="chip">CRM</span><span>December 18, 2026</span><span>7 min read</span></p>
 <h1 class="art-title">A sales forecast you can trust: stages, win probability and stale deals in Jira</h1>
 <div class="art-layout">
 <div class="art-main">
@@ -155,21 +115,18 @@ gtag('config', 'G-HLG2699H0J');
 <h2 id="stale">Flag deals that stopped moving</h2>
 <p>A deal is stale when it has not changed stage for a number of days. The default is 14, and a Jira administrator can change it. Stale deals are flagged on the board and in the table, and there is a Stale filter for them. The same threshold applies to leads. A deal that is Won or Lost is never stale.</p><p>Each deal also carries a close date and a next step, so overdue ones stand out. Counts of what needs attention today sit at the top of the Leads, Deals and Tasks pages, and a click filters the list to them.</p>
 <h2 id="dashboard">Read the dashboard</h2>
-<p>The dashboard shows where sales stand at a glance:</p><ul><li><strong>Eight headline figures:</strong> open deals, pipeline value, weighted pipeline, revenue won, deals won, win rate, new leads and conversion rate.</li><li><strong>A conversion funnel:</strong> each bar counts the deals that reached that stage, and the arrows show the share that moved on.</li><li><strong>Revenue won by month</strong> for the last six months.</li><li><strong>Deals closing soon</strong> and your own open tasks.</li></ul><p>Pick the last 7, 30 or 90 days, or all time. With a period chosen, each figure shows how it moved against the stretch of the same length just before. Win rate is deals won divided by deals won plus lost in the period, so open deals are not counted. Conversion rate is the share of the period's new leads that became deals.</p><p>The figures come from a summary the app refreshes every few minutes, so a change you just saved can take a moment to show.</p>
+<p>The dashboard shows where sales stand at a glance:</p><ul><li><strong>Eight headline figures:</strong> open deals, pipeline value, weighted pipeline, revenue won, deals won, win rate, new leads and conversion rate.</li><li><strong>A conversion funnel:</strong> each bar counts the deals that reached that stage, and the arrows show the share that moved on.</li><li><strong>Revenue won by month</strong> for the last six months.</li><li><strong>Deals closing soon</strong> and your own open tasks.</li></ul><p>Pick the last 7, 30 or 90 days, or all time. With a period chosen, each figure shows how it moved against the stretch of the same length just before. Win rate is deals won divided by deals won plus lost in the period, so open deals are not counted. Conversion rate is the share of the period's new leads that became deals.</p><p>The figures come from a summary the app refreshes every few minutes, so a change you just saved can take a moment to show.</p><figure class="art-shot"><img src="/assets/blog/shots/crf-tiles.jpg" alt="CRM dashboard headline figures for the last 90 days: 8 open deals, pipeline value $206,000, weighted pipeline $114,625, revenue won $67,600, 3 deals won, win rate 60%, 10 new leads, conversion rate 10%" loading="lazy"><figcaption>The eight headline figures for the last 90 days, each compared with the 90 days before.</figcaption></figure><figure class="art-shot narrow"><img src="/assets/blog/shots/crf-funnel.jpg" alt="Conversion funnel: 12 deals created in the period, 10 reached Discovery, 6 Negotiation, 4 Proposal and 2 Won, with 83%, 60%, 67% and 50% moving on between stages" loading="lazy"><figcaption>The conversion funnel for the same period.</figcaption></figure>
+<h2 id="example">A worked example</h2>
+<p>The dashboard above shows a small sales team over the last 90 days.</p><div class="example"><ul><li><strong>Pipeline $206,000, weighted $114,625.</strong> The weighted figure is 56% of the raw one: most open money sits in early stages. Forecast with $114,625, not $206,000.</li><li><strong>Win rate 60%:</strong> 3 deals won, and since win rate is won divided by won plus lost, 2 were lost. Open deals do not count, so this says nothing about the 8 still in play.</li><li><strong>The funnel shows where deals stall.</strong> 12 deals were created; 10 reached Discovery (83%), but only 6 got to Negotiation (60%). Discovery is the step that loses the most, so that is where to look at the stale filter and the loss reasons first.</li><li><strong>Conversion rate 10%:</strong> 1 of 10 new leads became a deal. That is the lead side of the forecast, and it is kept out of the pipeline on purpose.</li></ul></div><p>The funnel counts the deals created in the period, so its 2 wins differ from the 3 deals won: one was created before the period started.</p>
 <h2 id="habit">A weekly routine that keeps it honest</h2>
 <ol><li>Open the stale filter and decide for each deal: move it, schedule the next step, or close it as lost with a reason.</li><li>Check deals closing soon and fix any close date that has passed.</li><li>Compare weighted pipeline with last period on the dashboard.</li><li>Once a month, look at the loss reasons and change one thing in how you sell.</li></ol>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Can I change the stages and their probabilities?</summary><p>Yes. A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their win probabilities. There is one pipeline per site.</p></details>
-<details class="qa"><summary>Can one deal have its own probability?</summary><p>Yes. Set a probability on the deal and it replaces the stage default for that deal only.</p></details>
-<details class="qa"><summary>Can I import my existing deals?</summary><p>Yes. Import contacts, companies, leads, deals and products from a CSV or Excel file of up to 5,000 rows with a five-step wizard.</p></details>
-<details class="qa"><summary>Does a change in CRM start a Jira Automation rule?</summary><p>No. Automation works as actions: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule.</p></details>
-</div>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Forecasting with the raw pipeline.</strong> It treats a new deal like a signed one. Use the weighted pipeline, and keep the stage probabilities honest.</li><li><strong>Leaving probabilities at their defaults forever.</strong> A Jira administrator, or anyone whose role includes deal stages, can rename, add and remove stages, up to 12 before Won and Lost, and change their probabilities. If one deal is clearly different, set a probability on the deal itself; it replaces the stage default for that deal only.</li><li><strong>Closing deals as lost without a reason.</strong> Then the Lost deals report cannot tell you why you lose.</li><li><strong>Letting stale deals sit.</strong> A deal that has not moved for weeks still counts in the weighted pipeline. Close it as lost or schedule the next step.</li><li><strong>Expecting CRM changes to trigger Jira Automation.</strong> Automation works the other way: a rule can move deals, create a lead, add a note or create a task, but a change in the CRM cannot start a rule.</li></ul><p>Moving from a spreadsheet? Contacts, companies, leads, deals and products import from a CSV or Excel file of up to 5,000 rows with a five-step wizard.</p>
 <div class="art-cta"><p>CRM is free for up to 10 users and installs from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#leads">Keep leads out of your forecast</a></li><li><a href="#stages">Give every stage a win probability</a></li><li><a href="#weighted">Read the weighted pipeline</a></li><li><a href="#reasons">Record why deals are won or lost</a></li><li><a href="#stale">Flag deals that stopped moving</a></li><li><a href="#dashboard">Read the dashboard</a></li><li><a href="#habit">A weekly routine that keeps it honest</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#leads">Keep leads out of your forecast</a></li><li><a href="#stages">Give every stage a win probability</a></li><li><a href="#weighted">Read the weighted pipeline</a></li><li><a href="#reasons">Record why deals are won or lost</a></li><li><a href="#stale">Flag deals that stopped moving</a></li><li><a href="#dashboard">Read the dashboard</a></li><li><a href="#example">A worked example</a></li><li><a href="#habit">A weekly routine that keeps it honest</a></li><li><a href="#mistakes">Common mistakes</a></li></ol></div>
 </aside>
 </div>
 </article>
