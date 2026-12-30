@@ -10,7 +10,7 @@
   {
    "id": "field",
    "title": "Step one: the estimation field",
-   "html": "<p>In step 1 of a new game, <strong>Estimation field</strong> decides where the final estimate is written:</p><table><thead><tr><th>Option</th><th>Written to</th></tr></thead><tbody><tr><td>Original estimate (default)</td><td>Time tracking, as the original estimate, in hours</td></tr><tr><td>Story point estimate</td><td>The Story Points field of the work item</td></tr></tbody></table>"
+   "html": "<p>In step 1 of a new game, <strong>Estimation field</strong> decides where the final estimate is written:</p><table><thead><tr><th>Option</th><th>Written to</th></tr></thead><tbody><tr><td>Original estimate (default)</td><td>Time tracking, as the original estimate, in hours</td></tr><tr><td>Story point estimate</td><td>The Story Points field of the work item</td></tr></tbody></table><figure class=\"art-shot\"><img src=\"/assets/blog/shots/pkx-orig.jpg\" alt=\"Planning poker+ new game form with Original estimate selected: a note says cards are hours, and all five decks are offered: Fibonacci, Mod. Fibonacci, T-shirt, Time estimates and Custom\" loading=\"lazy\"><figcaption>With Original estimate every deck is offered, and the form reminds you that a card of 5 saves 5h.</figcaption></figure>"
   },
   {
    "id": "decks",
@@ -20,7 +20,12 @@
   {
    "id": "combos",
    "title": "Which combinations work",
-   "html": "<p>Story Points is a numeric field, so the app offers only numeric decks for it: Fibonacci, Mod. Fibonacci and Custom. Switch the field to Story point estimate and T-shirt and Time estimates disappear; if one was selected, the deck resets to Fibonacci. With Original estimate every deck is available.</p><p>A number card such as 5 is saved as <code>5</code> in Story Points, or as <code>5h</code> in Original estimate. A time card such as 2d is saved as written. A T-shirt size is converted and written in hours; the room shows what was written, for example <em>wrote 3h to Jira (M → 3h)</em>.</p>"
+   "html": "<p>Story Points is a numeric field, so the app offers only numeric decks for it: Fibonacci, Mod. Fibonacci and Custom. Switch the field to Story point estimate and T-shirt and Time estimates disappear; if one was selected, the deck resets to Fibonacci. With Original estimate every deck is available.</p><p>A number card such as 5 is saved as <code>5</code> in Story Points, or as <code>5h</code> in Original estimate. A time card such as 2d is saved as written. A T-shirt size is converted and written in hours; the room shows what was written, for example <em>wrote 3h to Jira (M → 3h)</em>.</p><figure class=\"art-shot\"><img src=\"/assets/blog/shots/pkx-sp.jpg\" alt=\"The same form with Story point estimate selected: only Fibonacci, Mod. Fibonacci and Custom decks remain\" loading=\"lazy\"><figcaption>Switch to Story point estimate and the T-shirt and Time estimates decks disappear, because Story Points only takes numbers.</figcaption></figure>"
+  },
+  {
+   "id": "example",
+   "title": "A worked example: the same card, two fields",
+   "html": "<p>Take the two forms above, both on the Fibonacci deck, and a team that settles on the card <strong>8</strong> for one work item.</p><div class=\"example\"><ul><li><strong>Story point estimate:</strong> Story Points gets <code>8</code>. Sprint velocity and the board sum it like any other story point value.</li><li><strong>Original estimate:</strong> time tracking gets <code>8h</code>. The same card now means a working day, and it feeds remaining-time and cost reports instead of velocity.</li><li><strong>T-shirt deck on Original estimate:</strong> the team picks M, and the room shows <em>wrote 3h to Jira (M → 3h)</em>. The size is converted to hours, so check that the conversion matches what M means to your team.</li></ul></div><p>The card is the same; what it means depends entirely on the field. Decide the field first, then pick the deck.</p>"
   },
   {
    "id": "special",
@@ -33,23 +38,14 @@
    "html": "<p>The estimate is written as the facilitator, with their Jira permissions. The usual cause of an error is that the field is not on the edit screen of that work item type. For Story Points the app makes a second attempt through the board's estimation field. If both fail, the message names the cause. The fix is in Jira: add the field to the screen under <strong>Project settings → Screens</strong> for company-managed projects.</p>"
   },
   {
+   "id": "mistakes",
+   "title": "Common mistakes",
+   "html": "<ul><li><strong>Leaving the default field by accident.</strong> New games start on Original estimate, so a team that thinks in points saves 8h instead of 8. Check the field before the first vote.</li><li><strong>Changing the deck halfway through.</strong> You can, after a confirmation, but estimates already saved stay as they were. Mixing two scales in one game makes its total meaningless.</li><li><strong>Hoping to put T-shirt sizes into Story Points.</strong> Story Points is numeric, so T-shirt and time decks are hidden for it. Use T-shirt with Original estimate, or Custom with numbers.</li><li><strong>Forgetting what a cloned game copies.</strong> Clone game configuration keeps the field and deck of the original game. Votes and estimates are never copied.</li><li><strong>Blaming the app when a save fails.</strong> The usual cause is that the field is not on the edit screen of that work item type; the fix is in the project's screen settings.</li></ul>"
+  },
+  {
    "id": "rule",
    "title": "A simple rule of thumb",
    "html": "<p>Teams that plan in sprints and track velocity usually pick Story point estimate with Fibonacci. Teams that need hours for budgets or client reporting pick Original estimate with Fibonacci or Time estimates. Teams that only want a rough size pick T-shirt with Original estimate, accepting the conversion to hours.</p>"
-  }
- ],
- "faq": [
-  {
-   "q": "Can I change the deck after estimates are saved?",
-   "a": "Yes, but the app asks for confirmation first, since saved estimates already exist. Saved estimates stay."
-  },
-  {
-   "q": "Can T-shirt sizes go into Story Points?",
-   "a": "No. Story Points is numeric, so T-shirt and time decks are hidden when it is selected."
-  },
-  {
-   "q": "Which estimation field does a cloned game use?",
-   "a": "The same one as the game it was copied from. Votes and estimates are never copied."
   }
  ]
 }
