@@ -39,7 +39,7 @@
  "headline": "From deal to margin: what a client really earns you, inside Jira",
  "description": "How to see the deal amount from CRM next to the real cost of the work in Cost Tracker, so a Jira team can tell whether a client is profitable while the work is still running.",
  "datePublished": "2026-12-18",
- "dateModified": "2026-12-18",
+ "dateModified": "2026-12-30",
  "mainEntityOfPage": "https://vudia.site/blog/deal-to-margin/",
  "author": {
   "@type": "Organization",
@@ -51,46 +51,6 @@
   "name": "Vudia",
   "url": "https://vudia.site/"
  }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Do CRM and Cost Tracker need to be installed together?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Each works on its own. This guide combines them through JQL, so to follow it you need both installed on the same Jira site."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does the deal amount move into Cost Tracker automatically?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. You enter it once as the project's budget (fixed price) or as a fixed revenue entry."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Do my team have to log time somewhere new?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Cost Tracker reads the worklogs your team already logs in Jira."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I see margin for several clients at once?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Group cost projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX."
-   }
-  }
- ]
 }
 </script>
 <script type="application/ld+json">
@@ -137,7 +97,7 @@ gtag('config', 'G-HLG2699H0J');
 <div class="wrap">
 <article class="article">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
-<p class="art-meta"><span class="chip">CRM</span><span class="chip">Cost Tracker</span><span>December 18, 2026</span><span>6 min read</span></p>
+<p class="art-meta"><span class="chip">CRM</span><span class="chip">Cost Tracker</span><span>December 18, 2026</span><span>7 min read</span></p>
 <h1 class="art-title">From deal to margin: what a client really earns you, inside Jira</h1>
 <div class="art-layout">
 <div class="art-main">
@@ -149,27 +109,22 @@ gtag('config', 'G-HLG2699H0J');
 <h2 id="where">Where each number lives</h2>
 <table><thead><tr><th>Number</th><th>Where it lives</th><th>What it needs</th></tr></thead><tbody><tr><td>Deal amount, stage, close date</td><td>CRM</td><td>A deal record, with an amount and a close date</td></tr><tr><td>Which work belongs to the client</td><td>CRM link on Jira work items</td><td>The work items linked to the deal or company</td></tr><tr><td>Hours and what they cost</td><td>Cost Tracker</td><td>Worklogs already logged in Jira, and hourly rates</td></tr><tr><td>Revenue, profit and margin</td><td>Cost Tracker</td><td>Revenue turned on for the project</td></tr></tbody></table><p>Nobody logs hours a second time: Cost Tracker reads the worklogs the team already logs in Jira.</p>
 <h2 id="crm">Step 1: record the deal and link the work</h2>
-<p>In CRM, create the company and the deal. Give the deal its amount, a close date and an owner, and move it along your pipeline stages as it progresses.</p><p>Then link the Jira work items that deliver the deal. Every linked work item gets a CRM panel, and, more importantly for this guide, it carries read-only CRM fields that you can search with JQL. For example, to find all work for one company:</p><pre><code>"CRM Deals.Company" = "Northwind Logistics"</code></pre><p>The documentation lists the searchable fields for deals (name, stage, amount, close date, company, owner), leads, contacts and companies. They follow the record as it changes.</p>
+<p>In CRM, create the company and the deal. Give the deal its amount, a close date and an owner, and move it along your pipeline stages as it progresses.</p><figure class="art-shot narrow"><img src="/assets/blog/shots/dmm-deal.jpg" alt="CRM for Jira deal board, Negotiation column: Northwind fleet tracking rollout for $36,900 at 50%, closing January 3, 2027" loading="lazy"><figcaption>A deal on the CRM board: amount, probability, close date and the company it belongs to.</figcaption></figure><p>Then link the Jira work items that deliver the deal. Every linked work item gets a CRM panel, and, more importantly for this guide, it carries read-only CRM fields that you can search with JQL. For example, to find all work for one company:</p><pre><code>"CRM Deals.Company" = "Northwind Logistics"</code></pre><p>The documentation lists the searchable fields for deals (name, stage, amount, close date, company, owner), leads, contacts and companies. They follow the record as it changes.</p>
 <h2 id="cost">Step 2: point Cost Tracker at the same client</h2>
 <p>A Cost Tracker project covers a <em>scope</em>: one or more Jira spaces, a saved filter, or any JQL you write. If the client's work is spread over several spaces, the JQL above is the natural way to draw the boundary around it. A cost project then reads exactly the work items linked to that client's deal.</p><p>Cost accounts work the same way. An account is a named bucket of work defined by a search, with its own optional hourly rates, so you can bill one client at a different rate from another, or tag work as CAPEX or OPEX, without adding any field to your issues.</p><p>The cost itself is calculated from the worklogs: each one is priced by the rate that applies to it (the person's own rate first, then the account, role and project defaults), and expenses that worklogs do not capture, such as licences and contractor invoices, are added on top.</p>
 <h2 id="revenue">Step 3: bring the deal amount in as revenue</h2>
-<p>Turn on revenue tracking for the project, then choose how the project earns:</p><ul><li><strong>Fixed price:</strong> the project's budget is the contract amount and counts as revenue, whatever hours are logged. Enter the deal amount as the budget.</li><li><strong>Hourly billing:</strong> revenue accrues from logged hours at each person's billing rate.</li><li><strong>Fixed revenue entries:</strong> add revenue by hand on the Revenue tab, for example a milestone payment or a licence sold.</li></ul><p>Profit is revenue minus actual cost (labor plus expenses). Margin is profit as a share of revenue. Both are shown next to the cost figures, with no separate reconciliation step.</p><p>The deal amount is entered into Cost Tracker by hand: the two apps do not copy values to each other. That is a small, one-time step per deal.</p>
-<h2 id="example">A worked example</h2>
-<p>The numbers below are made up to show the arithmetic.</p><table><thead><tr><th></th><th>Amount</th></tr></thead><tbody><tr><td>Deal amount in CRM (entered as revenue)</td><td>36,900</td></tr><tr><td>Labor cost from worklogs</td><td>18,200</td></tr><tr><td>Expenses (a licence and a contractor)</td><td>2,400</td></tr><tr><td>Actual cost</td><td>20,600</td></tr><tr><td>Profit</td><td>16,300</td></tr><tr><td>Margin</td><td>44%</td></tr></tbody></table><p>Check it again halfway through the work. If the team has already used most of the planned hours and the milestones are still ahead, you see it while there is time to talk to the client about scope.</p>
+<p>Turn on revenue tracking for the project, then choose how the project earns:</p><ul><li><strong>Fixed price:</strong> the project's budget is the contract amount and counts as revenue, whatever hours are logged. Enter the deal amount as the budget.</li><li><strong>Hourly billing:</strong> revenue accrues from logged hours at each person's billing rate.</li><li><strong>Fixed revenue entries:</strong> add revenue by hand on the Revenue tab, for example a milestone payment or a licence sold.</li></ul><figure class="art-shot"><img src="/assets/blog/shots/dmm-revenue.jpg" alt="Cost Tracker Revenue tab, Revenue by person: five people billed at $125 an hour, with hours, revenue, labor cost and profit for each" loading="lazy"><figcaption>Hourly billing on the Revenue tab: what each person earned for the project and what their time cost.</figcaption></figure><p>Profit is revenue minus actual cost (labor plus expenses). Margin is profit as a share of revenue. Both are shown next to the cost figures, with no separate reconciliation step.</p><p>The deal amount is entered into Cost Tracker by hand: the two apps do not copy values to each other. That is a small, one-time step per deal.</p>
+<h2 id="example">A worked example: reading the Revenue tab</h2>
+<p>The screenshot above is from a sample project, <em>Northwind web store redesign</em>, billed by the hour at $125. Here is how its numbers add up.</p><div class="example"><ul><li><strong>Hours:</strong> 238 + 232 + 111 + 58 + 52.5 = 691.5 hours logged by five people.</li><li><strong>Revenue:</strong> 691.5 × $125 = <strong>$86,437.50</strong>.</li><li><strong>Labor cost:</strong> $17,136 + $14,384 + $6,105 + $2,610 + $3,675 = $43,910, each person's hours at their own cost rate.</li><li><strong>Expenses:</strong> $4,590 for things worklogs do not capture, so actual cost is $43,910 + $4,590 = <strong>$48,500</strong>.</li><li><strong>Profit:</strong> $86,437.50 − $48,500 = <strong>$37,937.50</strong>, a <strong>43.9%</strong> margin.</li></ul></div><p>The per-person rows say more than the total. Everyone bills the same $125, but the cost rates differ: Liam Turner's hour costs $72 and Noah Fischer's $45. So Noah's 58 hours return a 64% margin and Liam's 238 hours return 42%. If the client asks for more senior time, the margin moves even though the price does not.</p><p>On a fixed-price deal, such as the $36,900 one on the CRM board, the arithmetic is shorter: the deal amount is the revenue, and every logged hour only adds to the cost. That is why it pays to check the project halfway through. If most of the planned hours are used and the milestones are still ahead, there is still time to talk to the client about scope.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li><strong>Expecting the deal amount to arrive on its own.</strong> The two apps do not copy values to each other. Enter the amount once, as the budget of a fixed-price project or as a fixed revenue entry, and update it if the deal changes.</li><li><strong>Asking the team to log time twice.</strong> Cost Tracker reads the worklogs people already log in Jira. A separate timesheet only creates two versions of the truth.</li><li><strong>Leaving work unlinked.</strong> The JQL scope finds only work items linked to the deal or company. Work done for the client but never linked is missing from the cost, and the margin looks better than it is.</li><li><strong>Reading the margin only at the end.</strong> The figures update as hours are logged, so a weekly look shows a shrinking margin while scope and price can still change.</li><li><strong>Comparing clients one project at a time.</strong> Group the cost projects into a portfolio to see several clients together, or break cost down by period, person or account and export it to XLSX.</li></ul>
 <h2 id="limits">What to keep in mind</h2>
-<ul><li>Cost Tracker reads up to 500 work items per cost project. If a client has more, split the project by space or by period.</li><li>Each cost project has one currency, and a portfolio or report adds money only across projects that share it.</li><li>You can create up to 20 cost accounts, because each one costs an extra Jira search every time a project is calculated.</li><li>CRM is designed for up to 5,000 records per section.</li><li>The CRM fields on a work item exist only for work items linked to a record. Unlinked work is not found by these searches.</li></ul>
-<h2 id="faq">FAQ</h2>
-<div class="qas">
-<details class="qa"><summary>Do CRM and Cost Tracker need to be installed together?</summary><p>Each works on its own. This guide combines them through JQL, so to follow it you need both installed on the same Jira site.</p></details>
-<details class="qa"><summary>Does the deal amount move into Cost Tracker automatically?</summary><p>No. You enter it once as the project&#x27;s budget (fixed price) or as a fixed revenue entry.</p></details>
-<details class="qa"><summary>Do my team have to log time somewhere new?</summary><p>No. Cost Tracker reads the worklogs your team already logs in Jira.</p></details>
-<details class="qa"><summary>Can I see margin for several clients at once?</summary><p>Yes. Group cost projects into a portfolio for a combined view of cost, budget and team, or break cost down by period, person or account and export it to XLSX.</p></details>
-</div>
+<ul><li>Cost Tracker reads up to 2,000 work items per cost project. If a client has more, split the project by space or by period.</li><li>Each cost project has one currency, and a portfolio or report adds money only across projects that share it.</li><li>You can create up to 20 cost accounts, because each one costs an extra Jira search every time a project is calculated.</li><li>CRM is designed for up to 5,000 records per section.</li><li>The CRM fields on a work item exist only for work items linked to a record. Unlinked work is not found by these searches.</li></ul>
 <div class="art-cta"><p>Both apps are free for up to 10 users and install from the Atlassian Marketplace.</p><p><a class="button" href="/apps/crm-for-jira/">Explore CRM</a><a class="button secondary" href="/apps/cost-tracker-for-jira/">Explore Cost Tracker</a></p></div>
 </div>
 <aside class="art-side">
 <div class="side-card"><h3>Written by</h3><p class="byline"><span class="avatar">V</span>Vudia</p></div>
-<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#question">The question: sold for X, cost Y</a></li><li><a href="#where">Where each number lives</a></li><li><a href="#crm">Step 1: record the deal and link the work</a></li><li><a href="#cost">Step 2: point Cost Tracker at the same client</a></li><li><a href="#revenue">Step 3: bring the deal amount in as revenue</a></li><li><a href="#example">A worked example</a></li><li><a href="#limits">What to keep in mind</a></li><li><a href="#faq">FAQ</a></li></ol></div>
+<div class="side-card"><h3>Table of contents</h3><ol class="toc"><li><a href="#question">The question: sold for X, cost Y</a></li><li><a href="#where">Where each number lives</a></li><li><a href="#crm">Step 1: record the deal and link the work</a></li><li><a href="#cost">Step 2: point Cost Tracker at the same client</a></li><li><a href="#revenue">Step 3: bring the deal amount in as revenue</a></li><li><a href="#example">A worked example: reading the Revenue tab</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#limits">What to keep in mind</a></li></ol></div>
 </aside>
 </div>
 </article>

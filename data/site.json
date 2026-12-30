@@ -1172,7 +1172,7 @@
       "app": "CRM",
       "date": "2026-12-19",
       "cover": "/assets/blog/cover-18.svg",
-      "readMinutes": 5,
+      "readMinutes": 7,
       "chips": [
         "CRM"
       ],
@@ -1182,7 +1182,8 @@
           "/apps/crm-for-jira/"
         ]
       ],
-      "ctaText": "CRM for Jira installs from the Atlassian Marketplace."
+      "ctaText": "CRM for Jira installs from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "See an overspend before the end date: budget milestones in Jira",
@@ -1368,7 +1369,7 @@
       "app": "CRM",
       "date": "2026-12-18",
       "cover": "/assets/blog/cover-8.svg",
-      "readMinutes": 6,
+      "readMinutes": 7,
       "chips": [
         "CRM",
         "Cost Tracker"
@@ -1383,7 +1384,8 @@
           "/apps/cost-tracker-for-jira/"
         ]
       ],
-      "ctaText": "Both apps are free for up to 10 users and install from the Atlassian Marketplace."
+      "ctaText": "Both apps are free for up to 10 users and install from the Atlassian Marketplace.",
+      "updated": "2026-12-30"
     },
     {
       "title": "How to see hours, cost and budget by month in Jira: a practical guide to 5 common situations",
